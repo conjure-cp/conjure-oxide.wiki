@@ -37,10 +37,6 @@ fn apply(rules,x) {
     return Err() // backtrack!!
   }
 
-  if len(rules') == 1 {
-    return apply(rules',rule(x))
-  }
-
   while len(rules') > 0 {
    rule = select(rules')
    res = apply(rules',rule(x))
