@@ -1,1 +1,1 @@
-2023, Staff & Students of University of St Andrews. This project is licensed under the [Mozilla Public Licence 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
+This project is licensed under the [Mozilla Public Licence 2.0](https://www.mozilla.org/en-US/MPL/2.0/), unless otherwise specified.
