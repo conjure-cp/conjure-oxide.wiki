@@ -30,15 +30,13 @@ fn apply(rules,x) {
     return Ok(x)
   }
  
- // Recursive case - multiple rules,
- // for now, try them all until one works.
- // in the future, we might want multiple rewritings
+ // Recursive case - multiple rules
   while len(rules') > 0 {
    rule = select(new_rules)
    new_rules.remove(rule)
    res = apply(rules,rule(x))
 
-   if res is Ok, return Ok(res)
+   if res is Ok, return Ok
   }
 
   // No rules - base case
