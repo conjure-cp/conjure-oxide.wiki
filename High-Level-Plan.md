@@ -102,7 +102,7 @@ used by the solver itself.
 
 Eventually, there will be a way to generically call solvers using common
 functions and data structures. However, this is to be defined entirely in Conjure Oxide
-and should not affect how the solver crates are written. See [Solver Adaptor](#solver-adaptors).
+and should not affect how the solver crates are written. See [Solver Adaptors](#solver-adaptors).
 
 ## Improving this Article
 
