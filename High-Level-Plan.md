@@ -19,7 +19,7 @@ rule :: fn(Expr) -> Result<Expr,Error>
 
 The use of `Result` here allows for the type checking of the Model at each stage (amongst other things).
 
-A sketch of the rewriting algorithm is below. For brevity, this excludes most backtracking cases. As we are using a `Result` type, backtracks occur when an `Err` is returned.
+A sketch of the rewriting algorithm is below. As we are using a `Result` type, backtracks occur when an `Err` is returned.
 
 
 ```
@@ -30,18 +30,16 @@ fn apply(rules,x) {
     return Ok(x)
   }
   
-  if len(rules') == 0 {
-    if (compatibleWithSolver(x)) {
-      return Ok(x)
-    }
-    return Err() // backtrack!!
-  }
-
   while len(rules') > 0 {
    rule = select(rules')
    res = apply(rules',rule(x))
 
    if res is Ok, return Ok(res)
+  }
+
+  // No rules - base case
+  if (compatibleWithSolver(x)) {
+    return Ok(x)
   }
 
   return Err()
