@@ -73,11 +73,12 @@ data Category = Decision | Unknown | Quantified
 
 ### Solver Adaptors
 
-The solver adaptor layer does two things. First, it translates the Model data structure into a model specific one.
-Then, it runs the solver. 
+Once we have a Model object that only uses constraints supported by a particular solver, we are able to translate it to a form the solver understands.
 
-If a given Model cannot be converted into the required solver specific form, an `Err` should be returned.
+The solver adaptor layer translates a Model into solver specific data-structures, and then runs the solvers.
 
+
+If the given Model isn't compatible with the solver, the use of a `Result` type here could allow a type error to be thrown.
 
 ## Crates inside this repository
 
