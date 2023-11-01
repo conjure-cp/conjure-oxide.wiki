@@ -80,7 +80,7 @@ The solver adaptor layer translates a Model into solver specific data-structures
 
 If the given Model isn't compatible with the solver, the use of a `Result` type here could allow a type error to be thrown.
 
-## Crates inside this repository
+## Other crates inside this repository
 
 This repository contains the code for Conjure Oxide as well as the code for
 some of its dependencies and related works.
