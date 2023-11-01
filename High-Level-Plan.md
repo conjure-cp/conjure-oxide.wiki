@@ -24,15 +24,16 @@ A sketch of the rewriting algorithm is below. As we are using a `Result` type, b
 
 ```
 fn apply(rules,x) {
-  rules' = getApplicable(rules)
+  new_rules = getApplicable(rules)
 
   if shouldStop(x) {
     return Ok(x)
   }
-  
+ 
   while len(rules') > 0 {
-   rule = select(rules')
-   res = apply(rules',rule(x))
+   rule = select(new_rules)
+   new_rules.remove(rule)
+   res = apply(rules,rule(x))
 
    if res is Ok, return Ok(res)
   }
