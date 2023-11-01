@@ -1,0 +1,46 @@
+This page documents the CI used in this project.
+
+
+TODO 
+
+
+## Pull Request 
+
+## Code formatting
+
+At present, the format check checks if code is formatted, but does not fix this automatically.
+
+### Git Hook for auto formatting
+
+As a workaround, you can use git hooks on your local copy of the repository to auto-format changed rust files.
+
+Create a file called `.git/hooks/pre-commit` with the following contents:
+
+```bash
+#!/usr/bin/env bash
+
+# for all files, if it has extension .rs, run cargo fmt on it
+for file in $(git diff --name-only --staged)
+do
+  # https://stackoverflow.com/questions/44217138/get-extension-of-files-in-bash
+  ext="${file##*.}"
+  if [[ "$ext" = "rs" ]]
+  then
+    rustfmt --unstable-features --skip-children "$file"
+  else
+    echo "rustfmt: skipping $file"
+  fi
+
+done
+
+# have we changed any files
+if [[ "$(git ls-files -m)" != "" ]]
+then
+  git add $(git ls-files -m)
+fi
+
+```
+
+Git will run this script before every commit.
+
+For more details, see [Git manual: Git Hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks).
