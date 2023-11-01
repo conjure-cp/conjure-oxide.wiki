@@ -46,7 +46,6 @@ fn apply(rules,x) {
    res = apply(rules',rule(x))
 
    if res is Ok, return Ok(res)
-   otherwise, try another rule
   }
 
   return Err()
