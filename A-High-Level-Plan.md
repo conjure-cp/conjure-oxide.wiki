@@ -1,33 +1,8 @@
 
-_Updated: Niklas Dewally, 01/10/2023_
+In brief:
 
-## The Architecture in Brief
 <img src="https://github.com/conjure-cp/conjure-oxide/assets/44070547/e59fd086-bf7f-4933-942a-8879c8166026" width="300">
 
-
-## Crates inside this repository
-
-This repository contains the code for Conjure Oxide as well as the code for
-some of its dependencies and related works.
-
-Currently, these are just Rust crates that provide low level bindings to
-various solvers.
-
-There should be a strict separation of concerns between each crate and Conjure 
-Oxide. In particular, each crate in this project should be considered
-a separate piece of work that could be independently published and used. Therefore: 
-  * The crate should have its own complete documentation and examples.
-  * The public API should be safe and make sense outside the context of
-    Conjure Oxide. 
-
-### Solver Crates
-
-Each solver crate should have a API that matches the data structures
-used by the solver itself.
-
-Eventually, there will be a way to generically call solvers using common
-functions and data structures. However, this is to be defined entirely in Conjure Oxide
-and should not affect how the solver crates are written. See [Solver Adaptor](#solver-adaptor).
 
 ## Conjure Oxide 
 
@@ -63,12 +38,12 @@ fn apply(rules,x) {
   }
 
   if len(rules') == 1 {
-    return
+    return apply(rules',rule(x))
   }
 
   while len(rules') > 0 {
    rule = select(rules')
-   res = apply(rules',rule)
+   res = apply(rules',rule(x))
 
    if res is Ok, return Ok(res)
    otherwise, try another rule
@@ -103,7 +78,30 @@ Then, it runs the solver.
 
 If a given Model cannot be converted into the required solver specific form, an `Err` should be returned.
 
-### Functions needed
+
+## Crates inside this repository
+
+This repository contains the code for Conjure Oxide as well as the code for
+some of its dependencies and related works.
+
+Currently, these are just Rust crates that provide low level bindings to
+various solvers.
+
+There should be a strict separation of concerns between each crate and Conjure 
+Oxide. In particular, each crate in this project should be considered
+a separate piece of work that could be independently published and used. Therefore: 
+  * The crate should have its own complete documentation and examples.
+  * The public API should be safe and make sense outside the context of
+    Conjure Oxide. 
+
+### Solver Crates
+
+Each solver crate should have a API that matches the data structures
+used by the solver itself.
+
+Eventually, there will be a way to generically call solvers using common
+functions and data structures. However, this is to be defined entirely in Conjure Oxide
+and should not affect how the solver crates are written. See [Solver Adaptor](#solver-adaptor).
 
 ## Improving this Article
 
