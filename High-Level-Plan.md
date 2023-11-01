@@ -17,7 +17,7 @@ Rules have the type:
 rule :: fn(Expr) -> Result<Expr,Error>
 ```
 
-The use of `Result` here allows for the type checking of the Model at each stage.
+The use of `Result` here allows for the type checking of the Model at each stage (amongst other things).
 
 A sketch of the rewriting algorithm is below. For brevity, this excludes most backtracking cases. As we are using a `Result` type, backtracks occur when an `Err` is returned.
 
