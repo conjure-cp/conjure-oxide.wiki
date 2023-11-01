@@ -1,1 +1,1 @@
-The contents of this repository are licensed under the [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/), unless otherwise specified.
+The contents of this repository are licensed under the [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
