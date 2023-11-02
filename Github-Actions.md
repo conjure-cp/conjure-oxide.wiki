@@ -7,6 +7,8 @@ TODO
 
 TODO (See PR #35)
 
+For information on how to run coverage locally, see [Code Coverage](https://github.com/conjure-cp/conjure-oxide/wiki/Code-Coverage).
+
 ## Code formatting
 
 At present, the format check checks if code is formatted, but does not fix this automatically.
