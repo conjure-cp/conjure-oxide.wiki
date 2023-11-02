@@ -1,7 +1,10 @@
 ## Running Coverage
 
-To generate coverage for a given rust crate, run /etc/scripts/gen_coverage.sh while inside that crate.
+To generate coverage for a given rust crate, run `/etc/scripts/gen_coverage.sh` while inside that crate.
 This script requires `rustup` and `jq` to be installed.
+
+
+The coverage for all crates in this repository can be generated at once using `/etc/scripts/gen_coverage_all.sh`.
 
 ## Viewing Coverage
 
