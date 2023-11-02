@@ -5,7 +5,19 @@ TODO
 
 ## Code Coverage
 
-TODO (See PR #35)
+Code coverage runs on every commit to this repo, and on pull requests.
+It places coverage reports at `conjure-cp.github.io/conjure-oxide/coverage/<commit_hash>/<crate>`
+
+where `<crate> = minion,chuffed,conjure-oxide`
+
+The coverage details for the latest commit on main can be found by replacing `<commit_hash>` with `latest`.
+
+| Crate | URL | 
+| --- | ---| 
+| Conjure Oxide | https://conjure-cp.github.io/conjure-oxide/coverage/latest/conjure-oxide |
+| Minion | https://conjure-cp.github.io/conjure-oxide/coverage/latest/minion |
+| Chuffed | https://conjure-cp.github.io/conjure-oxide/coverage/latest/chuffed |
+
 
 For information on how to run coverage locally, see [Code Coverage](https://github.com/conjure-cp/conjure-oxide/wiki/Code-Coverage).
 
