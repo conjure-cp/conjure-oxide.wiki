@@ -15,6 +15,7 @@ Two types of coverage report are generated:
 * `html` (for browser, and Github Actions).
 * `lcov.info` (for code editors).
 
+
 ### HTML
 
 Open `coverage/html/index.html` in a browser.
@@ -29,7 +30,16 @@ Use the [vim-coverage](https://github.com/google/vim-coverage) plugin.
 
 ### Github Actions / PRs
 
-Github Actions generates code coverage reports for the project at regular intervals and places these on GitHub Pages.
-It also generates them for select PRs to help with reviewing.
+Github Actions generates code coverage reports for the project on each commit and places these on GitHub Pages.
+It also generates them for PRs.
+
+The coverage of the latest commit on main can be found here:
+
+| Crate | URL | 
+| --- | ---| 
+| Conjure Oxide | https://conjure-cp.github.io/conjure-oxide/coverage/latest/conjure-oxide |
+| Minion | https://conjure-cp.github.io/conjure-oxide/coverage/latest/minion |
+| Chuffed | https://conjure-cp.github.io/conjure-oxide/coverage/latest/chuffed |
+
 
 See [GitHub Actions/Code Coverage](https://github.com/conjure-cp/conjure-oxide/wiki/Github-Actions#code-coverage).
