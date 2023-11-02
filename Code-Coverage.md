@@ -1,15 +1,32 @@
+## Running Coverage
+
+To generate coverage for a given rust crate, run /etc/scripts/gen_coverage.sh while inside that crate.
+This script requires `rustup` and `jq` to be installed.
+
 ## Viewing Coverage
+
+Coverage reports are placed in a `coverage` directory created adjacent to the `Cargo.toml` of the project.
+
+Two types of coverage report are generated:
+
+* `html` (for browser, and Github Actions).
+* `lcov.info` (for code editors).
 
 ### HTML
 
+Open `coverage/html/index.html` in a browser.
 
 ### VSCode
 
+Use the [Coverage Gutters](https://marketplace.visualstudio.com/items?itemName=ryanluker.vscode-coverage-gutters) plugin.
+
 ### Vim
 
-### Github PRs and Commits
+Use the [vim-coverage](https://github.com/google/vim-coverage) plugin.
 
-Github Actions generates code coverage reports for the project at regular intervals.
-It also generates them for PRs.
+### Github Actions / PRs
 
-See [Github Actions/Code Coverage](https://github.com/conjure-cp/conjure-oxide/wiki/Github-Actions#code-coverage)
+Github Actions generates code coverage reports for the project at regular intervals and places these on GitHub Pages.
+It also generates them for select PRs to help with reviewing.
+
+See [GitHub Actions/Code Coverage](https://github.com/conjure-cp/conjure-oxide/wiki/Github-Actions#code-coverage).
