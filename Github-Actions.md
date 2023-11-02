@@ -3,8 +3,9 @@ This page documents the CI used in this project.
 
 TODO 
 
+## Code Coverage
 
-## Pull Request 
+TODO (See PR #35)
 
 ## Code formatting
 
