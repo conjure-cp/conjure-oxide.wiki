@@ -8,13 +8,12 @@ The coverage for all crates in this repository can be generated at once using `/
 
 ## Viewing Coverage
 
-Coverage reports are placed in a `coverage` directory created adjacent to the `Cargo.toml` of the project.
+Coverage reports are placed in a `coverage` directory adjacent to the `Cargo.toml` of the project.
 
 Two types of coverage report are generated:
 
 * `html` (for browser, and Github Actions).
 * `lcov.info` (for code editors).
-
 
 ### HTML
 
