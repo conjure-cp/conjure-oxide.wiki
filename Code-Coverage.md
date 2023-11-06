@@ -36,9 +36,9 @@ The coverage of the latest commit on main can be found here:
 
 | Crate | URL | 
 | --- | ---| 
-| Conjure Oxide | https://conjure-cp.github.io/conjure-oxide/coverage/latest/conjure-oxide |
-| Minion | https://conjure-cp.github.io/conjure-oxide/coverage/latest/minion |
-| Chuffed | https://conjure-cp.github.io/conjure-oxide/coverage/latest/chuffed |
+| Conjure Oxide | https://conjure-cp.github.io/conjure-oxide/coverage/main/conjure-oxide |
+| Minion | https://conjure-cp.github.io/conjure-oxide/coverage/main/minion |
+| Chuffed | https://conjure-cp.github.io/conjure-oxide/coverage/main/chuffed |
 
 
 See [GitHub Actions/Code Coverage](https://github.com/conjure-cp/conjure-oxide/wiki/Github-Actions#code-coverage).
