@@ -3,9 +3,9 @@ This page documents the CI used in this project.
 
 TODO 
 
-## Writing Actions involving PRs, A Caution
+## Writing Actions involving PRs, a Caution
 
-**TL;DR: Do not do `github.sha` and `$GITHUB_SHA` with pull requests. Instead, do `github.event.pull_request.head.sha` and `${{ github.event.pull_request.head.sha}}`.**
+**Do not use `github.sha` / `$GITHUB_SHA` with pull requests. Instead, use `github.event.pull_request.head.sha` / `${{ github.event.pull_request.head.sha}}`.**
 
 When an action is ran by a commit in a PR, `$GITHUB_SHA` points to a temporary junk commit, not the actual commit that triggered it.
 See [The Many Shas of A Github Pull Request](https://www.kenmuse.com/blog/the-many-shas-of-a-github-pull-request/).
