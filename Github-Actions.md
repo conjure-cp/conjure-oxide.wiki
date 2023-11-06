@@ -3,6 +3,34 @@ This page documents the CI used in this project.
 
 TODO 
 
+## Writing Actions involving PRs, A Caution
+
+**TL;DR: Do not do `github.sha` and `$GITHUB_SHA` with pull requests. Instead, do `github.event.pull_request.head.sha` and `${{ github.event.pull_request.head.sha}}`.**
+
+When an action is ran by a commit in a PR, `$GITHUB_SHA` points to a temporary junk commit, not the actual commit that triggered it.
+See [The Many Shas of A Github Pull Request](https://www.kenmuse.com/blog/the-many-shas-of-a-github-pull-request/).
+
+### Fix for Actions that run on both Push and Pull Request
+
+Add the following step to your jobs:
+
+```yaml
+- name: Get Sha
+  id: sha
+  run: |
+     if [[ ${{ github.event_name }} == 'pull_request' ]] 
+     then
+     echo -e "sha=${{ github.event.pull_request.head.sha }}" >> "$GITHUB_OUTPUT"
+     echo -e "sha=${{ github.event.pull_request.head.sha }}"
+     else 
+     echo -e "sha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
+     echo -e "sha=${{ github.sha }}"
+     fi
+```
+
+In later steps, the correct sha can be retrieved by doing `${{ steps.sha.outputs.sha }}`.
+
+
 ## Code Coverage
 
 Code coverage runs on every commit to this repo, and on pull requests.
