@@ -1,4 +1,4 @@
-This page documents the CI used in this project.
+This page documents the CI used in this project, and conventions we use when writing it.
 
 ## Writing Actions involving PRs, a Caution
 
