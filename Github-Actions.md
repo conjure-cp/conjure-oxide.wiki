@@ -1,8 +1,5 @@
 This page documents the CI used in this project.
 
-
-TODO 
-
 ## Writing Actions involving PRs, a Caution
 
 **Do not use `github.sha` / `$GITHUB_SHA` with pull requests. Instead, use `github.event.pull_request.head.sha` / `${{ github.event.pull_request.head.sha}}`.**
@@ -85,3 +82,8 @@ fi
 Git will run this script before every commit.
 
 For more details, see [Git manual: Git Hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks).
+
+## Improve this page
+
+- [ ] Document (if necessary) documentation coverage CI
+- [ ] Document Caching conventions 
