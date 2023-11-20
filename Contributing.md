@@ -5,4 +5,8 @@
 - Assign PR to reviewer(s) when it's ready to be merged.
 - We are happy to squash-merge, so feel free to push small commits to the PR. You can also tidy up the history (i.e. force-push) instead of a squash-merge if you choose to do that.
 
+## Integration tests
+
+The integration tests require a working installation of [Conjure](https://github.com/conjure-cp/conjure) in your `$PATH`. If you also have ImageMagick installed - it is preinstalled on some Linuxes -  make sure Conjure is early in the path so it is used instead of ImageMagick.
+
 (To be expanded)
