@@ -7,6 +7,6 @@
 
 ## Integration tests
 
-The integration tests require a working installation of [Conjure](https://github.com/conjure-cp/conjure) in your `$PATH`. If you also have ImageMagick installed - it is preinstalled on some Linuxes -  make sure Conjure is early in the path so it is used instead of ImageMagick.
+The integration tests require a working installation of [Conjure](https://github.com/conjure-cp/conjure) in your `$PATH`. If you also have ImageMagick installed - it is preinstalled on some Linuxes -  make sure Conjure is early in the path so it is used instead of ImageMagick's `conjure` command.
 
 (To be expanded)
