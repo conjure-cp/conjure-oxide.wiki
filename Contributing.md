@@ -6,7 +6,7 @@
 - We are happy to squash-merge, so feel free to push small commits to the PR. You can also tidy up the history (i.e. force-push) instead of a squash-merge if you choose to do that.
 
 
-**When updating your fork, it is recommended to clean-build the project and its dependencies using `./clean.sh` then `cargo build`.**
+**When updating your fork, it is recommended to clean build the project and its dependencies using `./clean.sh` then `cargo build`**
 
 ## Integration tests
 
