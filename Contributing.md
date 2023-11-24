@@ -9,7 +9,7 @@
 
 ## System Requirements
 
-Currently, we require Linux or MacOS for developing and running this project.
+Currently, we require Linux or MacOS for developing and running this project. Windows users should use WSL, and follow the Ubuntu instructions below:
 
 * We assume the latest version of stable Rust, installed using `rustup`.
 
