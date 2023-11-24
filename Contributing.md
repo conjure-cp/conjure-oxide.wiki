@@ -5,11 +5,19 @@
 - Assign PR to reviewer(s) when it's ready to be merged.
 - We are happy to squash-merge, so feel free to push small commits to the PR. You can also tidy up the history (i.e. force-push) instead of a squash-merge if you choose to do that.
 
+**When updating / creating your fork, make sure to initialise and update git submodules with `./tools/update-submodules.sh`.**
 
-**When updating your fork, it is recommended to clean build the project and its dependencies using `./clean.sh` then `cargo build`**
+## System Requirements
 
-## Integration tests
+Currently, we require Linux or MacOS for developing and running this project.We expect Rust to be installed through rustup.
 
-The integration tests require a working installation of [Conjure](https://github.com/conjure-cp/conjure) in your `$PATH`. If you also have ImageMagick installed - it is preinstalled on some Linuxes -  make sure Conjure is early in the path so it is used instead of ImageMagick's `conjure` command.
+* MacOS users must have a working installation of XCode Commandline Tools.
+
+* Linux users must have a working C++ compilation toolchain:
+  - For Debian and Ubuntu users, this can be installed by doing `sudo apt update && sudo apt install build-essential`.
+  - No installation should be needed on University of St Andrews CS Systems.
+
+We also require a working installation of [Conjure](https://github.com/conjure-cp/conjure) in your `$PATH`. If you also have ImageMagick installed - it is preinstalled on some Linuxes -  make sure Conjure is early in the path so it is used instead of ImageMagick's `conjure` command.
+
 
 (To be expanded)
