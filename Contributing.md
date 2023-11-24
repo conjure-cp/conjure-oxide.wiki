@@ -9,17 +9,17 @@
 
 ## System Requirements
 
-Currently, we require Linux or MacOS for developing and running this project. Windows users should use WSL, and follow the Ubuntu instructions below:
+Currently, we require Linux or MacOS for developing and running this project. Windows users should install [WSL](https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password), and then follow the Linux Ubuntu instructions below:
 
-* We assume the latest version of stable Rust, installed using `rustup`.
+* We assume the latest version of stable Rust, installed using [Rustup](https://www.rust-lang.org/tools/install).
 
-* MacOS users must have a working installation of XCode Commandline Tools.
+* MacOS users must have a working installation of XCode Command Line Tools (installable using `xcode-select --install`, but you probably already have it if you have `brew` installed)
 
 * Linux users must have a working C++ compilation toolchain:
   - For Debian and Ubuntu users, this can be installed by doing `sudo apt update && sudo apt install build-essential`.
-  - No installation should be needed on University of St Andrews CS Systems.
+  - This is preinstalled on University of St Andrews CS Systems.
 
-* We also require a working installation of [Conjure](https://github.com/conjure-cp/conjure) in your `$PATH`. If you also have ImageMagick 
+* We also require a working installation of [Conjure](https://github.com/conjure-cp/conjure). If you also have ImageMagick 
   installed - it is preinstalled on some Linuxes -  make sure Conjure is early in the path so it is used instead of ImageMagick's `conjure` 
   command.
 
