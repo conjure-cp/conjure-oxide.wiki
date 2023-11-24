@@ -9,7 +9,9 @@
 
 ## System Requirements
 
-Currently, we require Linux or MacOS for developing and running this project.We expect Rust to be installed through rustup.
+Currently, we require Linux or MacOS for developing and running this project.
+
+* We assume the latest version of stable Rust, installed using `rustup`.
 
 * MacOS users must have a working installation of XCode Commandline Tools.
 
@@ -17,7 +19,9 @@ Currently, we require Linux or MacOS for developing and running this project.We 
   - For Debian and Ubuntu users, this can be installed by doing `sudo apt update && sudo apt install build-essential`.
   - No installation should be needed on University of St Andrews CS Systems.
 
-We also require a working installation of [Conjure](https://github.com/conjure-cp/conjure) in your `$PATH`. If you also have ImageMagick installed - it is preinstalled on some Linuxes -  make sure Conjure is early in the path so it is used instead of ImageMagick's `conjure` command.
+* We also require a working installation of [Conjure](https://github.com/conjure-cp/conjure) in your `$PATH`. If you also have ImageMagick 
+  installed - it is preinstalled on some Linuxes -  make sure Conjure is early in the path so it is used instead of ImageMagick's `conjure` 
+  command.
 
 
 (To be expanded)
