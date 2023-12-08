@@ -1,3 +1,4 @@
+*This page is a summary of discussions about the architecture of the project circa November 2023.*
 
 In brief:
 
