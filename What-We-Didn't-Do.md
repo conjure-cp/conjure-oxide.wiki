@@ -2,10 +2,10 @@ The intention of this page is to chronicle decisions made during the development
 <details>
 <summary><h2>Nested expressions within the polymorphic metadata field </h2></summary>
 
-## Background
+### Background
 As discussed in [Issue 182](https://github.com/conjure-cp/conjure-oxide/issues/182), we wanted to create a polymorphic metadata field that would be contained within the expression struct and that could be changed on a case-by-case basis as metadata might only be needed for a single module for example. 
 
-## What we thought of
+### What we thought of
 One interesting idea that was suggested as a structure like this:
 
 ```rust
@@ -87,12 +87,12 @@ impl Expression {
 
 ```
 
-## Why we didn't do it
+### Why we didn't do it
 This is nice in the sense that there is less "ugliness" when creating expressions as there is no need to have metadata in every enum variant. However, this severely effects the way that the rewriter traverses the AST as there is now WithMetadata objects sprinkled throughout the AST which would require some way to traverse up the tree while saving the context of nodes below the metadata object. This image shows the differences in a basic AST:
 
 <img src="https://github.com/conjure-cp/conjure-oxide/assets/27870413/09726bf0-c2ef-4056-b7c3-e011f148774b" width="300" height="600">
 
-## What we did do
+### What we did do
 Due to this issue we decided that a simpler implementation where metadata is explicitly required every time but could be set to some empty metadata object was more practical. More details on this implementation can found in **Near Future PR**
 
 </details>
