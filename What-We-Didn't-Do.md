@@ -1,6 +1,6 @@
 The intention of this page is to chronicle decisions made during the development of conjure-oxide. There have been many situations where we have thought of something interesting that ends up not being the best solution to a problem and we believe others may come up with the same ideas. This page should be read before contributing so that potential contributors do not go down rabbit holes that have already been thoroughly searched.
-
-# Nested expressions within the polymorphic metadata field
+<details>
+<summary><h2>Nested expressions within the polymorphic metadata field </h2></summary>
 
 ## Background
 As discussed in [Issue 182](https://github.com/conjure-cp/conjure-oxide/issues/182), we wanted to create a polymorphic metadata field that would be contained within the expression struct and that could be changed on a case-by-case basis as metadata might only be needed for a single module for example. 
@@ -94,3 +94,5 @@ This is nice in the sense that there is less "ugliness" when creating expression
 
 ## What we did do
 Due to this issue we decided that a simpler implementation where metadata is explicitly required every time but could be set to some empty metadata object was more practical. More details on this implementation can found in **Near Future PR**
+
+</details>
