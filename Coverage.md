@@ -2,7 +2,7 @@
 
 1. Run coverage with `./tools/coverage.sh`.
 2. Open this in a web-browser by opening `target/debug/coverage/index.html`.
-3. An `lcov` file is generated at `target/debug/lcov.info` for in-editor coverage. If you use VSCode, configuration for this should be provided when you clone the repo.
+3. An `lcov` file is generated at `target/debug/lcov.info` for in-editor coverage. If you use VSCode, configuration for this should be provided when you clone the repo. Click the "watch" button in the status bar to view coverage for a file.
 
 ## Implementation
 
