@@ -1,8 +1,7 @@
-This document lists common patterns and issues we've had in Actions, and practical solutions to them.
+* This document lists common patterns and issues we've had in our Github actions, and practical solutions to them. 
+* The first point of reference should be the official documentation, but if that is ever unclear, here would be a good place to look!
 
-The first point of reference should be the official documentation, but if that is ever unclear, here would be a good place to look!
-
-Some terminology I use in this document: 
+Terminology used in this document: 
  * A *workflow* contains multiple independently ran *tasks*. Each task runs a series of *steps*. Steps can call predefined *actions*, or run shell commands.
 
 <details>
@@ -66,7 +65,7 @@ This is called a `workflow_run` workflow. Read [the docs](https://docs.github.co
 <details>
 <summary><h3>How do I get x commit inside a PR workflow? What do all the different github sha's mean?</h3></summary>
 
-If you are running in a workflow_run workflow, you will need to get the calling PR first. See [I want to access the calling PR in a workflow_run workflow](https://github.com/conjure-cp/conjure-oxide/wiki/_new#i-want-to-access-the-calling-pr-in-a-workflow_run-workflow).
+**If you are running in a workflow_run workflow, you will need to get the calling PR first. See [I want to access the calling PR in a workflow_run workflow](https://github.com/conjure-cp/conjure-oxide/wiki/_new#i-want-to-access-the-calling-pr-in-a-workflow_run-workflow) instead.**
 
 
 The default `github.sha` is a temporary commit representing the state of the repo should the PR be merged now. You probably want `github.event.pull_request.head.sha`. Read [The many SHAs of a github pull request](https://www.kenmuse.com/blog/the-many-shas-of-a-github-pull-request/).
