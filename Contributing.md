@@ -7,6 +7,10 @@
 
 **When updating / creating your fork, make sure to initialise and update git submodules with `./tools/update-submodules.sh`.**
 
+* To prevent unknown unknowns, skim the documentation and [What We Didn't Do](https://github.com/conjure-cp/conjure-oxide/wiki/What-We-Didn't-Do).
+
+  * When writing actions / CI, skim the official documentation, then ours on this wiki. We have tried to document common patterns we use that aren't covered in the official docs.
+
 ## System Requirements
 
 Currently, we require Linux or MacOS for developing and running this project. Windows users should install [WSL](https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password), and then follow the Linux Ubuntu instructions below:
