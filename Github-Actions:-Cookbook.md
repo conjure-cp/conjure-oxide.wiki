@@ -22,7 +22,7 @@ The entire output of `cargo doc` can be substituted into later jobs by using `${
 <details>
 <summary><h3>workflow_run: I want a workflow that runs for a PR and can write to the repo</h3></summary>
 
-PR branches, and therefore their workflows, live in an external repo. Therefore, they cannot write to the repository. The solution is to split things into two workflows - one that runs on the PR readonly, and one that runs on main and can write to the repository.
+PR branches and their workflows typically live in on a branch on an external fork. Therefore, they cannot write to the repository. The solution is to split things into two workflows - one that runs on the PR with read-only permissions, and one that runs on main and can write to the repository.
 
 This is called a `workflow_run` workflow. Read [the docs](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#workflow_run).
 </details> 
