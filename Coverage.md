@@ -14,7 +14,7 @@ A high level overview is:
 
 1. The project is built and tested using instrumentation based coverage.
 2. Grcov is used to aggregate these reports into `lcov.info` and `html` formats.
-3. The `lcov.info` file can be used with the `lcov` command to generate summaries and get coverage information. We use this to make the summaries in our PR coverage comments.
+3. The `lcov.info` file can be used with the `lcov` command to generate summaries and get coverage information. This is used to make the summaries in our PR coverage comments.
 
 **Reading:**
 
