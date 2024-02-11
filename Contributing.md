@@ -9,7 +9,7 @@
 
 * To prevent unknown unknowns, skim the documentation and [What We Didn't Do](https://github.com/conjure-cp/conjure-oxide/wiki/What-We-Didn't-Do).
 
-  * When writing actions / CI, skim the official documentation, then ours on this wiki. We have tried to document common patterns we use that aren't covered in the official docs.
+  * When writing actions / CI, skim the official documentation, then ours on this wiki. There are common patterns not covered in the official docs, and where encountered we try to record them here. 
 
 ## System Requirements
 
