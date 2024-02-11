@@ -19,9 +19,9 @@ A high level overview is:
 1. [grcov readme - how to generate coverage reports](https://github.com/mozilla/grcov).
 2. [rustc book - details on instrumentation based coverage](https://doc.rust-lang.org/rustc/instrument-coverage.html).
 ### Doc Coverage
-**Text:** This prints a doc-coverage table for all crates in the repo:
+**Text:** This prints a doc coverage table for all crates in the repo:
 ```sh
-RUSTDOCFLAGS='-Z unstable-options --show-coverage --output-format json' cargo +nightly doc --workspace --no-deps 
+RUSTDOCFLAGS='-Z unstable-options --show-coverage' cargo +nightly doc --workspace --no-deps 
 ```
 
 
