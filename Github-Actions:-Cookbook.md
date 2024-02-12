@@ -22,45 +22,103 @@ The entire output of `cargo doc` can be substituted into later jobs by using `${
 <details>
 <summary><h3>workflow_run: I want a workflow that runs on a PR and can write to the repo</h3></summary>
 
-PR branches and their workflows typically live in on a branch on an external fork. Therefore, they cannot write to the repository. The solution is to split things into two workflows - one that runs on the PR with read-only permissions, and one that runs on main and can write to the repository.
+PR branches and their workflows typically live in on a branch on an external fork. Therefore, they cannot write to the repository. The solution is to split things into two workflows - one that runs on the PR with read-only permissions, and one that runs on main and can write to the repository. This is called a `workflow_run` workflow. Read [the docs](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#workflow_run).
 
-This is called a `workflow_run` workflow. Read [the docs](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#workflow_run).
+
+**The workflow_run workflow should not run any user provided code as it has secrets in scope.**
+
 </details> 
 <details>
 <summary><h3>I want to access the calling PR in a workflow_run workflow</h3></summary>
 
-`workflow_run` jobs do not get access to the calling workflows details by default. We can use the api to get this:
+`workflow_run` jobs do not get access to the calling workflows detail. While one can access some things via the Github API such as head_sha, head_repo, this may not give any PR information. [Github](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/) recommends saving the PR number to an artifact, and using this number to fetch the PR info through the API:
 
-```yml
-      - name: Get pr info
-        id: prinfo
-        uses: actions/github-script@v6
-        with:
-          script: |
-            const {data: callee_run } = await github.rest.actions.getWorkflowRun({
-               owner: context.repo.owner,
-               repo: context.repo.repo,
-               run_id: context.payload.workflow_run.id,
-            });
-            console.log(callee_run.pull_requests[0]);
-            return callee_run.pull_requests[0];
+The below workflows are from [this github blog post](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/). It is good reading for understanding this. Note that the receiving job may not be able to use PR focused actions, as these may assume that there is PR related stuff saved in `github.event`.
 
-      - name: Get pr repo
-        id: prrepo
-        uses: actions/github-script@v6
+```
+name: Receive PR
+
+# read-only repo token
+# no access to secrets
+on:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:        
+      - uses: actions/checkout@v2
+
+      # imitation of a build process
+      - name: Build
+        run: /bin/bash ./build.sh
+
+      - name: Save PR number
+        run: |
+          mkdir -p ./pr
+          echo ${{ github.event.number }} > ./pr/NR
+      - uses: actions/upload-artifact@v2
         with:
-          result-encoding: string
-               repo: context.repo.repo,
-               run_id: context.payload.workflow_run.id,
-            });
-            return callee_run.repository.full_name;
+          name: pr
+          path: pr/
 ```
 
-* `prinfo` outputs as JSON, but stringified. To use it as an object, do something like `${{fromJson(steps.prinfo.outputs.result).head.sha}}`.
-* `prrepo` outputs a string not an object, so requires `result-encoding:string`. Otherwise, the result returned is the json representation of the string (`"repo_name"`) instead of the contents of the string (`repo_name`).
+```
+name: Comment on the pull request
 
-**This is required for getting sha's / checking out commits - the `github.sha` of a `workflow_run` workflow is the head of main.**
+# read-write repo token
+# access to secrets
+on:
+  workflow_run:
+    workflows: ["Receive PR"]
+    types:
+      - completed
 
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    if: >
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    steps:
+      - name: 'Download artifact'
+        uses: actions/github-script@v3.1.0
+        with:
+          script: |
+            var artifacts = await github.actions.listWorkflowRunArtifacts({
+               owner: context.repo.owner,
+               repo: context.repo.repo,
+               run_id: ${{github.event.workflow_run.id }},
+            });
+            var matchArtifact = artifacts.data.artifacts.filter((artifact) => {
+              return artifact.name == "pr"
+            })[0];
+            var download = await github.actions.downloadArtifact({
+               owner: context.repo.owner,
+               repo: context.repo.repo,
+               artifact_id: matchArtifact.id,
+               archive_format: 'zip',
+            });
+            var fs = require('fs');
+            fs.writeFileSync('${{github.workspace}}/pr.zip', Buffer.from(download.data));
+      - run: unzip pr.zip
+
+      - name: 'Comment on PR'
+        uses: actions/github-script@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            var fs = require('fs');
+            var issue_number = Number(fs.readFileSync('./NR'));
+            await github.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue_number,
+              body: 'Everything is OK. Thank you for the PR!'
+            });
+
+```
 </details>
 <details>
 <summary><h3>How do I get x commit inside a PR workflow? What do all the different github sha's mean?</h3></summary>
