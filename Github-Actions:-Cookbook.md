@@ -33,9 +33,9 @@ PR branches and their workflows typically live in on a branch on an external for
 
 `workflow_run` jobs do not get access to the calling workflows detail. While one can access some things via the Github API such as head_sha, head_repo, this may not give any PR information. [Github](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/) recommends saving the PR number to an artifact, and using this number to fetch the PR info through the API:
 
-The below workflows are from [this github blog post](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/). It is good reading for understanding this. Note that the receiving job may not be able to use PR focused actions, as these may assume that there is PR related stuff saved in `github.event`.
+Example from [this github blog post](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/) - see this for more explanation and details!
 
-```
+```yml
 name: Receive PR
 
 # read-only repo token
@@ -64,7 +64,7 @@ jobs:
           path: pr/
 ```
 
-```
+```yml
 name: Comment on the pull request
 
 # read-write repo token
