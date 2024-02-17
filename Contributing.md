@@ -9,7 +9,11 @@
 
 * To prevent unknown unknowns, skim the documentation and [What We Didn't Do](https://github.com/conjure-cp/conjure-oxide/wiki/What-We-Didn't-Do).
 
-  * When writing actions / CI, skim the official documentation, then ours on this wiki. There are common patterns not covered in the official docs, and where encountered we try to record them here. 
+## Improving Compilation Speed
+
+Installing [sccache](https://github.com/mozilla/sccache) improves compilation speeds of this project by caching crates and C++ dependencies system-wide. 
+
+* Install [sccache](https://github.com/mozilla/sccache) and follow the setup instructions for Rust. Minion detects and uses sccache out of the box, so no C++ specific installation steps are required.
 
 ## System Requirements
 
