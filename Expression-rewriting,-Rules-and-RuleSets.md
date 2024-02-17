@@ -181,4 +181,14 @@ Normally, one would just construct a vector of `Rule`s and use it as the final o
 
 ### RuleSet ordering
 
-ToDo
+As part of resolving the list of rules to use, we need to take rules from multiple `RuleSet`s and put these rules and their priorities in a `HashMap`. However, the `RuleSet`s may overlap (i.e. contain the same rules but with different priorities), and we want to make sure that, for a given set of `RuleSet`s, the final rule priorities will always be the same.
+
+Normally, this would not be an issues - entries in the `HashMap` would be added and updated as needed as we loop over the `RuleSet`s. However, since the `RuleSet`s are stored in a decentralised registry and are not guaranteed to come in any particular order (i.e. this order may change every time we recompile the project), we need to ensure that the order in which the entries are added to the `HashMap` (and thus the final rule priorities) doesn't change.
+
+To achieve this, we use the following algorithm:
+
+1. Loop over all given `RuleSet`s
+2. Loop over all the rules in a `RuleSet`
+    - If the rule is not present in the `HashMap`
+
+TODO
