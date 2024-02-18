@@ -194,3 +194,6 @@ To achieve this, we use the following algorithm:
         - If this `RuleSet` has a higher `order` then the one that the rule came from, update its priority
         - Otherwise, don't change anything
 
+> [!NOTE] 
+> The `order` of a `RuleSet` should not be thought of as a "priority" and does not affect the priorities of the rules in it.
+> It only provides a consistent order of operations when resolving the final set of rules
