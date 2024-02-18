@@ -114,7 +114,7 @@ Instead, the `Rule` contains the names of the RuleSets that it needs to be added
 
 At runtime, when we first request the `rules` from a `RuleSet`, it retrieves a list of all the rules that reference it by name from the registry, and stores static references to the rules along with their priorities. 
 
-This is done to allow us to statically initialize `Rule`s and `RuleSet`s in a decentralized across multiple files and store them in a single registry. Dynamic data structures (like `Vec` or `HashMap`) cannot be initialized at this stage (Rust has no "life before `main()`"), so we have to initialize them lazily at runtime.
+This is done to allow us to statically initialize `Rule`s and `RuleSet`s in a decentralized way across multiple files and store them in a single registry. Dynamic data structures (like `Vec` or `HashMap`) cannot be initialized at this stage (Rust has no "life before `main()`"), so we have to initialize them lazily at runtime.
 
 ![image](https://github.com/conjure-cp/conjure-oxide/assets/64529579/6d63547c-6ba0-4eeb-b6ad-0f6ef46f4c43)
 
