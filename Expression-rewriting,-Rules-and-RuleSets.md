@@ -189,6 +189,8 @@ To achieve this, we use the following algorithm:
 
 1. Loop over all given `RuleSet`s
 2. Loop over all the rules in a `RuleSet`
-    - If the rule is not present in the `HashMap`
+    - If the rule is not present in the `HashMap`, add it
+    - If the rule is already there:
+        - If this `RuleSet` has a higher `order` then the one that the rule came from, update its priority
+        - Otherwise, don't change anything
 
-TODO
