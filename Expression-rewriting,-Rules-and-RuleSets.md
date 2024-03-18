@@ -90,7 +90,17 @@ The RuleSet object contains the following fields:
 - `name` The name of the rule set.
 - `order` The order of the rule set.
 - `rules` A map of rules to their priorities. This is evaluated lazily at runtime.
-- `dependencies` A list of rule set names that this rule set depends on.
+- `solvers` The solvers that this RuleSet applies for
+- `solver_families` The solver families that this RuleSrt applies for
+
+> [!NOTE] A `RuleSet` would apply if EITHER of the following is true:
+>  - The target solver belongs to its list of `solvers`
+>  - The target solver belongs to a family that is listed in `solver_families`, even if it is not explicitly named in `solvers`
+
+It provides the following public methods:
+
+- `get_dependencies() -> &HashSet<&'static RuleSet>` Get the dependency `RuleSet`s of this `RuleSet` (evaluating them lazily if necessary)
+- `get_rules() -> &HashMap<&'a Rule<'a>, u8>` Get a map of rules to their priorities (performing lazy evaluation - "reversing the arrows" - if necessary)
 
 ## Registering Rule Sets
 
