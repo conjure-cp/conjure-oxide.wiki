@@ -109,13 +109,22 @@ Like `Rule`s, `RuleSet`s may be registered from anywhere within the `conjure_oxi
 They are registered using the `register_rule_set!` macro using the following syntax:
 
 ```
-register_rule_set!("<Rule set name>", <order>, ("<name of dependency RuleSet>", ...));
+register_rule_set!("<Rule set name>", <order>, ("<name of dependency RuleSet>", ...), (<list of solver families>), (<list of solvers>));
+```
+
+If a bracketed list is omited, the corresponding list would be empty. However, you must not break the order.
+For example:
+```rust
+register_rule_set!("MyRuleSet", 10) // This is legal (rule set will have no dependencies, solvers or solver families)
+register_rule_set!("MyRuleSet", 10, ("DependencyRS")) // Also legal
+register_rule_set!("MyRuleSet", 10, (SolverFamily::CNF)) // This is illegal because dependencies come before solver families
+register_rule_set!("MyRuleSet", 10, (), (SolverFamily::CNF)) // But this is fine
 ```
 
 ### Example
 
 ```rust
-register_rule_set!("MyRuleSet", 10, ("DependencyRuleSet", "AnotherRuleSet"));
+register_rule_set!("MyRuleSet", 10, ("DependencyRuleSet", "AnotherRuleSet"), (SolverFamily::CNF), (SolverName::Minion));
 ```
 
 ### Adding Rules to RuleSets
