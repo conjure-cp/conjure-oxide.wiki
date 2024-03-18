@@ -93,7 +93,8 @@ The RuleSet object contains the following fields:
 - `solvers` The solvers that this RuleSet applies for
 - `solver_families` The solver families that this RuleSrt applies for
 
-> [!NOTE] A `RuleSet` would apply if EITHER of the following is true:
+> [!NOTE] 
+> A `RuleSet` would apply if EITHER of the following is true:
 >  - The target solver belongs to its list of `solvers`
 >  - The target solver belongs to a family that is listed in `solver_families`, even if it is not explicitly named in `solvers`
 
