@@ -1,15 +1,18 @@
 # Implementing Uniplates and Biplates with Structure Preserving Trees
-Niklas Dewally <niklas@dewally.com>
-2024-03-21
 
-- [Recap: Uniplates and Biplates.](#recap-uniplates-and-biplates.)
+**Niklas Dewally <niklas@dewally.com>**
+
+**2024-03-21**
+
+- [Recap: Uniplates and Biplates](#recap-uniplates-and-biplates.)
 - [Definition of Children](#definition-of-children)
 - [Storing The Structure of Children](#storing-the-structure-of-children)
 - [Uniplates and Biplates Using Structure Preserving Trees](#uniplates-and-biplates-using-structure-preserving-trees)
+---
 
 In [\#180](https://github.com/conjure-cp/conjure-oxide/pull/180) and [\#259](https://github.com/conjure-cp/conjure-oxide/pull/259) we implemented the basic Uniplate interface and a derive macro to automatically implement it for `enum` types. However, our current implementation is incorrect and problematic: we have defined children wrong; and our children list does not preserve structure, making more complex nested structures hard to recreate in the context function.
 
-### Recap: Uniplates and Biplates.
+### Recap: Uniplates and Biplates
 
 *A quick recap of what we are trying to do - for details, see the [Uniplate Haskell docs](https://hackage.haskell.org/package/uniplate), our Github Issues, and the paper.*
 
