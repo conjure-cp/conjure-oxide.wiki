@@ -1,4 +1,3 @@
-# Implementing Uniplates and Biplates with Structure Preserving Trees
 
 **Niklas Dewally <niklas@dewally.com>**
 
@@ -12,7 +11,7 @@
 
 In [\#180](https://github.com/conjure-cp/conjure-oxide/pull/180) and [\#259](https://github.com/conjure-cp/conjure-oxide/pull/259) we implemented the basic Uniplate interface and a derive macro to automatically implement it for `enum` types. However, our current implementation is incorrect and problematic: we have defined children wrong; and our children list does not preserve structure, making more complex nested structures hard to recreate in the context function.
 
-### Recap: Uniplates and Biplates
+## Recap: Uniplates and Biplates
 
 *A quick recap of what we are trying to do - for details, see the [Uniplate Haskell docs](https://hackage.haskell.org/package/uniplate), our Github Issues, and the paper.*
 
@@ -35,7 +34,7 @@ Biplates provide recursion over instances of type `T` within some other type `U`
 
 These functions are able to be implemented on any data type through macros making Uniplate operations boilerplate free.
 
-### Definition of Children
+## Definition of Children
 
 We currently take *children of T* to mean *direct descendants of T inside T*. However, the correct definition of children is *maximal substructures of type T*.
 
@@ -76,7 +75,7 @@ While a seemingly small difference, this complicates how we reconstruct a node f
 
 We already had this problem dealing with children from lists, but a more general approach is needed.
 
-### Storing The Structure of Children
+## Storing The Structure of Children
 
 How do we know which children go into which fields of the enum variant?
 
@@ -154,7 +153,7 @@ This additionally encodes the information that the second field of `myV` has no 
 
 While this information isn’t too useful for finding or traversing over the target type, it means that the tree structure defines the structure of the target type completely: there are always the same number of tree branches as there are fields in the enum variant.
 
-### Uniplates and Biplates Using Structure Preserving Trees
+## Uniplates and Biplates Using Structure Preserving Trees
 
 Recall that the `uniplate` function returns all *children* of a data structure alongside a *context* function that rebuilds the data structure using some new children.
 
