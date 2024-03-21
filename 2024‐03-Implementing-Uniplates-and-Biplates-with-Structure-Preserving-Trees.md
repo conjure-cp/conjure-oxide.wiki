@@ -17,7 +17,7 @@ In [\#180](https://github.com/conjure-cp/conjure-oxide/pull/180) and [\#259](htt
 
 *A quick recap of what we are trying to do - for details, see the [Uniplate Haskell docs](https://hackage.haskell.org/package/uniplate), our Github Issues, and the paper.*
 
-Uniplates are an easy way to perform recursion over recursive data types.
+Uniplates are an easy way to perform recursion over complex recursive data types.
 
 It is typically used with enums containing multiple variants, many of which may be different types.
 
@@ -81,7 +81,7 @@ We already had this problem dealing with children from lists, but a more general
 
 How do we know which children go into which fields of the enum variant?
 
-For example, consider:
+For example, consider this complicated instance of `T`:
 
 ``` hs
 data T = A T [Integer]
@@ -92,11 +92,7 @@ data T = A T [Integer]
 data U = E T T
        | F Integer
        | G [T] T
-```
 
-Consider this complicated instance of `T`:
-
-``` hs
 myT = C(D([t0,...,t5),G([t6,...,t12],t13))
 ```
 
@@ -143,11 +139,11 @@ myV = (V1
 
 myVChildren = 
   (Many [
-    (One v1), -- V1(XXX,_,_)
-    Zero,     -- V1(_,XXX,_) 
-   (Many [    -- V1(_,_,XXX)
-     (One v2),
-     (One v3)
+    (One v1),  -- V1(XXX,_,_)
+    Zero,      -- V1(_,XXX,_) 
+    (Many [    -- V1(_,_,XXX)
+      (One v2),
+      (One v3)
    ]))
 ```
 
@@ -173,7 +169,7 @@ This is effectively a recursive invocation of `Biplate`.
 
 What happens when we reach a T? Under the normal definition, `Biplate<T,T>` would return its children. This is wrong - we want to return `T` here, not its children!
 
-When `T === U` we need to change the definition of a Biplate: **`Biplate<T,T>` operates over the input structure, not its children.**
+When `T == U` we need to change the definition of a Biplate: **`Biplate<T,T>` operates over the input structure, not its children.**
 
 For our example AST:
 
@@ -190,7 +186,7 @@ data U = E T T
 
 Here are some Biplate and Uniplates and their resultant children trees:
 
-- `Biplate<Integer,T> 1` is `Zero`. (*base case*)
+- `Biplate<Integer,T> 1` is `Zero`.
 
 - `Uniplate<T> (A t [1,2,3])` is `(Many [Biplate<T,T> t ,Zero])`.
 
