@@ -11,7 +11,7 @@
 
 
 1. [[2023‐11: High Level Plan]]
-2. [[2024‐03 Implementing Uniplates and Biplates with Structure Preserving Trees]]
+2. [[2024‐03: Implementing Uniplates and Biplates with Structure Preserving Trees]]
 3. [[Expression rewriting, Rules and RuleSets]]
 4. [[Semantics of Rewriting Expressions with Side‐Effects]]
 
