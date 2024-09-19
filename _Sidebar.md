@@ -1,5 +1,5 @@
 <b>[[Home]]</b>
-<hr/>
+
 <details><summary><b>Contributor's Guide</b></summary>
 
 
@@ -7,7 +7,6 @@
 2. [[Running and writing integration tests]]
 3. [[What we didn't do]]
 </details>
-<hr/>
 <details><summary><b>Design Documents</b></summary>
 
 
@@ -17,7 +16,6 @@
 4. [[Semantics of Rewriting Expressions with Side‐Effects]]
 
 </details>
-<hr/>
 <details>
 <summary><b>CI/CD</b></summary>
 
