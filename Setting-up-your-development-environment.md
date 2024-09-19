@@ -1,0 +1,36 @@
+We require Linux or MacOS for developing and running this project. 
+
+Windows users should install [WSL](https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password), and then follow the Linux (Ubuntu) instructions below:
+
+---
+
+<details><summary><b>Linux (Debian/Ubuntu)</b></summary><br>
+
+The following software is required:
+
+* the latest version of stable Rust, installed using [Rustup](https://www.rust-lang.org/tools/install).
+* a C++ compilation toolchain: `sudo apt install build-essential`
+* [Conjure](https://github.com/conjure-cp/conjure).
+  * **ensure that Conjure is placed early in your PATH to avoid conflicts with ImageMagick's `conjure` command!**
+
+</details>
+
+<details><summary><b>MacOS</b></summary><br>
+
+The following software is required:
+
+* the latest version of stable Rust, installed using [Rustup](https://www.rust-lang.org/tools/install).
+* an XCode Command Line Tools installation (installable using `xcode-select --install`)
+* [Conjure](https://github.com/conjure-cp/conjure).
+
+</details>
+
+<details><summary><b>St Andrews CS Linux Systems</b></summary><br/>
+
+1. Download and install the *pre-built binaries* for [Conjure](https://github.com/conjure-cp/conjure). Place these in `/cs/home/<username>/usr/bin` or elsewhere in your `$PATH`.
+
+2. Install `rustup` and the latest version of Rust through `rustup`. 
+   *The school provided Rust version does not work*.
+   - By default, `rustup` installs to your local home directory; therefore, you may need to re-install `rustup` and Rust after restarting a machine or when using a new lab PC. 
+
+</details>
