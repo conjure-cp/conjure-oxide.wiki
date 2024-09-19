@@ -6,7 +6,7 @@ Windows users should install [WSL](https://learn.microsoft.com/en-us/windows/wsl
 
 <details><summary><b>Linux (Debian/Ubuntu)</b></summary><br>
 
-The following software is required:
+**The following software is required:**
 
 * the latest version of stable Rust, installed using [Rustup](https://www.rust-lang.org/tools/install).
 * a C++ compilation toolchain: `sudo apt install build-essential`
@@ -17,7 +17,7 @@ The following software is required:
 
 <details><summary><b>MacOS</b></summary><br>
 
-The following software is required:
+**The following software is required:**
 
 * the latest version of stable Rust, installed using [Rustup](https://www.rust-lang.org/tools/install).
 * an XCode Command Line Tools installation (installable using `xcode-select --install`)
