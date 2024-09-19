@@ -2,10 +2,10 @@
 
 <details><summary><b>Contributor's Guide</b></summary>
 
-
-1. [[Contributing]]
-2. [[Running and writing integration tests]]
-3. [[What we didn't do]]
+1. [[Setting up your development environment]]
+2. [[Contributing process]]
+3. [[Running and writing integration tests]]
+4. [[What we didn't do]]
 </details>
 <details><summary><b>Design Documents</b></summary>
 
