@@ -1,8 +1,7 @@
-We require Linux or MacOS for developing and running this project. 
+Conjure Oxide supports Linux and Mac.
 
-Windows users should install [WSL](https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password), and then follow the Linux (Ubuntu) instructions below:
+Windows users should install [WSL](https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password) and follow the Linux (Ubuntu) instructions below:
 
----
 
 <details><summary><b>Linux (Debian/Ubuntu)</b></summary><br>
 
@@ -34,3 +33,11 @@ Windows users should install [WSL](https://learn.microsoft.com/en-us/windows/wsl
    - By default, `rustup` installs to your local home directory; therefore, you may need to re-install `rustup` and Rust after restarting a machine or when using a new lab PC. 
 
 </details>
+
+---
+
+### Improving Compilation Speed
+
+Installing [sccache](https://github.com/mozilla/sccache) improves compilation speeds of this project by caching crates and C/C++ dependencies system-wide. 
+
+* Install [sccache](https://github.com/mozilla/sccache) and follow the setup instructions for Rust. Minion detects and uses sccache out of the box, so no C++ specific installation steps are required.
