@@ -93,6 +93,6 @@ This is nice in the sense that there is less "ugliness" when creating expression
 <img src="https://github.com/conjure-cp/conjure-oxide/assets/27870413/09726bf0-c2ef-4056-b7c3-e011f148774b" width="300" height="600">
 
 ### What we did do
-Due to this issue we decided that a simpler implementation where metadata is explicitly required every time but could be set to some empty metadata object was more practical. More details on this implementation can found in **Near Future PR**
+Due to this issue we decided that a simpler implementation where metadata is explicitly required every time but could be set to some empty metadata object was more practical. More details on this implementation can found in [Near Future PR](https://github.com/conjure-cp/conjure-oxide/pull/233)
 
 </details>
