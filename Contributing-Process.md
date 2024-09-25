@@ -3,6 +3,7 @@
 - Create a pull request as soon as you want others to be able to see your progress, comment, help.
 - Keep the PR in draft status until you think it's ready to be merged.
 - Assign PR to reviewer(s) when it's ready to be merged.
+    - Assign Oz as a reviewer when ready to merge.
 - We are happy to squash-merge, so feel free to push small commits to the PR. You can also tidy up the history (i.e. force-push) instead of a squash-merge if you choose to do that.
 
 
