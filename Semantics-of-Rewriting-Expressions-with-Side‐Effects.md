@@ -1,3 +1,5 @@
+Author: _Felix Leitner_
+
 ## Overview
 
 When rewriting expressions, a rule may occasionally introduce new variables and constraints. For example, a rule which handles the `Min` expression may introduce a new variable `aux` which represents the minimum value itself, and introduce constraints `aux <= x` for each `x` in the original `Min` expression. Conjure and Conjure Oxide provide similar methods of achieving these "side-effects".
