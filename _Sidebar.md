@@ -6,6 +6,7 @@
 2. [[Contributing process]]
 3. [[Running and writing integration tests]]
 4. [[What we didn't do]]
+5. [[This is how we work]]
 </details>
 <details><summary><b>Design Documents</b></summary>
 
