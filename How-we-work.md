@@ -30,7 +30,7 @@ We agree to adhere to the following guidelines when engaging in group work.
 - **GitHub**: We use GitHub as our main platform for code collaboration and version control.
 - **Teams**: We use Teams for day to day communications.
 - **Weekly report**: We use a web form to provide an update to the supervisors every week. This is not assessed and doesn't strictly follow the reflective writing methods. However, [this resource on the Gibbs reflective cycle](https://reflection.ed.ac.uk/reflectors-toolkit/reflecting-on-experience/gibbs-reflective-cycle) may still be helpful when approaching the weekly form and how to use the form effectively.
-- **Weekly meetings**: The whole group meets once a week. Before this meeting everyone fills in the weekly report. (mention minutes)
+- **Weekly meetings**: The whole group meets once a week. Before this meeting everyone fills in the weekly report. We take minutes at these meetings.
 
 
 ## Best Practices for Collaboration
