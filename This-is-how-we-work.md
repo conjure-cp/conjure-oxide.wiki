@@ -17,7 +17,8 @@ Welcome to the team! This page will help you get acquainted with our workflow an
 
 ### **2. Show, Don’t Tell**
    - Share your experiences and insights! Use GitHub or Microsoft Teams to share updates, challenges, and breakthroughs with the rest of the team.
-   - Showing real examples helps others understand your approach and may inspire new ideas.
+   - Showing real examples means other can more easily help you, it can help others understand your approach and may inspire new ideas.
+   - High-level explanations can inadvertantly hide important details. Showing the actual artefact (whether it's code, a design document or something else) together with your high-level commentary eliminates this risk.
 
 ### **3. Begin with Specifications**
    - Before you start coding, document your plan. Write out specifications or create a rough outline of what you're working on, including examples where possible.
