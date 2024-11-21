@@ -4,7 +4,9 @@ Welcome to the team! This page will help you get acquainted with our workflow an
 
 
 ## **Primary Tools**
-- **GitHub**: We use GitHub as our main platform for code collaboration and version control. 
+- **GitHub**: We use GitHub as our main platform for code collaboration and version control.
+- **Teams**: We use Teams for day to day communications.
+- **Weekly report**: We use a web form to provide an update to the supervisors every week. This is not assessed and doesn't strictly follow the reflective writing methods. However, [this resource on the Gibbs reflective cycle](https://reflection.ed.ac.uk/reflectors-toolkit/reflecting-on-experience/gibbs-reflective-cycle) may still be helpful when approaching the weekly form and how to use the form effectively.
 
 
 ## **Best Practices for Collaboration**
