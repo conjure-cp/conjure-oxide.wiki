@@ -4,6 +4,6 @@ This wiki is primarily the developer documentation (at the moment, we will proba
 
 The project is implemented by students and staff at the University of St Andrews. All of the code we produce is open-source and is released under the [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/) license, unless otherwise specified.
 
-- TBA: links to rust docs
+- [API documentation](https://conjure-cp.github.io/conjure-oxide/docs/)
 - TBA: The Github actions setup
 - etc...
