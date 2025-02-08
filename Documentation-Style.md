@@ -21,7 +21,7 @@ Our documentation is inline with the code. The reader is likely to skim it while
 - Explain any details that are **not** obvious from the method signature, such as:
   - Details of the method's "contract" that can't be easily encoded in the type system
     > (E.g: *"The input must be a sorted slice of positive integers"*; *"The given expression will be modified in-place"*)
-  - Non-trivial situations where the method may panic or cause unintended behaviour
+  - Non-trivial situations where the method may `panic!` or cause unintended behaviour
     > (E.g: *"Panics if the connection terminates while the stream is being read"*)
   - Any `unsafe` things a method does
     > (E.g: *"We type-cast the given pointer with `mem::transmute`. This is safe because..."*)
