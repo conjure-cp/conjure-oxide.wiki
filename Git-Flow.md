@@ -44,7 +44,6 @@ feat(parser): add letting statements
 - `fix`: fixing bugs in production code
 - `style`: purely stylistic changes to the code (e.g. indentation, semicolons, etc) that do not affect behaviour
 - `refactor`: changes of production code that do not add new features or fix specific bugs
-              (e.g. cleanup, renaming, etc)
 - `test`: adding, updating, or refactoring test code
 - `doc`: adding or updating documentation
 
