@@ -25,7 +25,7 @@ To keep the commit history on the main repository clean, it is good practice to 
     git push
     ```
   - Once your PR is ready to merge, these fixup commits can be merged into their original commits like so:
-    ``
+    ``sh
     git rebase --autosquash main
     git push --force
     ``
