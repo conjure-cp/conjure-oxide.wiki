@@ -20,16 +20,16 @@ To keep the commit history on the main repository clean, it is good practice to 
 
 - If you're comfortable with using git, you can tidy up your commit history using "fixup commits":
   - To make a change to a commit (e.g. addressing a code review comment):
-  ```sh
-  git commit --fixup <commit>
-  git push
-  ```
-  Once your PR is ready to merge, these fixup commits can be merged into their original commits like so:
-  ``
-  git rebase --autosquash main
-  git push --force
-  ``
-  See TODO for more info!
+    ```sh
+    git commit --fixup <commit>
+    git push
+    ```
+  - Once your PR is ready to merge, these fixup commits can be merged into their original commits like so:
+    ``
+    git rebase --autosquash main
+    git push --force
+    ``
+  - See TODO for more info!
 - Otherwise, make sure that you "squash" all your commits into a single merge commit.
   You can do this by selecting "squash and merge" in the GitHub UI.
 
