@@ -1,4 +1,5 @@
 > *"Omit needless words"*
+>
 > (c) William Strunk
 
 # Key Points 
