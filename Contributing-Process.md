@@ -29,7 +29,7 @@ To keep the commit history on the main repository clean, it is good practice to 
     git rebase --autosquash main
     git push --force
     ```
-  - See TODO for more info!
+  - See [[Git Flow]] for more info!
 - Otherwise, make sure that you "squash" all your commits into a single merge commit.
   You can do this by selecting "squash and merge" in the GitHub UI.
 
