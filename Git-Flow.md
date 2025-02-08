@@ -34,7 +34,7 @@ feat(parser): add letting statements
 |    |        |
 |    |        +--> Summary in present tense.
 |    |
-|    +--> Area of the project affected by the change
+|    +--> Area of the project affected by the change.
 |
 +-------> Type: chore, docs, feat, fix, refactor, style, or test.
 ```
