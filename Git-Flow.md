@@ -89,9 +89,8 @@ git push --force
 We have CI checks to block accidental merging of `fixup!` commits.
 
 See:
-
-    https://rietta.com/blog/git-rebase-autosquash-code-reviews/
-    https://git-scm.com/docs/git-commit#Documentation/git-commit.txt---fixupamendrewordltcommitgt
+- https://rietta.com/blog/git-rebase-autosquash-code-reviews/
+-  https://git-scm.com/docs/git-commit#Documentation/git-commit.txt---fixupamendrewordltcommitgt
 
 # Before your PR is merged
 
