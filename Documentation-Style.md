@@ -20,7 +20,6 @@ Our documentation is inline with the code. The reader is likely to skim it while
   - Example snippets for non-trivial methods
 - Explain any details that are **not** obvious from the method signature, such as:
   - Details of the method's "contract" that can't be easily encoded in the type system
-
     (E.g: *"The input must be a sorted slice of positive integers"*; *"The given expression will be modified in-place"*)
 
   - Non-trivial situations where the method may panic or cause unintended behaviour
