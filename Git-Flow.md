@@ -3,7 +3,7 @@
 > [!TIP] 
 > We Use [Github Flow](https://guides.github.com/introduction/flow/index.html), so All Code Changes Happen Through Pull Requests
 
-Pull requests are the best way to propose changes to the codebase (we use [Github Flow](https://guides.github.com/introduction/flow/index.html)). We actively welcome your pull requests:
+Our development process is as follows:
 
 1. Make a fork.
 2. Create a branch on your fork, do not develop on main.
@@ -18,6 +18,10 @@ Pull requests are the best way to propose changes to the codebase (we use [Githu
 5. Once Oz has approved the PR:
    - Update your PR to main by rebase or merge. This can be done through the Github UI or locally.
    - Cleanup your git history (see below) or request your PR to be squash merged.
+
+# Commit and PR Titles 
+
+We use [Semantic PR / Commit messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716).
 
 # Amending your PR and Force Pushes
 
