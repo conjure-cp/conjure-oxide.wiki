@@ -43,7 +43,8 @@ feat(parser): add letting statements
 - `chore`: changes to build scripts, CI, dependency updates; does not affect production code
 - `fix`: fixing bugs in production code
 - `style`: purely stylistic changes to the code (e.g. indentation, semicolons, etc) that do not affect behaviour
-- `refactor`: cleanup / refactoring of production code (renaming, splitting up, etc.) that do not add new features or fix specific bugs
+- `refactor`: changes of production code that do not add new features or fix specific bugs
+              (e.g. cleanup, renaming, etc)
 - `test`: adding, updating, or refactoring test code
 - `doc`: adding or updating documentation
 
