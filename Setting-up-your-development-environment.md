@@ -7,10 +7,12 @@ Windows users should install [WSL](https://learn.microsoft.com/en-us/windows/wsl
 
 **The following software is required:**
 
-* the latest version of stable Rust, installed using [Rustup](https://www.rust-lang.org/tools/install).
-* a C/C++ compilation toolchain and libraries: `sudo apt install build-essential libclang-dev`
+- The latest version of stable Rust, installed using [Rustup](https://www.rust-lang.org/tools/install).
+- A C/C++ compilation toolchain and libraries:
+  - Debian, Ubuntu and derivatives: `sudo apt install build-essential libclang-dev`
+  - Fedora: `sudo dnf group install c-development` and `sudo dnf install clang-devel`
 * [Conjure](https://github.com/conjure-cp/conjure).
-  * **ensure that Conjure is placed early in your PATH to avoid conflicts with ImageMagick's `conjure` command!**
+  - **Ensure that Conjure is placed early in your PATH to avoid conflicts with ImageMagick's `conjure` command!**
 
 </details>
 
