@@ -4,9 +4,10 @@
 
 1. [[Setting up your development environment]]
 2. [[Contributing process]]
-3. [[Running and writing integration tests]]
-4. [[What we didn't do]]
-5. [[How we work]]
+3. [[Git Flow]]
+4. [[Running and writing integration tests]]
+5. [[What we didn't do]]
+6. [[How we work]]
 </details>
 <details><summary><b>Design Documents</b></summary>
 
