@@ -23,6 +23,39 @@ Our development process is as follows:
 
 We use [Semantic PR / Commit messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716).
 
+Format: `<type>(<scope>): <subject>`
+(`<scope>` is optional)
+
+## Example 
+
+```
+feat(parser): add letting statements
+^--^  ^------------^
+|     |
+|     +-> Summary in present tense.
+|
++-------> Type: chore, docs, feat, fix, refactor, style, or test.
+```
+
+## Types 
+
+- `feat`: new features for the end user
+- `chore`: changes to build scripts, CI, dependency updates; does not affect production code
+- `fix`: fixing bugs in production code
+- `style`: purely stylistic changes to the code (e.g. indentation, semicolons, etc) that do not affect behaviour
+- `refactor`: cleanup / refactoring of production code (renaming, splitting up, etc.) that do not add new features or fix specific bugs
+- `test`: adding, updating, or refactoring test code
+- `doc`: adding or updating documentation
+
+# PR Messages
+
+Your pull request should contain a brief description explaining:
+- What changes you are making
+- Why they are necessary
+- Any significant changes that may break other people's work
+
+Additionally, you can link your PR to an issue. For example: `closes issue #42`.
+
 # Amending your PR and Force Pushes
 
 You should avoid rebasing, amending, and force-pushing changes during PR review.
