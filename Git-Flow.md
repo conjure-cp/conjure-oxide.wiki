@@ -19,6 +19,13 @@ Our development process is as follows:
    - Update your PR to main by rebase or merge. This can be done through the Github UI or locally.
    - Cleanup your git history (see below) or request your PR to be squash merged.
 
+# Style
+
+- Run `cargo fmt` in the project directory to automatically format code
+- Use `cargo clippy` to lint the code and identify any common issues
+
+See: [[Documentation Style]] and [[Rust Coding Style]] (TODO)
+
 # Commit and PR Titles 
 
 We use [Semantic PR / Commit messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716).
