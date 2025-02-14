@@ -11,6 +11,7 @@ A block-editor web app for essence built using [blockly](https://developers.goog
 
 - [guides](https://developers.google.com/blockly/guides/get-started/what-is-blockly)
 - [defining custom blocks](https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks)
+- [tree sitter grammar functions that need overloading](https://tree-sitter.github.io/tree-sitter/creating-parsers/2-the-grammar-dsl.html)
 
 ## Common Issues
 
