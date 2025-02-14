@@ -10,6 +10,7 @@ A block-editor web app for essence built using [blockly](https://developers.goog
     - [build a custom generator](https://blocklycodelabs.dev/codelabs/custom-generator/index.html?index=..%2F..index#0)
 
 - [guides](https://developers.google.com/blockly/guides/get-started/what-is-blockly)
+- [defining custom blocks](https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks)
 
 ## Common Issues
 
