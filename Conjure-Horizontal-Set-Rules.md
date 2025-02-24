@@ -196,7 +196,7 @@ _- Set-supsetEq_
 >             )
 > ```
 > * Example: 
-> > * set-intersect rule appears within problem C = A intersect B, after applying set-equals, set-subsetEq
+> > * set-intersect rule appears within problem C = A intersect B, after applying set-equals, set-subsetEq, set-in
 > > * q4 is quantified in a former step, it is an element in C
 > > * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A intersect B such that q5 equals q4"
 > > * translates "q5 <- A intersect B" to "q5 <- A, q5 in B", i.e. check for existence of q5 in A, and additional condition, q5 must be in B.
@@ -221,7 +221,6 @@ _- Set-supsetEq_
 > > * for set y, the additional condition "i not in x" is added to prevent double counting (relevant for sums)
 > * Code:
 > ```
-> rule_Union = "set-union" `namedRule` theRule where
 >     theRule (Comprehension body gensOrConds) = do
 >         (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
 >             Generator (GenInExpr pat@(Single iPat) expr) -> return (pat, iPat, matchDef opToSet expr)
@@ -252,10 +251,9 @@ _- Set-supsetEq_
 >                     ++ gocAfter
 >                 ]
 >             )
->     theRule _ = na "rule_Union"
 > ```
 > * Example:
-> > * set-union rule appears within problem C = A union B, after applying set-equals, set-subsetEq
+> > * set-union rule appears within problem C = A union B, after applying set-equals, set-subsetEq, set-in
 > > * q4 is quantified in a former step, it is an element in C (Context #3)
 > > * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A union B such that q5 equals q4"
 > > * translates "[q5 = q4 | q5 <- A union B]" to return the matrix "flatten([[q5 = q4 | q5 <- A], [q5 = q4 | q5 <- B, !(q5 in A)]; int(1..2)])"
@@ -274,9 +272,14 @@ _- Set-supsetEq_
 > ```
 
 - Set-difference (describes a new set)
-> Code:
+> * rule for set difference. defines that an element is in the difference of two sets when it is in the former but not in the latter.
+> * similar structure as comprehension literal rule, only used within generators or conditions 
+> 1. attempts to match generator to pattern and expression: pattern "_quantified variable_ <-" and expression with a modifier operator (if present) applied to a set/multiset/relation "s"
+> 2. attempts to match s to "x - y"
+> 3. checks x is a set, multiset, function, or relation
+> 4. returns comprehension with same body as original, same gocBefore, gocAfter. Generator is replaced by original generator applied only to x, with additional condition "i not in y"
+> * Code:
 > ```
-> rule_Difference = "set-difference" `namedRule` theRule where
 >     theRule (Comprehension body gensOrConds) = do
 >         (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
 >             Generator (GenInExpr pat@(Single iPat) expr) -> return (pat, iPat, expr)
@@ -301,14 +304,16 @@ _- Set-supsetEq_
 >                        ]
 >                     ++ gocAfter
 >             )
->     theRule _ = na "rule_Difference"
 > ```
-> Example:
+> * Example: 
+> > * set-difference rule appears within problem C = A - B, after applying set-equals, set-subsetEq, set-in
+> > * q4 is quantified in a former step, it is an element in C (Context #3)
+> > * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A - B such that q5 equals q4"
+> > * translates "q5 <- A - B" to "q5 <- A, !(q5 in B)"
 > ```
 > Picking the first option: Question 1: [q5 = q4 | q5 <- A - B]
 >                               Context #1: or([q5 = q4 | q5 <- A - B])
->                               Context #3: and([or([q5 = q4 | q5 <- A - B]) | q4 : int(0..4), C_Occurrence[q4]])
->                               Context #5: and([or([q5 = q4 | q5 <- A - B]) | q4 : int(0..4), C_Occurrence[q4]]) /\ A - B subsetEq C
+>                               Context #3: and([or([q5 = q4 | q5 <- A - B]) | q4 : int(0..6), C_Occurrence[q4]])
 >     Answer 1: set-difference: Horizontal rule for set difference
 >               [q5 = q4 | q5 <- A - B] ~~> [q5 = q4 | q5 <- A, !(q5 in B)]
 > ```
