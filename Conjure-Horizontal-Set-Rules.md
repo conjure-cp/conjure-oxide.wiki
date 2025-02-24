@@ -162,10 +162,10 @@ _- Set-supsetEq_
 - Set-intersect (describes a new set)
 > * rule for set intersection. defines that an element is in the intersection of two sets when it is in both sets.
 > * similar structure as comprehension literal rule, only used within generators or conditions
-> 1. attempts to match generator to pattern and expression: pattern "_quantified variable_ <-" and expression with a modifier operator applied to a set/multiset/relation "s"
+> 1. attempts to match generator to pattern and expression: pattern "_quantified variable_ <-" and expression with a modifier operator (if present) applied to a set/multiset/relation "s"
 > 2. attempts to match s to "x intersect y"
 > 3. checks x is a set, multiset, function, or relation
-> 4. replaces generator with same pattern applied to x, and adds the condition that the relevant quantified variable must be in y.
+> 4. replaces generator with same pattern and modifier (if present) applied to x, and adds the condition that the relevant quantified variable must be in y.
 > > * i.e. "i <- x intersect y" becomes "i <- x, i in y"
 > * Code:
 > ```
@@ -211,99 +211,107 @@ _- Set-supsetEq_
 - Set-union (describes a new set)
 > * rule for set union. defines that an element is in the union of two sets when it is in at least one of the sets.
 > * similar structure as comprehension literal rule, only used within generators or conditions 
-> 1. attempts to match generator to pattern and expression: pattern "_quantified variable_ <-" and expression with a modifier operator applied to a set/multiset/relation "s"
+> 1. attempts to match generator to pattern and expression: pattern "_quantified variable_ <-" and expression with a modifier operator (if present) applied to a set/multiset/relation "s"
 > 2. attempts to match s to "x union y"
 > 3. checks x is a set, multiset, function, or relation
 > 4. creates abstract matrix containing two comprehensions: 
 > > * both comprehensions have body from original comprehension
 > > * both comprehensions have a generator with same pattern on same quantified variable. 
-> > * expressions in generators consist of same modifier operator applied to only set x and only set y respectively
+> > * expressions in generators consist of same modifier operator (if present) applied to only set x and only set y respectively
+> > * for set y, the additional condition "i not in x" is added to prevent double counting (relevant for sums)
 > * Code:
 > ```
-rule_Union = "set-union" `namedRule` theRule where
-    theRule (Comprehension body gensOrConds) = do
-        (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
-            Generator (GenInExpr pat@(Single iPat) expr) -> return (pat, iPat, matchDef opToSet expr)
-            _ -> na "rule_Union"
-        (mkModifier, s)    <- match opModifier expr
-        (x, y)             <- match opUnion s
-        tx                 <- typeOf x
-        case tx of
-            TypeSet{}      -> return ()
-            TypeMSet{}     -> return ()
-            TypeFunction{} -> return ()
-            TypeRelation{} -> return ()
-            _              -> failDoc "type incompatibility in union operator"
-        let i = Reference iPat Nothing
-        return
-            ( "Horizontal rule for set union"
-            , return $ make opFlatten $ AbstractLiteral $ AbsLitMatrix
-                (DomainInt TagInt [RangeBounded 1 2])
-                [ Comprehension body
-                    $  gocBefore
-                    ++ [ Generator (GenInExpr pat (mkModifier x)) ]
-                    ++ gocAfter
-                , Comprehension body
-                    $  gocBefore
-                    ++ [ Generator (GenInExpr pat (mkModifier y))
-                       , Condition [essence| !(&i in &x) |]
-                       ]
-                    ++ gocAfter
-                ]
-            )
-    theRule _ = na "rule_Union"
-```
-Example:
-```
-Picking the first option: Question 1: [q5 = q4 | q5 <- B union C]
-                              Context #1: or([q5 = q4 | q5 <- B union C])
-                              Context #3: and([or([q5 = q4 | q5 <- B union C]) | q4 : int(0..4), A_Occurrence[q4]])
-                              Context #5: and([or([q5 = q4 | q5 <- B union C]) | q4 : int(0..4), A_Occurrence[q4]]) /\ B union C subsetEq A
-    Answer 1: set-union: Horizontal rule for set union
-              [q5 = q4 | q5 <- B union C]
-              ~~>
-              flatten([[q5 = q4 | q5 <- B], [q5 = q4 | q5 <- C, !(q5 in B)];
-                           int(1..2)])
-```
+> rule_Union = "set-union" `namedRule` theRule where
+>     theRule (Comprehension body gensOrConds) = do
+>         (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
+>             Generator (GenInExpr pat@(Single iPat) expr) -> return (pat, iPat, matchDef opToSet expr)
+>             _ -> na "rule_Union"
+>         (mkModifier, s)    <- match opModifier expr
+>         (x, y)             <- match opUnion s
+>         tx                 <- typeOf x
+>         case tx of
+>             TypeSet{}      -> return ()
+>             TypeMSet{}     -> return ()
+>             TypeFunction{} -> return ()
+>             TypeRelation{} -> return ()
+>             _              -> failDoc "type incompatibility in union operator"
+>         let i = Reference iPat Nothing
+>         return
+>             ( "Horizontal rule for set union"
+>             , return $ make opFlatten $ AbstractLiteral $ AbsLitMatrix
+>                 (DomainInt TagInt [RangeBounded 1 2])
+>                 [ Comprehension body
+>                     $  gocBefore
+>                     ++ [ Generator (GenInExpr pat (mkModifier x)) ]
+>                     ++ gocAfter
+>                 , Comprehension body
+>                     $  gocBefore
+>                     ++ [ Generator (GenInExpr pat (mkModifier y))
+>                        , Condition [essence| !(&i in &x) |]
+>                        ]
+>                     ++ gocAfter
+>                 ]
+>             )
+>     theRule _ = na "rule_Union"
+> ```
+> * Example:
+> > * set-union rule appears within problem C = A union B, after applying set-equals, set-subsetEq
+> > * q4 is quantified in a former step, it is an element in C (Context #3)
+> > * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A union B such that q5 equals q4"
+> > * translates "[q5 = q4 | q5 <- A union B]" to return the matrix "flatten([[q5 = q4 | q5 <- A], [q5 = q4 | q5 <- B, !(q5 in A)]; int(1..2)])"
+> > * "q5 = q4" is the body of the comprehension, the pattern "q5 <-" is applied to both A and B in the respective entries of the matrix
+> > * additional condition "!(q5 in A)" for the second comprehension, to prevent double counting
+> > * i.e. check for existence of q5 in either A or B.
+> ```
+> Picking the first option: Question 1: [q5 = q4 | q5 <- A union B]
+>                               Context #1: or([q5 = q4 | q5 <- A union B])
+>                               Context #3: and([or([q5 = q4 | q5 <- A union B]) | q4 : int(0..6), C_Occurrence[q4]])
+>     Answer 1: set-union: Horizontal rule for set union
+>               [q5 = q4 | q5 <- A union B]
+>               ~~>
+>               flatten([[q5 = q4 | q5 <- A], [q5 = q4 | q5 <- B, !(q5 in A)];
+>                            int(1..2)])
+> ```
+
 - Set-difference (describes a new set)
-Code:
-```
-rule_Difference = "set-difference" `namedRule` theRule where
-    theRule (Comprehension body gensOrConds) = do
-        (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
-            Generator (GenInExpr pat@(Single iPat) expr) -> return (pat, iPat, expr)
-            _ -> na "rule_Difference"
-        (mkModifier, s)    <- match opModifier expr
-        (x, y)             <- match opMinus s
-        tx                 <- typeOf x
-        case tx of
-            TypeSet{}      -> return ()
-            TypeMSet{}     -> return ()
-            TypeFunction{} -> return ()
-            TypeRelation{} -> return ()
-            _              -> failDoc "type incompatibility in difference operator"
-        let i = Reference iPat Nothing
-        return
-            ( "Horizontal rule for set difference"
-            , return $
-                Comprehension body
-                    $  gocBefore
-                    ++ [ Generator (GenInExpr pat (mkModifier x))
-                       , Condition [essence| !(&i in &y) |]
-                       ]
-                    ++ gocAfter
-            )
-    theRule _ = na "rule_Difference"
-```
-Example:
-```
-Picking the first option: Question 1: [q5 = q4 | q5 <- A - B]
-                              Context #1: or([q5 = q4 | q5 <- A - B])
-                              Context #3: and([or([q5 = q4 | q5 <- A - B]) | q4 : int(0..4), C_Occurrence[q4]])
-                              Context #5: and([or([q5 = q4 | q5 <- A - B]) | q4 : int(0..4), C_Occurrence[q4]]) /\ A - B subsetEq C
-    Answer 1: set-difference: Horizontal rule for set difference
-              [q5 = q4 | q5 <- A - B] ~~> [q5 = q4 | q5 <- A, !(q5 in B)]
-```
+> Code:
+> ```
+> rule_Difference = "set-difference" `namedRule` theRule where
+>     theRule (Comprehension body gensOrConds) = do
+>         (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
+>             Generator (GenInExpr pat@(Single iPat) expr) -> return (pat, iPat, expr)
+>             _ -> na "rule_Difference"
+>         (mkModifier, s)    <- match opModifier expr
+>         (x, y)             <- match opMinus s
+>         tx                 <- typeOf x
+>         case tx of
+>             TypeSet{}      -> return ()
+>             TypeMSet{}     -> return ()
+>             TypeFunction{} -> return ()
+>             TypeRelation{} -> return ()
+>             _              -> failDoc "type incompatibility in difference operator"
+>         let i = Reference iPat Nothing
+>         return
+>             ( "Horizontal rule for set difference"
+>             , return $
+>                 Comprehension body
+>                     $  gocBefore
+>                     ++ [ Generator (GenInExpr pat (mkModifier x))
+>                        , Condition [essence| !(&i in &y) |]
+>                        ]
+>                     ++ gocAfter
+>             )
+>     theRule _ = na "rule_Difference"
+> ```
+> Example:
+> ```
+> Picking the first option: Question 1: [q5 = q4 | q5 <- A - B]
+>                               Context #1: or([q5 = q4 | q5 <- A - B])
+>                               Context #3: and([or([q5 = q4 | q5 <- A - B]) | q4 : int(0..4), C_Occurrence[q4]])
+>                               Context #5: and([or([q5 = q4 | q5 <- A - B]) | q4 : int(0..4), C_Occurrence[q4]]) /\ A - B subsetEq C
+>     Answer 1: set-difference: Horizontal rule for set difference
+>               [q5 = q4 | q5 <- A - B] ~~> [q5 = q4 | q5 <- A, !(q5 in B)]
+> ```
 
 _- Set-Powerset-difference_
 _- Set-Powerset-comprehension_
