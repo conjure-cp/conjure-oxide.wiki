@@ -1,8 +1,11 @@
 - Set-Comprehension-Literal
-> identifies set literal and converts to matrix literal containing the same elements of the same type as the set.
+> identifies set literal in problem and converts to matrix literal containing the same elements of the same type as the set.
 > 1. takes in Comprehension containing a "body" and generators or conditions "gensOrConds"
 > 2. matches "gensOrConds" to a tuple containing the Generator "(pat,expr)", between two generators or conditions, "gocBefore" and "gocAfter"
-> 3. identifies generator containing pattern, expression
+> 3. identifies generator containing pattern and expression, attempts to match expression to a set or multiset
+> 4. stores elements of set literal in a list of relevant type "tau"
+> 5. creates matrix literal of type "tau" containing same elements as set literal
+> 6. returns original comprehension with same body, gocBefore, gocAfter, middle Generator with same pattern but matrix literal replaces set literal 
 > * Code:
 > ```
 >     theRule (Comprehension body gensOrConds) = do
@@ -23,7 +26,24 @@
 >                      ++ gocAfter
 >             )
 > ```
-- Set-eq
+> * Example:
+> > * set-comprehension-literal rule appears within problem: "letting A be {1,5,3}, find B : set of int(0..6), such that B subsetEq A"
+> > * here the body of the comprehension is "q3 = q2", the gensOrConds is the single Generator "q3 <- {1,3,5}"
+> > * the set literal expression {1,3,5} is replaced with the matrix literal [1,3,5; int(1..3)], the pattern "q3 <-" and the body are left unaffected.
+> > * context:
+> > > * q2 is a quantified variable in larger scope (Context #3) -- using Occurrence representation here, used to iterate over elements in B
+> > > * q3 is the quantified variable used to check that each q2 is an element from A = {1,3,5}
+> ```
+> Picking the first option: Question 1: [q3 = q2 | q3 <- {1, 3, 5}]
+>                               Context #1: or([q3 = q2 | q3 <- {1, 3, 5}])
+>                               Context #3: and([or([q3 = q2 | q3 <- {1, 3, 5}]) | q2 : int(0..6), B_Occurrence[q2]])
+>     Answer 1: set-comprehension-literal: Comprehension on set literals
+>               [q3 = q2 | q3 <- {1, 3, 5}]
+>               ~~>
+>               [q3 = q2 | q3 <- [1, 3, 5; int(1..3)]]
+> ```
+
+- Set-eq (boolean)
 > * rule for set equality, checks if two sets are equal, i.e. they contain the same elements
 > 1. identifies pattern: "x eq y"
 > 2. checks that x and y are sets
@@ -50,7 +70,7 @@
 >               A = B union C ~~> A subsetEq B union C /\ B union C subsetEq A
 > ```
 
-- Set-neq
+- Set-neq (boolean)
 > * rule for set inequality
 > 1. identifies pattern: "x != y"
 > 2. checks that x and y are sets
@@ -84,8 +104,8 @@
 >               or([!(q4 in A) | q4 <- B union C])
 > ```
 
-- Set-subsetEq
-> * rule for subsetEq, checks if one set is contained in another, **they may be equal**
+- Set-subsetEq (boolean)
+> * rule for subsetEq, checks if one set is contained in another, **they may be equal** 
 > 1. identifies pattern: "x subsetEq y"
 > 2. checks that x and y are sets
 > 3. translates x is subsetEq of y to all elements in x are in y 
@@ -112,7 +132,7 @@
 >               A subsetEq B ~~> and([q3 in B | q3 <- A])
 > ```
 
-- Set-subset 
+- Set-subset (boolean)
 > * rule for subset, checks if one set is **strictly** contained in another, they cannot be equal
 > 1. identifies pattern: "a subset b"
 > 2. checks that a and b are sets
@@ -139,9 +159,14 @@
 _- Set-supset_
 _- Set-supsetEq_
 
-- Set-intersect
+- Set-intersect (describes a new set)
 > * rule for set intersection. defines that an element is in the intersection of two sets when it is in both sets.
-> 1. 
+> * similar structure as comprehension literal rule, only used within generators or conditions
+> 1. attempts to match generator to pattern and expression: pattern "_quantified variable_ <-" and expression with a modifier operator applied to a set/multiset/relation "s"
+> 2. attempts to match s to "x intersect y"
+> 3. checks x is a set, multiset, function, or relation
+> 4. replaces generator with same pattern applied to x, and adds the condition that the relevant quantified variable must be in y.
+> > * i.e. "i <- x intersect y" becomes "i <- x, i in y"
 > * Code:
 > ```
 > theRule (Comprehension body gensOrConds) = do
@@ -183,9 +208,18 @@ _- Set-supsetEq_
 >               [q5 = q4 | q5 <- A intersect B] ~~> [q5 = q4 | q5 <- A, q5 in B]
 > ```
 
-- Set-union
-Code:
-```
+- Set-union (describes a new set)
+> * rule for set union. defines that an element is in the union of two sets when it is in at least one of the sets.
+> * similar structure as comprehension literal rule, only used within generators or conditions 
+> 1. attempts to match generator to pattern and expression: pattern "_quantified variable_ <-" and expression with a modifier operator applied to a set/multiset/relation "s"
+> 2. attempts to match s to "x union y"
+> 3. checks x is a set, multiset, function, or relation
+> 4. creates abstract matrix containing two comprehensions: 
+> > * both comprehensions have body from original comprehension
+> > * both comprehensions have a generator with same pattern on same quantified variable. 
+> > * expressions in generators consist of same modifier operator applied to only set x and only set y respectively
+> * Code:
+> ```
 rule_Union = "set-union" `namedRule` theRule where
     theRule (Comprehension body gensOrConds) = do
         (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
@@ -231,7 +265,7 @@ Picking the first option: Question 1: [q5 = q4 | q5 <- B union C]
               flatten([[q5 = q4 | q5 <- B], [q5 = q4 | q5 <- C, !(q5 in B)];
                            int(1..2)])
 ```
-- Set-difference
+- Set-difference (describes a new set)
 Code:
 ```
 rule_Difference = "set-difference" `namedRule` theRule where
@@ -275,7 +309,7 @@ _- Set-Powerset-difference_
 _- Set-Powerset-comprehension_
 _- Set-max-min_
 
-- Set-in
+- Set-in (boolean)
 > * rule for set membership, checks whether something is an element of a set
 > 1. identifies pattern: "x in s"
 > 2. checks s is a set
@@ -308,7 +342,7 @@ _- Set-max-min_
 >               q4 in B union C ~~> or([q5 = q4 | q5 <- B union C])
 > ```
 
-- Set-card
+- Set-card (int)
 > * rule for set cardinality, counts number of elements in a set
 > 1. identifies pattern: |s|
 > 2. checks s is a set
