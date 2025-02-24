@@ -1,0 +1,322 @@
+_- Set-Comprehension-Literal_
+- Set-eq
+> * rule for set equality, checks if two sets are equal, i.e. they contain the same elements
+> 1. identifies pattern: "x eq y"
+> 2. checks that x and y are sets
+> 3. translates equality into conjunction of two subset-equalities
+> > i.e. "x eq y" becomes " "x subsetEq of y" AND "y subsetEq of x" ", using Set-subsetEq rule
+> * Code:
+> ```
+>     theRule p = do
+>         (x,y)     <- match opEq p
+>         TypeSet{} <- typeOf x
+>         TypeSet{} <- typeOf y
+>         return`
+>             ( "Horizontal rule for set equality"
+>             , return $ make opAnd $ fromList
+>                 [ make opSubsetEq x y
+>                 , make opSubsetEq y x
+>                 ]
+>             )
+> ```
+> * Example:
+> ```
+> Picking the first option: Question 1: A = B union C
+>     Answer 1: set-eq: Horizontal rule for set equality
+>               A = B union C ~~> A subsetEq B union C /\ B union C subsetEq A
+> ```
+
+- Set-neq
+> * rule for set inequality
+> 1. identifies pattern: "x != y"
+> 2. checks that x and y are sets
+> 3. translates inequality to existence of an element that is either in x but not in y, or that is in y but not in x
+> > i.e. "x != y" becomes "there exists i such that i in x and i not in y, or i in y and i not in x"
+> * Code:
+> ```
+>     theRule [essence| &x != &y |] = do
+>         TypeSet{} <- typeOf x
+>         TypeSet{} <- typeOf y
+>         return
+>             ( "Horizontal rule for set dis-equality"
+>             , do
+>                  (iPat, i) <- quantifiedVar
+>                  return [essence|
+>                          (exists &iPat in &x . !(&i in &y))
+>                          \/
+>                          (exists &iPat in &y . !(&i in &x))
+>                      |]
+>             )
+> ```
+> * Example: here q4 is the quantified variable, referred to as "i" above.
+> ```
+> Picking the first option: Question 1: A != B union C
+>     Answer 1: set-neq: Horizontal rule for set dis-equality
+>               A != B union C
+>               ~~>
+>               or([!(q4 in B union C) | q4 <- A]) \/
+>               or([!(q4 in A) | q4 <- B union C])
+> ```
+
+- Set-subsetEq
+> * rule for subsetEq, checks if one set is contained in another, **they may be equal**
+> 1. identifies pattern: "x subsetEq y"
+> 2. checks that x and y are sets
+> 3. translates x is subsetEq of y to all elements in x are in y 
+> > i.e. "x subsetEq y" becomes "for all i in x, i in y"
+> * Code:
+> ```
+>     theRule p = do
+>         (x,y)     <- match opSubsetEq p
+>         TypeSet{} <- typeOf x
+>         TypeSet{} <- typeOf y
+>         return
+>             ( "Horizontal rule for set subsetEq"
+>             , do
+>                  (iPat, i) <- quantifiedVar
+>                  return [essence| forAll &iPat in &x . &i in &y |]
+>             )
+> ```
+> * Example: 
+> > * here q3 is the quantified variable, referred to as "i" above.
+> > * and() is the universal quantifier, quantifying over q3. and([q3 in B | q3 <- A]) translates to "for all q3 in A, q3 is in B"
+> ```
+> Picking the first option: Question 1: A subsetEq B
+>     Answer 1: set-subsetEq: Horizontal rule for set subsetEq
+>               A subsetEq B ~~> and([q3 in B | q3 <- A])
+> ```
+
+- Set-subset 
+> * rule for subset, checks if one set is **strictly** contained in another, they cannot be equal
+> 1. identifies pattern: "a subset b"
+> 2. checks that a and b are sets
+> 3. translates a is subset of b to a is subsetEq of b, and a is not equal to b
+> > i.e. "a subset b" becomes " "a subsetEq b" AND "a neq b" ", using rules Set-subsetEq and Set-neq
+> * Code:
+> ```
+>     theRule [essence| &a subset &b |] = do
+>         TypeSet{} <- typeOf a
+>         TypeSet{} <- typeOf b
+>         return
+>             ( "Horizontal rule for set subset"
+>             , return [essence| &a subsetEq &b /\ &a != &b |]
+>             )
+>     theRule _ = na "rule_Subset"
+> ```
+> * Example:
+> ```
+> Picking the first option: Question 1: A subset B
+>     Answer 1: set-subset: Horizontal rule for set subset
+>               A subset B ~~> A subsetEq B /\ A != B
+> ```
+
+_- Set-supset_
+_- Set-supsetEq_
+
+- Set-intersect
+> * rule for set intersection. defines that an element is in the intersection of two sets when it is in both sets.
+> 1. 
+> * Code:
+> ```
+> theRule (Comprehension body gensOrConds) = do
+>         (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
+>             Generator (GenInExpr pat@(Single iPat) expr) ->
+>                 return (pat, iPat, matchDefs [opToSet,opToMSet,opToRelation] expr)
+>             _ -> na "rule_Intersect"
+>         (mkModifier, s)    <- match opModifier expr
+>         (x, y)             <- match opIntersect s
+>         tx                 <- typeOf x
+>         case tx of
+>             TypeSet{}      -> return ()
+>             TypeMSet{}     -> return ()
+>             TypeFunction{} -> return ()
+>             TypeRelation{} -> return ()
+>             _              -> failDoc "type incompatibility in intersect operator"
+>         let i = Reference iPat Nothing
+>         return
+>             ( "Horizontal rule for set intersection"
+>             , return $
+>                 Comprehension body
+>                     $  gocBefore
+>                     ++ [ Generator (GenInExpr pat (mkModifier x))
+>                        , Condition [essence| &i in &y |]
+>                        ]
+>                     ++ gocAfter
+>             )
+> ```
+> * Example: 
+> * set-intersect rule appears within problem C = A intersect B, after applying set-equals, set-subsetEq
+> * q4 is quantified in a former step, it is an element in C
+> * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A intersect B such that q5 equals q4"
+> * translates "q5 <- A intersect B" to "q5 <- A, q5 in B", i.e. check for existence of q5 in A, and additional condition, q5 must be in B.
+> ```
+> Picking the first option: Question 1: [q5 = q4 | q5 <- A intersect B]
+>                               Context #1: or([q5 = q4 | q5 <- A intersect B])
+>                               ...
+>     Answer 1: set-intersect: Horizontal rule for set intersection
+>               [q5 = q4 | q5 <- A intersect B] ~~> [q5 = q4 | q5 <- A, q5 in B]
+> ```
+
+- Set-union
+Code:
+```
+rule_Union = "set-union" `namedRule` theRule where
+    theRule (Comprehension body gensOrConds) = do
+        (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
+            Generator (GenInExpr pat@(Single iPat) expr) -> return (pat, iPat, matchDef opToSet expr)
+            _ -> na "rule_Union"
+        (mkModifier, s)    <- match opModifier expr
+        (x, y)             <- match opUnion s
+        tx                 <- typeOf x
+        case tx of
+            TypeSet{}      -> return ()
+            TypeMSet{}     -> return ()
+            TypeFunction{} -> return ()
+            TypeRelation{} -> return ()
+            _              -> failDoc "type incompatibility in union operator"
+        let i = Reference iPat Nothing
+        return
+            ( "Horizontal rule for set union"
+            , return $ make opFlatten $ AbstractLiteral $ AbsLitMatrix
+                (DomainInt TagInt [RangeBounded 1 2])
+                [ Comprehension body
+                    $  gocBefore
+                    ++ [ Generator (GenInExpr pat (mkModifier x)) ]
+                    ++ gocAfter
+                , Comprehension body
+                    $  gocBefore
+                    ++ [ Generator (GenInExpr pat (mkModifier y))
+                       , Condition [essence| !(&i in &x) |]
+                       ]
+                    ++ gocAfter
+                ]
+            )
+    theRule _ = na "rule_Union"
+```
+Example:
+```
+Picking the first option: Question 1: [q5 = q4 | q5 <- B union C]
+                              Context #1: or([q5 = q4 | q5 <- B union C])
+                              Context #3: and([or([q5 = q4 | q5 <- B union C]) | q4 : int(0..4), A_Occurrence[q4]])
+                              Context #5: and([or([q5 = q4 | q5 <- B union C]) | q4 : int(0..4), A_Occurrence[q4]]) /\ B union C subsetEq A
+    Answer 1: set-union: Horizontal rule for set union
+              [q5 = q4 | q5 <- B union C]
+              ~~>
+              flatten([[q5 = q4 | q5 <- B], [q5 = q4 | q5 <- C, !(q5 in B)];
+                           int(1..2)])
+```
+- Set-difference
+Code:
+```
+rule_Difference = "set-difference" `namedRule` theRule where
+    theRule (Comprehension body gensOrConds) = do
+        (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
+            Generator (GenInExpr pat@(Single iPat) expr) -> return (pat, iPat, expr)
+            _ -> na "rule_Difference"
+        (mkModifier, s)    <- match opModifier expr
+        (x, y)             <- match opMinus s
+        tx                 <- typeOf x
+        case tx of
+            TypeSet{}      -> return ()
+            TypeMSet{}     -> return ()
+            TypeFunction{} -> return ()
+            TypeRelation{} -> return ()
+            _              -> failDoc "type incompatibility in difference operator"
+        let i = Reference iPat Nothing
+        return
+            ( "Horizontal rule for set difference"
+            , return $
+                Comprehension body
+                    $  gocBefore
+                    ++ [ Generator (GenInExpr pat (mkModifier x))
+                       , Condition [essence| !(&i in &y) |]
+                       ]
+                    ++ gocAfter
+            )
+    theRule _ = na "rule_Difference"
+```
+Example:
+```
+Picking the first option: Question 1: [q5 = q4 | q5 <- A - B]
+                              Context #1: or([q5 = q4 | q5 <- A - B])
+                              Context #3: and([or([q5 = q4 | q5 <- A - B]) | q4 : int(0..4), C_Occurrence[q4]])
+                              Context #5: and([or([q5 = q4 | q5 <- A - B]) | q4 : int(0..4), C_Occurrence[q4]]) /\ A - B subsetEq C
+    Answer 1: set-difference: Horizontal rule for set difference
+              [q5 = q4 | q5 <- A - B] ~~> [q5 = q4 | q5 <- A, !(q5 in B)]
+```
+
+_- Set-Powerset-difference_
+_- Set-Powerset-comprehension_
+_- Set-max-min_
+
+- Set-in
+> * rule for set membership, checks whether something is an element of a set
+> 1. identifies pattern: "x in s"
+> 2. checks s is a set
+> 3. introduces quantified variable to go through set s and check whether any of its elements equal x
+> > i.e. "x in s" becomes "there exists i in s such that i = x"
+> * Code:
+> ```
+>     theRule p = do
+>         (x,s)     <- match opIn p
+>         TypeSet{} <- typeOf s
+>         -- do not apply this rule to quantified variables
+>         -- or else we might miss the opportunity to apply a more specific vertical rule
+>         if referenceToComprehensionVar s
+>             then na "rule_In"
+>             else return ()
+>         return
+>             ( "Horizontal rule for set-in."
+>             , do
+>                  (iPat, i) <- quantifiedVar
+>                  return [essence| exists &iPat in &s . &i = &x |]
+>             )
+> ```
+> * Example: 
+> * here we are checking for membership of q4 in B union C
+> * q4 is a quantified variable in larger context
+> * q5 is the quantified variable introduced by the set-in rule.
+> ```
+> Picking the first option: Question 1: q4 in B union C
+>     Answer 1: set-in: Horizontal rule for set-in.
+>               q4 in B union C ~~> or([q5 = q4 | q5 <- B union C])
+> ```
+
+- Set-card
+> * rule for set cardinality, counts number of elements in a set
+> 1. identifies pattern: |s|
+> 2. checks s is a set
+> 3. if it exists, returns the set's domain's size attribute
+> 4. otherwise introduces quantified variable "iPat" to iterate through set, incrementing the sum for each new element, returns sum.
+> Code:
+> ```
+> rule_Card = "set-card" `namedRule` theRule where
+>     theRule p = do
+>         s         <- match opTwoBars p
+>         case s of
+>             Domain{} -> na "rule_Card"
+>             _        -> return ()
+>         TypeSet{} <- typeOf s
+>         return
+>             ( "Horizontal rule for set cardinality."
+>             , do
+>                 mdom <- runMaybeT $ domainOf s
+>                 case mdom of
+>                     Just (DomainSet _ (SetAttr (SizeAttr_Size n)) _) -> return n
+>                     _ -> do
+>                         (iPat, _) <- quantifiedVar
+>                         return [essence| sum &iPat in &s . 1 |]
+>             )
+> ```
+> Example: here q3 is the quantified variable called "iPat" above
+> ```
+> Picking the first option: Question 1: |A|
+>                               Context #1: |A| = |B|
+>     Answer 1: set-card: Horizontal rule for set cardinality.
+>               |A| ~~> sum([1 | q3 <- A])
+> ```
+
+_- Set-card-via-freq_
+_- param-min-of-set_
+_- param-max-of-set_
+_- param-card-of-set_
