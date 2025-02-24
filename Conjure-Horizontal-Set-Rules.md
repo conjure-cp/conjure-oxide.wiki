@@ -1,4 +1,28 @@
-_- Set-Comprehension-Literal_
+- Set-Comprehension-Literal
+> identifies set literal and converts to matrix literal containing the same elements of the same type as the set.
+> 1. takes in Comprehension containing a "body" and generators or conditions "gensOrConds"
+> 2. matches "gensOrConds" to a tuple containing the Generator "(pat,expr)", between two generators or conditions, "gocBefore" and "gocAfter"
+> 3. identifies generator containing pattern, expression
+> * Code:
+> ```
+>     theRule (Comprehension body gensOrConds) = do
+>         (gocBefore, (pat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
+>             Generator (GenInExpr pat@Single{} expr) -> return (pat, matchDefs [opToSet, opToMSet] expr)
+>             Generator (GenInExpr pat@AbsPatSet{} expr) -> return (pat, matchDefs [opToSet, opToMSet] expr)
+>             _ -> na "rule_Comprehension_Literal"
+>         (TypeSet tau, elems) <- match setLiteral expr
+>         let outLiteral = make matrixLiteral
+>                             (TypeMatrix (TypeInt TagInt) tau)
+>                             (DomainInt TagInt [RangeBounded 1 (fromInt (genericLength elems))])
+>                             elems
+>         return
+>             ( "Comprehension on set literals"
+>             , return $ Comprehension body
+>                      $  gocBefore
+>                      ++ [Generator (GenInExpr pat outLiteral)]
+>                      ++ gocAfter
+>             )
+> ```
 - Set-eq
 > * rule for set equality, checks if two sets are equal, i.e. they contain the same elements
 > 1. identifies pattern: "x eq y"
@@ -48,7 +72,9 @@ _- Set-Comprehension-Literal_
 >                      |]
 >             )
 > ```
-> * Example: here q4 is the quantified variable, referred to as "i" above.
+> * Example: 
+> > * checking that the set A is not equal to set B
+> > * here q4 is the quantified variable, referred to as "i" above.
 > ```
 > Picking the first option: Question 1: A != B union C
 >     Answer 1: set-neq: Horizontal rule for set dis-equality
@@ -145,10 +171,10 @@ _- Set-supsetEq_
 >             )
 > ```
 > * Example: 
-> * set-intersect rule appears within problem C = A intersect B, after applying set-equals, set-subsetEq
-> * q4 is quantified in a former step, it is an element in C
-> * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A intersect B such that q5 equals q4"
-> * translates "q5 <- A intersect B" to "q5 <- A, q5 in B", i.e. check for existence of q5 in A, and additional condition, q5 must be in B.
+> > * set-intersect rule appears within problem C = A intersect B, after applying set-equals, set-subsetEq
+> > * q4 is quantified in a former step, it is an element in C
+> > * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A intersect B such that q5 equals q4"
+> > * translates "q5 <- A intersect B" to "q5 <- A, q5 in B", i.e. check for existence of q5 in A, and additional condition, q5 must be in B.
 > ```
 > Picking the first option: Question 1: [q5 = q4 | q5 <- A intersect B]
 >                               Context #1: or([q5 = q4 | q5 <- A intersect B])
@@ -273,9 +299,9 @@ _- Set-max-min_
 >             )
 > ```
 > * Example: 
-> * here we are checking for membership of q4 in B union C
-> * q4 is a quantified variable in larger context
-> * q5 is the quantified variable introduced by the set-in rule.
+> > * here we are checking for membership of q4 in B union C
+> > * q4 is a quantified variable in larger context
+> > * q5 is the quantified variable introduced by the set-in rule.
 > ```
 > Picking the first option: Question 1: q4 in B union C
 >     Answer 1: set-in: Horizontal rule for set-in.
@@ -288,7 +314,7 @@ _- Set-max-min_
 > 2. checks s is a set
 > 3. if it exists, returns the set's domain's size attribute
 > 4. otherwise introduces quantified variable "iPat" to iterate through set, incrementing the sum for each new element, returns sum.
-> Code:
+> * Code:
 > ```
 > rule_Card = "set-card" `namedRule` theRule where
 >     theRule p = do
@@ -308,7 +334,9 @@ _- Set-max-min_
 >                         return [essence| sum &iPat in &s . 1 |]
 >             )
 > ```
-> Example: here q3 is the quantified variable called "iPat" above
+> * Example: 
+> > * set-card rule appears within problem |A| = |B|
+> > * here q3 is the quantified variable called "iPat" above
 > ```
 > Picking the first option: Question 1: |A|
 >                               Context #1: |A| = |B|
