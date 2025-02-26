@@ -2,7 +2,7 @@ Tree-morph is a library that helps you perform boilerplate-free generic tree tra
 
 # Benchmarks 
 ## identity
-The ``identity benchmark`` is a test designed to capture how long one tree traversal takes. There is no metadata, and the only rule is ``do_nothing`` which is never evaluated. The helper function ``create_tree`` creates a simple tree of variable depth. This is an important benchmark to make sure that new proposed changes do not negatively effect ``tree-morph`` traversal speed. 
+The ``identity benchmark`` is a test designed to capture how long one tree traversal takes. There is no metadata, and the only rule is ``do_nothing`` which is never evaluated. The helper function ``construct_tree`` creates a simple tree of variable depth. This is an important benchmark to make sure that new proposed changes do not negatively effect ``tree-morph`` traversal speed. 
 
 Filename: ``conjure-oxide/crates/tree_morph/benches/identity.rs``
 ```rust
@@ -13,25 +13,25 @@ use uniplate::derive::Uniplate;
 #[derive(Debug, Clone, PartialEq, Eq, Uniplate)]
 #[uniplate()]
 enum Expr {
-    A(i32),
-    B(Box<Expr>),
+    Branch(Box<Expr>, Box<Expr>),
+    Val(i32),
 }
 struct Meta {}
 fn do_nothing(cmds: &mut Commands<Expr, Meta>, subtree: &Expr, meta: &Meta) -> Option<Expr> {
     None
 }
 
-fn create_tree(n: i32) -> Box<Expr> {
+fn construct_tree(n: i32) -> Box<Expr> {
     if n == 1 {
-        Box::new(Expr::A(1))
+        Box::new(Expr::Val(0))
     } else {
-        Box::new(Expr::B(create_tree(n - 1)))
+        Box::new(Expr::Branch(Box::new(Expr::Val(0)), construct_tree(n - 1)))
     }
 }
 
 pub fn criterion_benchmark(c: &mut Criterion) {
     let base: i32 = 2;
-    let expr = *create_tree(base.pow(5));
+    let expr = *construct_tree(base.pow(5));
     let rules = vec![vec![do_nothing]];
 
     c.bench_function("Identity", |b| {
@@ -227,4 +227,99 @@ criterion_group!(benches, criterion_benchmark);
 criterion_main!(benches);
 ``` 
 ## left_add/left_add_hard
-The benchmarks ``left_add`` and ``left_add_hard`` are two benchmarks inspired by Oz's example to show 
+The benchmarks ``left_add`` and ``left_add_hard`` are two benchmarks that evaluate a very simple nested addition expression ``(1+(1+(1+...)))`` of variable depth. In its unoptimised state, all but he final two instances of a ``1`` node will undergo several superfluous rule checks. The benchmark ``left_add_hard`` also is identical to ``left_add``, except there are also four additional dummy rules, all assigned with a higher priority than the ``rule_eval_add``. As expected, this will reduce code performance by about 400% (shown later). The code for ``left_add_hard`` is shown below, with ``left_add`` being very similar. 
+
+Filename: ``conjure-oxide/crates/tree_morph/benches/left_add_hard.rs``
+```rust
+use criterion::{black_box, criterion_group, criterion_main, Criterion};
+use tree_morph::prelude::*;
+use uniplate::derive::Uniplate;
+
+#[derive(Debug, Clone, PartialEq, Eq, Uniplate)]
+#[uniplate()]
+enum Expr {
+    Add(Box<Expr>, Box<Expr>),
+    Val(i32),
+}
+
+fn rule_eval_add(_: &mut Commands<Expr, Meta>, expr: &Expr, _: &Meta) -> Option<Expr> {
+    match expr {
+        Expr::Add(a, b) => match (a.as_ref(), b.as_ref()) {
+            (Expr::Val(x), Expr::Val(y)) => Some(Expr::Val(x + y)),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+#[derive(Clone)]
+enum MyRule {
+    EvalAdd,
+    Fee,
+    Fi,
+    Fo,
+    Fum,
+}
+
+impl Rule<Expr, Meta> for MyRule {
+    fn apply(&self, cmd: &mut Commands<Expr, Meta>, expr: &Expr, meta: &Meta) -> Option<Expr> {
+        cmd.mut_meta(|m| m.num_applications += 1); // Only applied if successful
+        match self {
+            MyRule::EvalAdd => rule_eval_add(cmd, expr, meta),
+            MyRule::Fee => None,
+            MyRule::Fi => None,
+            MyRule::Fo => None,
+            MyRule::Fum => None,
+        }
+    }
+}
+
+#[derive(Clone)]
+struct Meta {
+    num_applications: u32,
+}
+
+fn val(n: i32) -> Box<Expr> {
+    Box::new(Expr::Val(n))
+}
+
+fn add(lhs: Box<Expr>, rhs: Box<Expr>) -> Box<Expr> {
+    Box::new(Expr::Add(lhs, rhs))
+}
+
+fn nested_addition(n: i32) -> Box<Expr> {
+    if n == 1 {
+        val(1)
+    } else {
+        add(val(1), nested_addition(n - 1))
+    }
+}
+
+pub fn criterion_benchmark(c: &mut Criterion) {
+    let base: i32 = 2;
+    let expr = *nested_addition(base.pow(5));
+    let rules = vec![
+        vec![MyRule::Fi],
+        vec![MyRule::Fee],
+        vec![MyRule::Fo],
+        vec![MyRule::Fum],
+        vec![MyRule::EvalAdd],
+    ];
+
+    c.bench_function("left_add_hard", |b| {
+        b.iter(|| {
+            let meta = Meta {
+                num_applications: 0,
+            };
+            morph(rules.clone(), select_first, black_box(expr.clone()), meta)
+        })
+    });
+}
+
+criterion_group!(benches, criterion_benchmark);
+criterion_main!(benches);
+```
+## right_add
+The benchmark ``right_add`` is identical to ``left_add``, except there now we are evaluating ``((...+1)+1)`` instead. This is designed to show the inherent left bias used in ``tree-morph``. Performance is a little better than ``left_add``. Due to the similarity with ``left_add``, the code is omitted. 
+
+# results
