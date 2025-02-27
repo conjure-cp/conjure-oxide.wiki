@@ -327,10 +327,16 @@ The most helpful feature that ``criterion`` produces is its automatic graphing s
 <img width="1300" alt="image" src="https://github.com/user-attachments/assets/963c76eb-2d8c-4c77-8529-8b9b6bc22dc3" />
 The left graph is a probability density function for the run time. It says that on average it takes ``854.26 µs`` for identity to run at a fixed depth (in this case ``2^5`` was used). The right graph is a cumulative time plot. The fact that the line is almost straight indicates that the run times are all very comparable in time. The additional stats provided are all standard statistics measurements, with MAD standing for the mean absolute deviation. 
 
-##identity vs modify_leafs
+## identity vs modify_leafs
 The probability density functions for ``identity`` and ``modify_leafs`` are shown below, both evaluated a tree depth of ``2^5``. 
 <img width="550" alt="image" src="https://github.com/user-attachments/assets/06fd9c0e-b094-4a5f-ab5e-6d88b3ace29a" />
 <img width="547.5" alt="image" src="https://github.com/user-attachments/assets/2e31067d-a848-4259-bf67-bf516c70a6cf" />
-As you can see, ``modify_leafs`` takes significantly longer (``2300%``) than ``identity`` on average 
 
+As you can see, ``modify_leafs`` takes significantly longer (``2300%``) than ``identity`` on average, showing how costly even simple tree transformations take. This is most likely due to the fact that ``tree-morph`` does not edit in-place, but rather constructs a new tree after applying a transformation. 
+
+## factorial
+The following is the probability density function for ``factorial``, ran at a max depth of ``10`` and a seed of ``[41; 32]``. 
+![image](https://github.com/user-attachments/assets/afb83193-b33c-452b-a5ba-8b9b9ae66f1a)
+
+As you can see, even for a relatively small max depth compute is large. Also note that ``factorial`` still has a very small amount of rule groupings, and performance would likely be orders of magnitude worse if a number of rules comparable to a ``conjure`` problem was presented. This shows a significant need for optimisations, and an improved score on ``factorial`` would indicate a lot of good progress.  
 
