@@ -356,3 +356,4 @@ Benchmarks are still in an early stage, and there is lots more to do. Some ideas
 - Set up some head to head tests between two functions
 - Set up counters that can measure things like node counts, maximum tree depths and other useful information
 - Benchmark individual functions (such as a rule application) in order to better understand how trees grow and shrink during transformations
+- Benchmark meta applications
