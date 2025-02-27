@@ -340,3 +340,18 @@ The following is the probability density function for ``factorial``, ran at a ma
 
 As you can see, even for a relatively small max depth compute is large. Also note that ``factorial`` still has a very small amount of rule groupings, and performance would likely be orders of magnitude worse if a number of rules comparable to a ``conjure`` problem was presented. This shows a significant need for optimisations, and an improved score on ``factorial`` would indicate a lot of good progress.  
 
+## left_add vs left_add_hard
+A comparison between ``left_add`` and ``left_add_hard`` is a clear demonstration of how detrimental duplicate rule checks can be for performance. 
+![image](https://github.com/user-attachments/assets/ae292d37-f26d-4080-9520-019f60476e93)
+![image](https://github.com/user-attachments/assets/2f882085-71fc-4d13-a266-ead400db31e8)
+
+Ignoring the differences between the shapes of the graphs (I am unsure why this is the case), we can immediately notice how the extra 4 dummy rules in ``left_add_hard`` lead to almost exactly a ``400%`` increase in performance!  
+
+# Further work
+Benchmarks are still in an early stage, and there is lots more to do. Some ideas for future work include:
+
+- Set up some automated infrastructure for running benchmarks automatically on GitHub
+- Find out scaling laws for increasing tree depth for current benchmarks 
+- Set up some head to head tests between two functions
+- Set up counters that can measure things like node counts, maximum tree depths and other useful information
+- Benchmark individual functions (such as a rule application) in order to better understand how trees grow and shrink during transformations
