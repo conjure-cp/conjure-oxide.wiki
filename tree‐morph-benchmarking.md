@@ -342,6 +342,7 @@ As you can see, even for a relatively small max depth compute is large. Also not
 
 ## left_add vs left_add_hard
 A comparison between ``left_add`` and ``left_add_hard`` is a clear demonstration of how detrimental duplicate rule checks can be for performance. 
+
 ![image](https://github.com/user-attachments/assets/ae292d37-f26d-4080-9520-019f60476e93)
 ![image](https://github.com/user-attachments/assets/2f882085-71fc-4d13-a266-ead400db31e8)
 
