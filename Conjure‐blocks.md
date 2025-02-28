@@ -19,6 +19,13 @@ A block-editor web app for essence built using [blockly](https://developers.goog
     - this is likely caused by a change in block definition, so a block is stored in browser history that no longer exists.
     - to fix, comment out the load session line in serialization.js, and rerun to empty the workspace history. You can then uncomment once fixed.
 
+## Current Features
+ - Blocks to Essence generation 
+ - Block data input using JSON format
+ - Block output 
+ - Running generated Essence on conjure using Conjure aaS
+ - Download generated Essence as a .essence file
+
 ## Possible Next Steps
 
 - Automated testing
