@@ -39,7 +39,7 @@ A block-editor web app for essence built using [blockly](https://developers.goog
 
 Method:
 - Copy tree-sitter style grammar from [here](https://github.com/conjure-cp/conjure-oxide/blob/main/crates/tree-sitter-essence/grammar.js), remove outer grammar() and import.
-- Write definitions for other predefined functions as follows:
+- Write definitions for other predefined functions from [tree-sitter](https://tree-sitter.github.io/tree-sitter/creating-parsers/2-the-grammar-dsl.html) as follows:
    - seq – formats arguments into message and arg list for block built from passed results. (main function for blocks)
    - Repeat – adds an input that only accepts blocks that output Arrays/list (for the repetition)
    - Choice – if all options are strings, then makes and block with the strings in a dropdown selection menu, otherwise gives the list of blocks that are part of the callers type. Used to determine input connection if argument of another function, otherwise is used to determine type inheritance and toolbox categories.
