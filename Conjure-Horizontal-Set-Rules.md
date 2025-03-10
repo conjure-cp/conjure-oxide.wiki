@@ -156,8 +156,51 @@
 >               A subset B ~~> A subsetEq B /\ A != B
 > ```
 
-_- Set-supset_
-_- Set-supsetEq_
+- Set-supset (boolean)
+> * rule for superset, checks if one set **strictly** contains another, they cannot be equal
+> 1. identifies pattern: "a supset b"
+> 2. checks that a and b are sets
+> 3. translates a is superset of b to b is subset of a, and applies subset rule.
+> * Code:
+> ```
+>     theRule [essence| &a supset &b |] = do
+>         TypeSet{} <- typeOf a
+>         TypeSet{} <- typeOf b
+>         return
+>             ( "Horizontal rule for set supset"
+>             , return [essence| &b subset &a |]
+>             )
+>     theRule _ = na "rule_Supset"
+> ```
+> * Example:
+> ```
+> Picking the first option: Question 1: A supset B
+>     Answer 1: set-supset: Horizontal rule for set supset
+>               A supset B ~~> B subset A
+> ```
+
+- Set-supsetEq (boolean)
+> * rule for supsetEq, checks if one set contains another, **they may be equal** 
+> 1. identifies pattern: "x supsetEq y"
+> 2. checks that x and y are sets
+> 3. translates x is supsetEq of y to y is subsetEq of x, and applies subsetEq rule.
+> * Code:
+> ```
+>     theRule [essence| &a supsetEq &b |] = do
+>         TypeSet{} <- typeOf a
+>         TypeSet{} <- typeOf b
+>         return
+>             ( "Horizontal rule for set supsetEq"
+>             , return [essence| &b subsetEq &a |]
+>             )
+>     theRule _ = na "rule_SupsetEq"
+> ```
+> * Example: 
+> ```
+> Picking the first option: Question 1: A supsetEq B
+>     Answer 1: set-subsetEq: Horizontal rule for set supsetEq
+>               A supsetEq B ~~> B subsetEq A
+> ```
 
 - Set-intersect (describes a new set)
 > * rule for set intersection. defines that an element is in the intersection of two sets when it is in both sets.
@@ -320,7 +363,39 @@ _- Set-supsetEq_
 
 _- Set-Powerset-difference_
 _- Set-Powerset-comprehension_
-_- Set-max-min_
+
+- Set-max-min
+> * rule for finding maximum and minimum of a set
+> * contains two sub-rules, one for max, one for min.
+> * if set is literal, converts to list and finds max. 
+> * otherwise creates quantified variable and uses max() operation in Essence.
+> * minimum rule works analogously
+> * Code:
+> ```
+>     theRule [essence| max(&s) |] = do
+>         TypeSet (TypeInt _) <- typeOf s
+>         return
+>             ( "Horizontal rule for set max"
+>             , case () of
+>                 _ | Just (_, xs) <- match setLiteral s, length xs > 0 -> return $ make opMax $ fromList xs
+>                 _ -> do
+>                     (iPat, i) <- quantifiedVar
+>                     return [essence| max([&i | &iPat <- &s]) |]
+>             )
+>     theRule [essence| min(&s) |] = do
+>         TypeSet (TypeInt _) <- typeOf s
+>         return
+>             ( "Horizontal rule for set min"
+>             , case () of
+>                 _ | Just (_, xs) <- match setLiteral s, length xs > 0 -> return $ make opMin $ fromList xs
+>                 _ -> do
+>                     (iPat, i) <- quantifiedVar
+>                     return [essence| min([&i | &iPat <- &s]) |]
+>             )
+>     theRule _ = na "rule_MaxMin"
+> ```
+> * Example:
+
 
 - Set-in (boolean)
 > * rule for set membership, checks whether something is an element of a set
