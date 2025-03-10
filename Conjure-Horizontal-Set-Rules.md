@@ -395,7 +395,26 @@ _- Set-Powerset-comprehension_
 >     theRule _ = na "rule_MaxMin"
 > ```
 > * Example:
-
+> ```
+> Picking the first option: Question 1: max(A)
+>                               Context #1: max(A) = max(B)
+>     Answer 1: set-max-min: Horizontal rule for set max
+>               max(A) ~~> max([q3 | q3 <- A])
+> ```
+> * Set-literal example:
+> ```
+>        letting A be {5, 6, 3}
+>        find i: int(0..10)
+>        such that i = min(A)
+>        branching on [i]
+>        such that
+>        such that true(i)
+>        
+> Picking the first option: Question 1: min(A)
+>                               Context #1: i = min(A)
+>     Answer 1: full-evaluate: Full evaluator
+>               min(A) ~~> 3
+> ```
 
 - Set-in (boolean)
 > * rule for set membership, checks whether something is an element of a set
