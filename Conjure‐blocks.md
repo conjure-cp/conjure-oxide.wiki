@@ -55,6 +55,7 @@ Method:
 ### Colours and Categories
  - have improved subcategory display
  - colour of blocks depend on (number of) categories
+ - wrote own categories in grammar, using choice function
 
 ### TODO 
  - remove extra text/variable block
