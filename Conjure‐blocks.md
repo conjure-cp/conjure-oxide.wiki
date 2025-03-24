@@ -30,6 +30,8 @@ A block-editor web app for essence built using [blockly](https://developers.goog
 
 - Automated testing
 - UX improvements
+- highlight statements that cut solution space
+- text to block
 
 ## Currently working on
 
@@ -49,6 +51,17 @@ Method:
 
 - Defined regex blocks as value blocks that only accept regex
 - Implement variable category for typed variables
+
+### Colours and Categories
+ - have improved subcategory display
+ - colour of blocks depend on (number of) categories
+
+### TODO 
+ - remove extra text/variable block
+ - Reduce nesting - start by looking at mutations, and rewriting repeat to use custom list blocks, then look at changing shape for arguments at end of blocks
+ - tooltip in blocks
+ - provide options of (type of) blocks allowed 
+
 
 
 
