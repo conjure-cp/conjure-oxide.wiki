@@ -22,7 +22,7 @@ Windows users should install [WSL](https://learn.microsoft.com/en-us/windows/wsl
 
 * the latest version of stable Rust, installed using [Rustup](https://www.rust-lang.org/tools/install).
 * an XCode Command Line Tools installation (installable using `xcode-select --install`)
-* Cmake (`brew install cmake`)
+* CMake: `brew install cmake` (for SAT solving)
 * [Conjure](https://github.com/conjure-cp/conjure).
 
 </details>
