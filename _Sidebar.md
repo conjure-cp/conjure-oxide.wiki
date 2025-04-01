@@ -23,6 +23,7 @@
 2. [[2024‐03: Implementing Uniplates and Biplates with Structure Preserving Trees]]
 3. [[Expression rewriting, Rules and RuleSets]]
 4. [[Semantics of Rewriting Expressions with Side‐Effects]]
+5. [[Ideal Scenario of Testing (Dec 2024)]]
 
 </details>
 <details>
