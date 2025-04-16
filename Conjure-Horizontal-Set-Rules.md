@@ -7,7 +7,7 @@
 > 5. creates matrix literal of type "tau" containing same elements as set literal
 > 6. returns original comprehension with same body, gocBefore, gocAfter, middle Generator with same pattern but matrix literal replaces set literal 
 > * Code:
-> ```
+> ```haskell
 >     theRule (Comprehension body gensOrConds) = do
 >         (gocBefore, (pat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
 >             Generator (GenInExpr pat@Single{} expr) -> return (pat, matchDefs [opToSet, opToMSet] expr)
