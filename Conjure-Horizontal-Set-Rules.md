@@ -1,13 +1,15 @@
-- Set-Comprehension-Literal
-identifies set literal in problem and converts to matrix literal containing the same elements of the same type as the set.
-1. takes in Comprehension containing a "body" and generators or conditions "gensOrConds"
+## Set-Comprehension-Literal
 
+identifies set literal in problem and converts to matrix literal containing the same elements of the same type as the set.
+
+1. takes in Comprehension containing a "body" and generators or conditions "gensOrConds"
 > 2. matches "gensOrConds" to a tuple containing the Generator "(pat,expr)", between two generators or conditions, "gocBefore" and "gocAfter"
 > 3. identifies generator containing pattern and expression, attempts to match expression to a set or multiset
 > 4. stores elements of set literal in a list of relevant type "tau"
 > 5. creates matrix literal of type "tau" containing same elements as set literal
 > 6. returns original comprehension with same body, gocBefore, gocAfter, middle Generator with same pattern but matrix literal replaces set literal 
-> * Code:
+
+### Code:
 > ```haskell
 >     theRule (Comprehension body gensOrConds) = do
 >         (gocBefore, (pat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
