@@ -50,7 +50,7 @@
 > 3. translates equality into conjunction of two subset-equalities
 > > i.e. "x eq y" becomes " "x subsetEq of y" AND "y subsetEq of x" ", using Set-subsetEq rule
 > * Code:
-> ```
+> ```Haskell
 >     theRule p = do
 >         (x,y)     <- match opEq p
 >         TypeSet{} <- typeOf x
@@ -77,7 +77,7 @@
 > 3. translates inequality to existence of an element that is either in x but not in y, or that is in y but not in x
 > > i.e. "x != y" becomes "there exists i such that i in x and i not in y, or i in y and i not in x"
 > * Code:
-> ```
+> ```haskell
 >     theRule [essence| &x != &y |] = do
 >         TypeSet{} <- typeOf x
 >         TypeSet{} <- typeOf y
@@ -111,7 +111,7 @@
 > 3. translates x is subsetEq of y to all elements in x are in y 
 > > i.e. "x subsetEq y" becomes "for all i in x, i in y"
 > * Code:
-> ```
+> ```haskell
 >     theRule p = do
 >         (x,y)     <- match opSubsetEq p
 >         TypeSet{} <- typeOf x
@@ -139,7 +139,7 @@
 > 3. translates a is subset of b to a is subsetEq of b, and a is not equal to b
 > > i.e. "a subset b" becomes " "a subsetEq b" AND "a neq b" ", using rules Set-subsetEq and Set-neq
 > * Code:
-> ```
+> ```haskell 
 >     theRule [essence| &a subset &b |] = do
 >         TypeSet{} <- typeOf a
 >         TypeSet{} <- typeOf b
@@ -162,7 +162,7 @@
 > 2. checks that a and b are sets
 > 3. translates a is superset of b to b is subset of a, and applies subset rule.
 > * Code:
-> ```
+> ```haskell
 >     theRule [essence| &a supset &b |] = do
 >         TypeSet{} <- typeOf a
 >         TypeSet{} <- typeOf b
@@ -185,7 +185,7 @@
 > 2. checks that x and y are sets
 > 3. translates x is supsetEq of y to y is subsetEq of x, and applies subsetEq rule.
 > * Code:
-> ```
+> ```haskell
 >     theRule [essence| &a supsetEq &b |] = do
 >         TypeSet{} <- typeOf a
 >         TypeSet{} <- typeOf b
@@ -211,7 +211,7 @@
 > 4. replaces generator with same pattern and modifier (if present) applied to x, and adds the condition that the relevant quantified variable must be in y.
 > > * i.e. "i <- x intersect y" becomes "i <- x, i in y"
 > * Code:
-> ```
+> ```haskell
 > theRule (Comprehension body gensOrConds) = do
 >         (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
 >             Generator (GenInExpr pat@(Single iPat) expr) ->
@@ -263,7 +263,7 @@
 > > * expressions in generators consist of same modifier operator (if present) applied to only set x and only set y respectively
 > > * for set y, the additional condition "i not in x" is added to prevent double counting (relevant for sums)
 > * Code:
-> ```
+> ```haskell
 >     theRule (Comprehension body gensOrConds) = do
 >         (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
 >             Generator (GenInExpr pat@(Single iPat) expr) -> return (pat, iPat, matchDef opToSet expr)
@@ -322,7 +322,7 @@
 > 3. checks x is a set, multiset, function, or relation
 > 4. returns comprehension with same body as original, same gocBefore, gocAfter. Generator is replaced by original generator applied only to x, with additional condition "i not in y"
 > * Code:
-> ```
+> ```haskell
 >     theRule (Comprehension body gensOrConds) = do
 >         (gocBefore, (pat, iPat, expr), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
 >             Generator (GenInExpr pat@(Single iPat) expr) -> return (pat, iPat, expr)
@@ -371,7 +371,7 @@ _- Set-Powerset-comprehension_
 > * otherwise creates quantified variable and uses max() operation in Essence.
 > * minimum rule works analogously
 > * Code:
-> ```
+> ```haskell
 >     theRule [essence| max(&s) |] = do
 >         TypeSet (TypeInt _) <- typeOf s
 >         return
@@ -423,7 +423,7 @@ _- Set-Powerset-comprehension_
 > 3. introduces quantified variable to go through set s and check whether any of its elements equal x
 > > i.e. "x in s" becomes "there exists i in s such that i = x"
 > * Code:
-> ```
+> ```haskell
 >     theRule p = do
 >         (x,s)     <- match opIn p
 >         TypeSet{} <- typeOf s
@@ -456,7 +456,7 @@ _- Set-Powerset-comprehension_
 > 3. if it exists, returns the set's domain's size attribute
 > 4. otherwise introduces quantified variable "iPat" to iterate through set, incrementing the sum for each new element, returns sum.
 > * Code:
-> ```
+> ```haskell
 > rule_Card = "set-card" `namedRule` theRule where
 >     theRule p = do
 >         s         <- match opTwoBars p
