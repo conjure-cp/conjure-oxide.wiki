@@ -183,7 +183,7 @@ rule for superset, checks if one set **strictly** contains another, they cannot 
 2. checks that a and b are sets
 3. translates a is superset of b to b is subset of a, and applies subset rule.
 
-## Code:
+### Code:
 ```haskell
      theRule [essence| &a supset &b |] = do
          TypeSet{} <- typeOf a
