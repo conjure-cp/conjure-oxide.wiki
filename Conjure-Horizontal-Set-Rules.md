@@ -335,7 +335,7 @@ rule for set union. defines that an element is in the union of two sets when it 
 * translates "[q5 = q4 | q5 <- A union B]" to return the matrix "flatten([[q5 = q4 | q5 <- A], [q5 = q4 | q5 <- B, !(q5 in A)]; int(1..2)])"
 * "q5 = q4" is the body of the comprehension, the pattern "q5 <-" is applied to both A and B in the respective entries of the matrix
 * additional condition "!(q5 in A)" for the second comprehension, to prevent double counting
-* i.e. check for existence of q5 in either A or B.
+  * i.e. check for existence of q5 in either A or B.
 ```
 Picking the first option: Question 1: [q5 = q4 | q5 <- A union B]
                                Context #1: or([q5 = q4 | q5 <- A union B])
@@ -461,7 +461,7 @@ rule for set membership, checks whether something is an element of a set
 1. identifies pattern: "x in s"
 2. checks s is a set
 3. introduces quantified variable to go through set s and check whether any of its elements equal x
-> i.e. "x in s" becomes "there exists i in s such that i = x"
+* i.e. "x in s" becomes "there exists i in s such that i = x"
 
 ### Code:
 ```haskell
