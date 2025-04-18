@@ -31,12 +31,12 @@ identifies set literal in problem and converts to matrix literal containing the 
 ```
 
 ### Example:
-> * set-comprehension-literal rule appears within problem: "letting A be {1,5,3}, find B : set of int(0..6), such that B subsetEq A"
-> * here the body of the comprehension is "q3 = q2", the gensOrConds is the single Generator "q3 <- {1,3,5}"
-> * the set literal expression {1,3,5} is replaced with the matrix literal [1,3,5; int(1..3)], the pattern "q3 <-" and the body are left unaffected.
-> * context:
-> > * q2 is a quantified variable in larger scope (Context #3) -- using Occurrence representation here, used to iterate over elements in B
-> > * q3 is the quantified variable used to check that each q2 is an element from A = {1,3,5}
+* set-comprehension-literal rule appears within problem: "letting A be {1,5,3}, find B : set of int(0..6), such that B subsetEq A"
+* here the body of the comprehension is "q3 = q2", the gensOrConds is the single Generator "q3 <- {1,3,5}"
+* the set literal expression {1,3,5} is replaced with the matrix literal [1,3,5; int(1..3)], the pattern "q3 <-" and the body are left unaffected.
+* context:
+> * q2 is a quantified variable in larger scope (Context #3) -- using Occurrence representation here, used to iterate over elements in B
+> * q3 is the quantified variable used to check that each q2 is an element from A = {1,3,5}
 ```
 Picking the first option: Question 1: [q3 = q2 | q3 <- {1, 3, 5}]
                                Context #1: or([q3 = q2 | q3 <- {1, 3, 5}])
@@ -105,8 +105,8 @@ rule for set inequality
 ```
 
 ### Example: 
-> * checking that the set A is not equal to set B
-> * here q4 is the quantified variable, referred to as "i" above.
+* checking that the set A is not equal to set B
+* here q4 is the quantified variable, referred to as "i" above.
 ```
 Picking the first option: Question 1: A != B union C
      Answer 1: set-neq: Horizontal rule for set dis-equality
@@ -140,8 +140,8 @@ rule for subsetEq, checks if one set is contained in another, **they may be equa
 ```
 
 ### Example: 
-> * here q3 is the quantified variable, referred to as "i" above.
-> * and() is the universal quantifier, quantifying over q3. and([q3 in B | q3 <- A]) translates to "for all q3 in A, q3 is in B"
+* here q3 is the quantified variable, referred to as "i" above.
+* and() is the universal quantifier, quantifying over q3. and([q3 in B | q3 <- A]) translates to "for all q3 in A, q3 is in B"
 ```
 Picking the first option: Question 1: A subsetEq B
      Answer 1: set-subsetEq: Horizontal rule for set subsetEq
@@ -269,10 +269,10 @@ theRule (Comprehension body gensOrConds) = do
 ```
 
 ### Example: 
-> * set-intersect rule appears within problem C = A intersect B, after applying set-equals, set-subsetEq, set-in
-> * q4 is quantified in a former step, it is an element in C
-> * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A intersect B such that q5 equals q4"
-> * translates "q5 <- A intersect B" to "q5 <- A, q5 in B", i.e. check for existence of q5 in A, and additional condition, q5 must be in B.
+* set-intersect rule appears within problem C = A intersect B, after applying set-equals, set-subsetEq, set-in
+* q4 is quantified in a former step, it is an element in C
+* see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A intersect B such that q5 equals q4"
+* translates "q5 <- A intersect B" to "q5 <- A, q5 in B", i.e. check for existence of q5 in A, and additional condition, q5 must be in B.
 ```
 Picking the first option: Question 1: [q5 = q4 | q5 <- A intersect B]
                                Context #1: or([q5 = q4 | q5 <- A intersect B])
@@ -289,10 +289,10 @@ rule for set union. defines that an element is in the union of two sets when it 
 2. attempts to match s to "x union y"
 3. checks x is a set, multiset, function, or relation
 4. creates abstract matrix containing two comprehensions: 
-> * both comprehensions have body from original comprehension
-> * both comprehensions have a generator with same pattern on same quantified variable. 
-> * expressions in generators consist of same modifier operator (if present) applied to only set x and only set y respectively
-> * for set y, the additional condition "i not in x" is added to prevent double counting (relevant for sums)
+* both comprehensions have body from original comprehension
+* both comprehensions have a generator with same pattern on same quantified variable. 
+* expressions in generators consist of same modifier operator (if present) applied to only set x and only set y respectively
+* for set y, the additional condition "i not in x" is added to prevent double counting (relevant for sums)
 
 ### Code:
 ```haskell
@@ -329,13 +329,13 @@ rule for set union. defines that an element is in the union of two sets when it 
 ```
 
 ### Example:
-> * set-union rule appears within problem C = A union B, after applying set-equals, set-subsetEq, set-in
-> * q4 is quantified in a former step, it is an element in C (Context #3)
-> * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A union B such that q5 equals q4"
-> * translates "[q5 = q4 | q5 <- A union B]" to return the matrix "flatten([[q5 = q4 | q5 <- A], [q5 = q4 | q5 <- B, !(q5 in A)]; int(1..2)])"
-> * "q5 = q4" is the body of the comprehension, the pattern "q5 <-" is applied to both A and B in the respective entries of the matrix
-> * additional condition "!(q5 in A)" for the second comprehension, to prevent double counting
-> * i.e. check for existence of q5 in either A or B.
+* set-union rule appears within problem C = A union B, after applying set-equals, set-subsetEq, set-in
+* q4 is quantified in a former step, it is an element in C (Context #3)
+* see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A union B such that q5 equals q4"
+* translates "[q5 = q4 | q5 <- A union B]" to return the matrix "flatten([[q5 = q4 | q5 <- A], [q5 = q4 | q5 <- B, !(q5 in A)]; int(1..2)])"
+* "q5 = q4" is the body of the comprehension, the pattern "q5 <-" is applied to both A and B in the respective entries of the matrix
+* additional condition "!(q5 in A)" for the second comprehension, to prevent double counting
+* i.e. check for existence of q5 in either A or B.
 ```
 Picking the first option: Question 1: [q5 = q4 | q5 <- A union B]
                                Context #1: or([q5 = q4 | q5 <- A union B])
@@ -385,10 +385,10 @@ rule for set difference. defines that an element is in the difference of two set
 ```
 
 ### Example: 
-> * set-difference rule appears within problem C = A - B, after applying set-equals, set-subsetEq, set-in
-> * q4 is quantified in a former step, it is an element in C (Context #3)
-> * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A - B such that q5 equals q4"
-> * translates "q5 <- A - B" to "q5 <- A, !(q5 in B)"
+* set-difference rule appears within problem C = A - B, after applying set-equals, set-subsetEq, set-in
+* q4 is quantified in a former step, it is an element in C (Context #3)
+* see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A - B such that q5 equals q4"
+* translates "q5 <- A - B" to "q5 <- A, !(q5 in B)"
 ```
 Picking the first option: Question 1: [q5 = q4 | q5 <- A - B]
                                Context #1: or([q5 = q4 | q5 <- A - B])
@@ -482,9 +482,9 @@ rule for set membership, checks whether something is an element of a set
 ```
 
 ### Example: 
-> * here we are checking for membership of q4 in B union C
-> * q4 is a quantified variable in larger context
-> * q5 is the quantified variable introduced by the set-in rule.
+* here we are checking for membership of q4 in B union C
+* q4 is a quantified variable in larger context
+* q5 is the quantified variable introduced by the set-in rule.
 ```
 Picking the first option: Question 1: q4 in B union C
      Answer 1: set-in: Horizontal rule for set-in.
@@ -522,8 +522,8 @@ rule_Card = "set-card" `namedRule` theRule where
 ```
 
 ### Example: 
-> * set-card rule appears within problem |A| = |B|
-> * here q3 is the quantified variable called "iPat" above
+* set-card rule appears within problem |A| = |B|
+* here q3 is the quantified variable called "iPat" above
 ```
 Picking the first option: Question 1: |A|
                                Context #1: |A| = |B|
