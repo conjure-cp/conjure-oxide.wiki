@@ -35,8 +35,8 @@ identifies set literal in problem and converts to matrix literal containing the 
 * here the body of the comprehension is "q3 = q2", the gensOrConds is the single Generator "q3 <- {1,3,5}"
 * the set literal expression {1,3,5} is replaced with the matrix literal [1,3,5; int(1..3)], the pattern "q3 <-" and the body are left unaffected.
 * context:
-> * q2 is a quantified variable in larger scope (Context #3) -- using Occurrence representation here, used to iterate over elements in B
-> * q3 is the quantified variable used to check that each q2 is an element from A = {1,3,5}
+  * q2 is a quantified variable in larger scope (Context #3) -- using Occurrence representation here, used to iterate over elements in B
+  * q3 is the quantified variable used to check that each q2 is an element from A = {1,3,5}
 ```
 Picking the first option: Question 1: [q3 = q2 | q3 <- {1, 3, 5}]
                                Context #1: or([q3 = q2 | q3 <- {1, 3, 5}])
@@ -54,7 +54,7 @@ rule for set equality, checks if two sets are equal, i.e. they contain the same 
 1. identifies pattern: "x eq y"
 2. checks that x and y are sets
 3. translates equality into conjunction of two subset-equalities
-> i.e. "x eq y" becomes " "x subsetEq of y" AND "y subsetEq of x" ", using Set-subsetEq rule
+* i.e. "x eq y" becomes " "x subsetEq of y" AND "y subsetEq of x" ", using Set-subsetEq rule
 
 ### Code:
 ```Haskell
@@ -85,7 +85,7 @@ rule for set inequality
 1. identifies pattern: "x != y"
 2. checks that x and y are sets
 3. translates inequality to existence of an element that is either in x but not in y, or that is in y but not in x
-> i.e. "x != y" becomes "there exists i such that i in x and i not in y, or i in y and i not in x"
+* i.e. "x != y" becomes "there exists i such that i in x and i not in y, or i in y and i not in x"
 
 ### Code:
 ```haskell
@@ -123,7 +123,7 @@ rule for subsetEq, checks if one set is contained in another, **they may be equa
 1. identifies pattern: "x subsetEq y"
 2. checks that x and y are sets
 3. translates x is subsetEq of y to all elements in x are in y 
-> i.e. "x subsetEq y" becomes "for all i in x, i in y"
+* i.e. "x subsetEq y" becomes "for all i in x, i in y"
 
 ### Code:
 ```haskell
@@ -155,7 +155,7 @@ rule for subset, checks if one set is **strictly** contained in another, they ca
 1. identifies pattern: "a subset b"
 2. checks that a and b are sets
 3. translates a is subset of b to a is subsetEq of b, and a is not equal to b
-> i.e. "a subset b" becomes " "a subsetEq b" AND "a neq b" ", using rules Set-subsetEq and Set-neq
+* i.e. "a subset b" becomes " "a subsetEq b" AND "a neq b" ", using rules Set-subsetEq and Set-neq
 
 ### Code:
 ```haskell 
@@ -237,7 +237,7 @@ rule for set intersection. defines that an element is in the intersection of two
 2. attempts to match s to "x intersect y"
 3. checks x is a set, multiset, function, or relation
 4. replaces generator with same pattern and modifier (if present) applied to x, and adds the condition that the relevant quantified variable must be in y.
-> * i.e. "i <- x intersect y" becomes "i <- x, i in y"
+* i.e. "i <- x intersect y" becomes "i <- x, i in y"
 
 ### Code:
 ```haskell
@@ -402,10 +402,10 @@ _- Set-Powerset-comprehension_
 
 ## Set-max-min
 rule for finding maximum and minimum of a set
-> * contains two sub-rules, one for max, one for min.
-> * if set is literal, converts to list and finds max. 
-> * otherwise creates quantified variable and uses max() operation in Essence.
-> * minimum rule works analogously
+* contains two sub-rules, one for max, one for min.
+* if set is literal, converts to list and finds max. 
+* otherwise creates quantified variable and uses max() operation in Essence.
+* minimum rule works analogously
 
 ### Code:
 ```haskell
