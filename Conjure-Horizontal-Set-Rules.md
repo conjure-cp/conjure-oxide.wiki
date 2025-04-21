@@ -1,6 +1,6 @@
 ## Set-Comprehension-Literal
 
-identifies set literal in problem and converts to matrix literal containing the same elements of the same type as the set.
+identifies set literal in model and converts to matrix literal containing the same elements of the same type as the set.
 
 1. takes in Comprehension containing a "body" and generators or conditions "gensOrConds"
 2. matches "gensOrConds" to a tuple containing the Generator "(pat,expr)", between two generators or conditions, "gocBefore" and "gocAfter"
@@ -31,7 +31,7 @@ identifies set literal in problem and converts to matrix literal containing the 
 ```
 
 ### Example:
-* set-comprehension-literal rule appears within problem: "letting A be {1,5,3}, find B : set of int(0..6), such that B subsetEq A"
+* set-comprehension-literal rule appears within model: "letting A be {1,5,3}, find B : set of int(0..6), such that B subsetEq A"
 * here the body of the comprehension is "q3 = q2", the gensOrConds is the single Generator "q3 <- {1,3,5}"
 * the set literal expression {1,3,5} is replaced with the matrix literal [1,3,5; int(1..3)], the pattern "q3 <-" and the body are left unaffected.
 * context:
@@ -274,7 +274,7 @@ theRule (Comprehension body gensOrConds) = do
 ```
 
 ### Example: 
-* set-intersect rule appears within problem C = A intersect B, after applying set-equals, set-subsetEq, set-in
+* set-intersect rule appears within model C = A intersect B, after applying set-equals, set-subsetEq, set-in
 * q4 is quantified in a former step, it is an element in C
 * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A intersect B such that q5 equals q4"
 * translates "q5 <- A intersect B" to "q5 <- A, q5 in B", i.e. body of or() comprehension must apply to at least one member (q5) of A, with the additional condition that q5 must be in B.
@@ -334,7 +334,7 @@ rule for set union. defines that an element is in the union of two sets when it 
 ```
 
 ### Example:
-* set-union rule appears within problem C = A union B, after applying set-equals, set-subsetEq, set-in
+* set-union rule appears within model C = A union B, after applying set-equals, set-subsetEq, set-in
 * q4 is quantified in a former step, it is an element in C (Context #3)
 * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A union B such that q5 equals q4"
 * translates "[q5 = q4 | q5 <- A union B]" to return the matrix "flatten([[q5 = q4 | q5 <- A], [q5 = q4 | q5 <- B, !(q5 in A)]; int(1..2)])"
@@ -390,7 +390,7 @@ rule for set difference. defines that an element is in the difference of two set
 ```
 
 ### Example: 
-* set-difference rule appears within problem C = A - B, after applying set-equals, set-subsetEq, set-in
+* set-difference rule appears within model C = A - B, after applying set-equals, set-subsetEq, set-in
 * q4 is quantified in a former step, it is an element in C (Context #3)
 * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A - B such that q5 equals q4"
 * translates "q5 <- A - B" to "q5 <- A, !(q5 in B)"
@@ -527,7 +527,7 @@ rule_Card = "set-card" `namedRule` theRule where
 ```
 
 ### Example: 
-* set-card rule appears within problem |A| = |B|
+* set-card rule appears within model |A| = |B|
 * here q3 is the quantified variable called "iPat" above
 ```
 Picking the first option: Question 1: |A|
