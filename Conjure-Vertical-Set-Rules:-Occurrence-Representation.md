@@ -1,7 +1,7 @@
 Some examples of horizontal rules, with vertical comprehension rules applied (Occurrence representation):
 
 * see [Conjure Horizontal Set Rules](https://github.com/conjure-cp/conjure-oxide/wiki/Conjure-Horizontal-Set-Rules) for representation-independent horizontal set rules.
-* Occurrence representation creates a matrix that has the length of the maximum integer value contained in the sets. E.g. a set {1,5,11} will be represented by a matrix of length 11. Each entry in the matrix is a boolean? and represents whether that integer is contained in the set. in the matrix for the set {1,5,11}, the first, fifth and eleventh entry will all be true, all others will be false. 
+* Occurrence representation creates a matrix that has the length of the maximum integer value contained in the sets. E.g. a set {1,5,11} will be represented by a matrix of length 11. Each entry in the matrix is a boolean, representing whether that integer is contained in the set. in the matrix for the set {1,5,11}, the first, fifth and eleventh entry will all be True, all others will be False. 
 
 ## Set-comprehension{Occurrence}
 
