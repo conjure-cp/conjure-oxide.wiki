@@ -18,14 +18,14 @@ such that C = A intersect B
 ```
 2. dealing with the left hand side first, subsetEq is converted into a comprehension, applying horizontal Set-subsetEq rule.
 The expression projection "<-" creates a generator, in which the lhs has the type of a member of the rhs. 
-This means the body of the and() comprehension must apply to all members (q4) of C. see [Expression Projection] (https://conjure.readthedocs.io/en/latest/bits/keyword/expr_projection.html).
+This means the body of the and() comprehension must apply to all members (q4) of C. see [Expression Projection](https://conjure.readthedocs.io/en/latest/bits/keyword/expr_projection.html).
 ```
 Picking the first option: Question 1: C subsetEq A intersect B
                               Context #1: [C subsetEq A intersect B, A intersect B subsetEq C; int(1..2)]
     Answer 1: set-subsetEq: Horizontal rule for set subsetEq
               C subsetEq A intersect B ~~> and([q4 in A intersect B | q4 <- C])
 ```
-3. the inside of the comprehension is simplified, using the definition of the "<-" expression projection in Occurrence representation. 
+3. the inside of the comprehension is simplified, using the definition of the "<-" expression projection in Occurrence representation. (see previous section "Set-comprehension{Occurrence}")
 "q4 <- C" is converted to: all q4 in the length of the matrix (0 to 6) for which the q4th entry in the Occurrence matrix is true. 
 ```
 Picking the first option: Question 1: [q4 in A intersect B | q4 <- C]
@@ -35,12 +35,6 @@ Picking the first option: Question 1: [q4 in A intersect B | q4 <- C]
               [q4 in A intersect B | q4 <- C]
               ~~>
               [q4 in A intersect B | q4 : int(0..6), C_Occurrence[q4]] 
-
-Picking the first option: Question 1: [q4 in A intersect B | q4 : int(0..6), C_Occurrence[q4]]
-                              Context #1: and([q4 in A intersect B | q4 : int(0..6), C_Occurrence[q4]])
-                              Context #3: and([q4 in A intersect B | q4 : int(0..6), C_Occurrence[q4]]) /\ A intersect B subsetEq C
-    Answer 1: choose-repr-for-comprehension: Choosing representation for quantified variable q4:
-                                                 int(0..6)
 ```
 4. turning "q4 in A intersect B" into a comprehension, applying horizontal Set-in rule. again using the expression projection "<-", to signify that the body of the or() comprehension must apply to at least one member (q5) of A intersect B 
 ```
@@ -59,69 +53,64 @@ Picking the first option: Question 1: [q5 = q4 | q5 <- A intersect B]
     Answer 1: set-intersect: Horizontal rule for set intersection
               [q5 = q4 | q5 <- A intersect B] ~~> [q5 = q4 | q5 <- A, q5 in B]
 ```
-6. 
+6. as in step 3., "<-" is replaced with its definition in Occurrence representation. (see previous section "Set-comprehension{Occurrence}")
 ```
-> Picking the first option: Question 1: [q5 = q4 | q5 <- A, q5 in B]
->                               Context #1: or([q5 = q4 | q5 <- A, q5 in B])
->                               Context #3: and([or([q5 = q4 | q5 <- A, q5 in B]) | q4 : int(0..6), C_Occurrence[q4]])
->                               Context #5: and([or([q5 = q4 | q5 <- A, q5 in B]) | q4 : int(0..6), C_Occurrence[q4]]) /\ A intersect B subsetEq C
->     Answer 1: set-comprehension{Occurrence}: Vertical rule for set-comprehension, Occurrence representation
->               [q5 = q4 | q5 <- A, q5 in B]
->               ~~>
->               [q5 = q4 | q5 : int(0..6), A_Occurrence[q5], q5 in B]
+Picking the first option: Question 1: [q5 = q4 | q5 <- A, q5 in B]
+                              Context #1: or([q5 = q4 | q5 <- A, q5 in B])
+                              Context #3: and([or([q5 = q4 | q5 <- A, q5 in B]) | q4 : int(0..6), C_Occurrence[q4]])
+                              Context #5: and([or([q5 = q4 | q5 <- A, q5 in B]) | q4 : int(0..6), C_Occurrence[q4]]) /\ A intersect B subsetEq C
+    Answer 1: set-comprehension{Occurrence}: Vertical rule for set-comprehension, Occurrence representation
+              [q5 = q4 | q5 <- A, q5 in B]
+              ~~>
+              [q5 = q4 | q5 : int(0..6), A_Occurrence[q5], q5 in B]
+``` 
+ 
+7. "q5 in B" is replaces with vertical, Occurrence-specific rule for set-in. simply checks the boolean value of the q5th entry in the occurrence matrix. 
 ```
-* comprehension rule for occurrence - Code:
+Picking the first option: Question 1: q5 in B
+                              Context #1: [q5 = q4 | q5 : int(0..6), A_Occurrence[q5], q5 in B]
+                              Context #3: [or([q5 = q4 | q5 : int(0..6), A_Occurrence[q5], q5 in B]) | q4 : int(0..6), C_Occurrence[q4]]
+                              Context #5: [and([or([q5 = q4 | q5 : int(0..6), A_Occurrence[q5], q5 in B]) | q4 : int(0..6), C_Occurrence[q4]]),
+                                           A intersect B subsetEq C;
+                                               int(1..2)]
+    Answer 1: set-in{Occurrence}: Vertical rule for set-in, Occurrence representation
+              q5 in B ~~> B_Occurrence[q5]
 ```
-> rule_Comprehension :: Rule
-> rule_Comprehension = "set-comprehension{Occurrence}" `namedRule` theRule where
->     theRule (Comprehension body gensOrConds) = do
->         (gocBefore, (pat, iPat, s), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
->             Generator (GenInExpr pat@(Single iPat) s) -> return (pat, iPat, matchDefs [opToSet,opToMSet] s)
->             _ -> na "rule_Comprehension"
->         TypeSet{}            <- typeOf s
->         Set_Occurrence       <- representationOf s
->         [m]                  <- downX1 s
->         DomainMatrix index _ <- domainOf m
->         let i = Reference iPat Nothing
->         return
->             ( "Vertical rule for set-comprehension, Occurrence representation"
->             , return $
->                 Comprehension body
->                     $  gocBefore
->                     ++ [ Generator (GenDomainNoRepr pat index)
->                        , Condition [essence| &m[&i] |]
->                        ]
->                     ++ gocAfter
->             )
->     theRule _ = na "rule_Comprehension"
+8. restructuring ("inlining conditions") inside or and and statements in turn:
 ```
-* Example:
+Picking the first option: Question 1: [q5 = q4 | q5 : int(0..6), A_Occurrence[q5], B_Occurrence[q5]]
+                              Context #1: or([q5 = q4 | q5 : int(0..6), A_Occurrence[q5], B_Occurrence[q5]])
+                              Context #3: and([or([q5 = q4 | q5 : int(0..6), A_Occurrence[q5], B_Occurrence[q5]]) | q4 : int(0..6), C_Occurrence[q4]])
+                              Context #5: and([or([q5 = q4 | q5 : int(0..6), A_Occurrence[q5], B_Occurrence[q5]]) | q4 : int(0..6), C_Occurrence[q4]]) /\
+                                          A intersect B subsetEq C
+    Answer 1: inline-conditions: Inlining conditions, inside or
+              [q5 = q4 | q5 : int(0..6), A_Occurrence[q5], B_Occurrence[q5]]
+              ~~>
+              [A_Occurrence[q5] /\ B_Occurrence[q5] /\ q5 = q4 | q5 : int(0..6)] 
+
+Picking the first option: Question 1: [or([A_Occurrence[q5] /\ B_Occurrence[q5] /\ q5 = q4 | q5 : int(0..6)])
+                                           | q4 : int(0..6), C_Occurrence[q4]]
+                              Context #1: and([or([A_Occurrence[q5] /\ B_Occurrence[q5] /\ q5 = q4 | q5 : int(0..6)]) | q4 : int(0..6), C_Occurrence[q4]])
+                              Context #3: and([or([A_Occurrence[q5] /\ B_Occurrence[q5] /\ q5 = q4 | q5 : int(0..6)]) | q4 : int(0..6), C_Occurrence[q4]]) /\
+                                          A intersect B subsetEq C
+    Answer 1: inline-conditions: Inlining conditions, inside and
+              [or([A_Occurrence[q5] /\ B_Occurrence[q5] /\ q5 = q4
+                       | q5 : int(0..6)])
+                   | q4 : int(0..6), C_Occurrence[q4]]
+              ~~>
+              [C_Occurrence[q4] ->
+               or([A_Occurrence[q5] /\ B_Occurrence[q5] /\ q5 = q4
+                       | q5 : int(0..6)])
+                   | q4 : int(0..6)] 
 ```
-> Picking the first option: Question 1: [q3 in B | q3 <- A]
->                               Context #1: and([q3 in B | q3 <- A])
->     Answer 1: set-comprehension{Occurrence}: Vertical rule for set-comprehension, Occurrence representation
->               [q3 in B | q3 <- A]
->               ~~>
->               [q3 in B | q3 : int(0..6), A_Occurrence[q3]]
+9. the process is repeated for the right hand side of the conjunction in step 1. 
+FINAL SOLUTION:
 ```
-* set-in rule for occurrence - Code:
-```
-> rule_In :: Rule
-> rule_In = "set-in{Occurrence}" `namedRule` theRule where
->     theRule p = do
->         (x, s)         <- match opIn p
->         TypeSet{}      <- typeOf s
->         Set_Occurrence <- representationOf s
->         [m]            <- downX1 s
->         return
->             ( "Vertical rule for set-in, Occurrence representation"
->             , return $ make opIndexing m x
->             )
-```
-* Example:
-```
-> Picking the first option: Question 1: q3 in B
->                               Context #1: [q3 in B | q3 : int(0..6), A_Occurrence[q3]]
->     Answer 1: set-in{Occurrence}: Vertical rule for set-in, Occurrence representation
->               q3 in B ~~> B_Occurrence[q3]
+find A_Occurrence: matrix indexed by [int(0..6)] of bool
+    find B_Occurrence: matrix indexed by [int(0..6)] of bool
+    find C_Occurrence: matrix indexed by [int(0..6)] of bool
+    branching on [A_Occurrence, B_Occurrence, C_Occurrence]
+    such that
+        and([C_Occurrence[q4] -> or([A_Occurrence[q5] /\ B_Occurrence[q5] /\ q5 = q4 | q5 : int(0..6)]) | q4 : int(0..6)]),
+        and([A_Occurrence[q6] /\ B_Occurrence[q6] -> C_Occurrence[q6] | q6 : int(0..6)])
 ```
