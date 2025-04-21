@@ -13,22 +13,22 @@ Finally, an example of rewriting a model in Occurrence representation, using bot
   * see [Expression Projection](https://conjure.readthedocs.io/en/latest/bits/keyword/expr_projection.html) for more information
 
 * and() - for-all quantifier
-  * essentially a series of conjunctions (a /\ b /\ .. /\ z)
+  * essentially a series of conjunctions (a ∧ b ∧ .. ∧ z)
   * states that the body of the contained comprehension must hold **for all** elements specified by the generators and conditions. 
 
 * or() - existence quantifier
-  * essentially a series of disjunctions (a \/ b \/ .. \/ z)
+  * essentially a series of disjunctions (a ∨ b ∨ .. ∨ z)
   * states that the body of the contained comprehension must hold **for at least one** element specified by the generators and conditions. 
 
 * example combining these three concepts:
   * taken from the last section of this page (shown both before and after vertical rules are applied):
 ```
 and([ or([ q5 = q4 | q5 <- A, or([ q6 = q5 | q6 <- B ]) ]) | q4 <- C ])
-and([C_Occurrence[q4] -> or([A_Occurrence[q5] /\ B_Occurrence[q5] /\ q5 = q4 | q5 : int(0..6)]) | q4 : int(0..6)])
+and([C_Occurrence[q4] -> or([A_Occurrence[q5] ∧ B_Occurrence[q5] ∧ q5 = q4 | q5 : int(0..6)]) | q4 : int(0..6)])
 ```
 this translates to: 
 ```
-∀q4 ϵ C: ∃ q5 ϵ A∶(q5=q4) /\ (∃ q6 ϵ B∶q6=q5 )
+∀q4 ϵ C: ∃ q5 ϵ A∶(q5=q4) ∧ (∃ q6 ϵ B∶q6=q5 )
 ```
 
 # Vertical rules for Occurrence-representation of sets
