@@ -103,8 +103,8 @@ Picking the first option: Question 1: [or([A_Occurrence[q5] /\ B_Occurrence[q5] 
                        | q5 : int(0..6)])
                    | q4 : int(0..6)] 
 ```
-9. the process is repeated for the right hand side of the conjunction in step 1. 
-FINAL SOLUTION:
+9. the process is repeated for the right hand side of the conjunction in step 1, leading to a similar but simpler expression due to the order of operations.
+#### FINAL SOLUTION:
 ```
 find A_Occurrence: matrix indexed by [int(0..6)] of bool
     find B_Occurrence: matrix indexed by [int(0..6)] of bool
