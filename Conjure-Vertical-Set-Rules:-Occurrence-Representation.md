@@ -1,8 +1,4 @@
-Introductory notes on the use of "<-" in generators, and the logic behind and() and or() comprehensions
-
-Followed by the vertical rules for Occurrence, which are applied once all possible horizontal rules have been applied at a given stage.
-
-Finally, an example of rewriting a model in Occurrence representation, using both horizontal and vertical rules. 
+Introductory notes on the use of "<-" in generators, and the logic behind and() and or() comprehensions. Followed by the vertical rules for Occurrence, which are applied once all possible horizontal rules have been applied at a given stage. Finally, an example of rewriting a model in Occurrence representation, using both horizontal and vertical rules. 
 
 * see [Conjure Horizontal Set Rules](https://github.com/conjure-cp/conjure-oxide/wiki/Conjure-Horizontal-Set-Rules) for representation-independent horizontal set rules.
 
