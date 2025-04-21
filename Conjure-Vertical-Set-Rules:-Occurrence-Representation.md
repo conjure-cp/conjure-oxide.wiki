@@ -1,16 +1,23 @@
-Some examples of horizontal rules, with vertical comprehension rules applied (Occurrence representation):
+The vertical rules for Occurrence, which are applied once all possible horizontal rules have been applied at a given stage. Followed by an example of rewriting a model in Occurrence representation, using both horizontal and vertical rules. 
 
 * see [Conjure Horizontal Set Rules](https://github.com/conjure-cp/conjure-oxide/wiki/Conjure-Horizontal-Set-Rules) for representation-independent horizontal set rules.
 * Occurrence representation creates a matrix that has the length of the maximum integer value contained in the sets. E.g. a set {1,5,11} will be represented by a matrix of length 11. Each entry in the matrix is a boolean, representing whether that integer is contained in the set. in the matrix for the set {1,5,11}, the first, fifth and eleventh entry will all be True, all others will be False. 
 
 ## Set-comprehension{Occurrence}
 
-comprehension rule for occurrence 
+Comprehension rule for Occurrence. Introduces the "<-" expression projection, which creates a generator called GenInExpr, where the left hand side has the type of a member of the right hand side.
 
+Examples of comprehensions: 
+* and() comprehension states that the specified body holds for all members of the given set
+* or() comprehension states that there exists one member of the set for which the body holds
+
+1. identifies a comprehension consisting of a "body" followed by "generators or conditions"
+2. matches the generator to an expression of the form "i <- s"
+3. checks that s is a set, and that it has Occurrence representation
+4. retrieves the domain of this matrix representation
+5. returns 
 ### Code:
 ```Haskell
-rule_Comprehension :: Rule
-rule_Comprehension = "set-comprehension{Occurrence}" `namedRule` theRule where
     theRule (Comprehension body gensOrConds) = do
         (gocBefore, (pat, iPat, s), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
             Generator (GenInExpr pat@(Single iPat) s) -> return (pat, iPat, matchDefs [opToSet,opToMSet] s)
@@ -35,12 +42,12 @@ rule_Comprehension = "set-comprehension{Occurrence}" `namedRule` theRule where
 
 ### Example:
 ```
-> Picking the first option: Question 1: [q3 in B | q3 <- A]
->                               Context #1: and([q3 in B | q3 <- A])
->     Answer 1: set-comprehension{Occurrence}: Vertical rule for set-comprehension, Occurrence representation
->               [q3 in B | q3 <- A]
->               ~~>
->               [q3 in B | q3 : int(0..6), A_Occurrence[q3]]
+Picking the first option: Question 1: [q3 in B | q3 <- A]
+                              Context #1: and([q3 in B | q3 <- A])
+    Answer 1: set-comprehension{Occurrence}: Vertical rule for set-comprehension, Occurrence representation
+              [q3 in B | q3 <- A]
+              ~~>
+              [q3 in B | q3 : int(0..6), A_Occurrence[q3]]
 ```
 
 ## Set-in{Occurrence}
