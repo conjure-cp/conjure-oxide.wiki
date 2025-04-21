@@ -70,7 +70,7 @@ Picking the first option: Question 1: q3 in B
               q3 in B ~~> B_Occurrence[q3]
 ```
 
-## solving generalised problem:  "C = A intersect B"
+## Example: Rewriting generalised model:  "C = A intersect B"
 
 ### Original Essence Model:
 
