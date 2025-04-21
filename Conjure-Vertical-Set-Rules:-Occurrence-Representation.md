@@ -5,17 +5,16 @@ The vertical rules for Occurrence, which are applied once all possible horizonta
 
 ## Set-comprehension{Occurrence}
 
-Comprehension rule for Occurrence. Introduces the "<-" expression projection, which creates a generator called GenInExpr, where the left hand side has the type of a member of the right hand side.
-
-Examples of comprehensions: 
+Comprehension rule for Occurrence. Introduces the "<-" expression projection, which creates a generator called GenInExpr, where the left hand side has the type of a member of the right hand side. It is used to loop over elements of a set, primarily within and() and or() comprehensions
 * and() comprehension states that the specified body holds for all members of the given set
 * or() comprehension states that there exists one member of the set for which the body holds
 
 1. identifies a comprehension consisting of a "body" followed by "generators or conditions"
-2. matches the generator to an expression of the form "i <- s"
+2. matches the generator to an expression of the form "iPat <- s", iPat, later called "i" is a quantified variable
 3. checks that s is a set, and that it has Occurrence representation
-4. retrieves the domain of this matrix representation
-5. returns 
+4. retrieves matrix m representing this set, and its domain
+5. returns Comprehension with same body, original generator is replaced by a generator specifying the domain of the quantified variable, followed by a condition that the ith entry of the Occurrence matrix is true. 
+* i.e. it loops over the given domain and checks that element "i" is present in the set. 
 ### Code:
 ```Haskell
     theRule (Comprehension body gensOrConds) = do
@@ -41,6 +40,9 @@ Examples of comprehensions:
 ```
 
 ### Example:
+* here the quantified variable is q3, the set is A, the domain of the matrix is int(0..6). the GenInExpr "q3 <- A" is rewritten using the domain and the Occurrence matrix. 
+* the larger context is an and() comprehension representing the statement "for all q3 in A: q3 in B", where "for all q3 in A" comes from the GenInExpr
+* this is rewritten as "for all q3 in the domain int(0..6), for which the q3th index of A_Occurrence is true: q3 in B" 
 ```
 Picking the first option: Question 1: [q3 in B | q3 <- A]
                               Context #1: and([q3 in B | q3 <- A])
@@ -52,12 +54,14 @@ Picking the first option: Question 1: [q3 in B | q3 <- A]
 
 ## Set-in{Occurrence}
 
-Set-in rule for occurrence
+Set-in rule for Occurrence representation. In Occurrence representation, an element "i" is in a set if and only if the "ith" entry of the Occurrence matrix is true. 
+
+1. identifies a pattern "x in s"
+2. checks s is a set of type Occurrence and retrieves its Occurrence representation matrix, m.
+3. returns the value of m at x. 
 
 ### Code:
 ```haskell
-rule_In :: Rule
-rule_In = "set-in{Occurrence}" `namedRule` theRule where
     theRule p = do
         (x, s)         <- match opIn p
         TypeSet{}      <- typeOf s
@@ -70,6 +74,8 @@ rule_In = "set-in{Occurrence}" `namedRule` theRule where
 ```
 
 ### Example:
+* here we are checking for containment of a quantified variable q3 in a set B
+* the statement "q3 in B" is replaced with the value of B_Occurrence at index q3. 
 ```
 Picking the first option: Question 1: q3 in B
                               Context #1: [q3 in B | q3 : int(0..6), A_Occurrence[q3]]
@@ -77,7 +83,7 @@ Picking the first option: Question 1: q3 in B
               q3 in B ~~> B_Occurrence[q3]
 ```
 
-## Example: Rewriting generalised model:  "C = A intersect B"
+## General Example: Rewriting the generalised model  "C = A intersect B"
 
 ### Original Essence Model:
 
