@@ -402,9 +402,6 @@ Picking the first option: Question 1: [q5 = q4 | q5 <- A - B]
                [q5 = q4 | q5 <- A - B] ~~> [q5 = q4 | q5 <- A, !(q5 in B)]
 ```
 
-_- Set-Powerset-difference_
-_- Set-Powerset-comprehension_
-
 ## Set-max-min
 rule for finding maximum and minimum of a set
 * contains two sub-rules, one for max, one for min.
@@ -535,8 +532,3 @@ Picking the first option: Question 1: |A|
      Answer 1: set-card: Horizontal rule for set cardinality.
                |A| ~~> sum([1 | q3 <- A])
 ```
-
-_- Set-card-via-freq_
-_- param-min-of-set_
-_- param-max-of-set_
-_- param-card-of-set_
