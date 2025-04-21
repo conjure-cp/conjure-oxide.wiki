@@ -1,13 +1,43 @@
-The vertical rules for Occurrence, which are applied once all possible horizontal rules have been applied at a given stage. Followed by an example of rewriting a model in Occurrence representation, using both horizontal and vertical rules. 
+Introductory notes on the use of "<-" in generators, and the logic behind and() and or() comprehensions
+Followed by the vertical rules for Occurrence, which are applied once all possible horizontal rules have been applied at a given stage.
+Finally, an example of rewriting a model in Occurrence representation, using both horizontal and vertical rules. 
 
 * see [Conjure Horizontal Set Rules](https://github.com/conjure-cp/conjure-oxide/wiki/Conjure-Horizontal-Set-Rules) for representation-independent horizontal set rules.
+
+# Notes:
+
+* "<-" is called an expression projection
+  * it creates a generator called GenInExpr
+  * the left hand side has the type of a member of the right hand side
+  * It is used to loop over elements of a set, primarily within and() and or() comprehensions
+  * see [Expression Projection](https://conjure.readthedocs.io/en/latest/bits/keyword/expr_projection.html) for more information
+
+* and() - for-all quantifier
+  * essentially a series of conjunctions (a /\ b /\ .. /\ z)
+  * states that the body of the contained comprehension must hold **for all** elements specified by the generators and conditions. 
+
+* or() - existence quantifier
+  * essentially a series of disjunctions (a \/ b \/ .. \/ z)
+  * states that the body of the contained comprehension must hold **for at least one** element specified by the generators and conditions. 
+
+* example combining these three concepts:
+  * taken from the last section of this page (shown both before and after vertical rules are applied):
+```
+and([ or([ q5 = q4 | q5 <- A, or([ q6 = q5 | q6 <- B ]) ]) | q4 <- C ])
+and([C_Occurrence[q4] -> or([A_Occurrence[q5] /\ B_Occurrence[q5] /\ q5 = q4 | q5 : int(0..6)]) | q4 : int(0..6)])
+```
+this translates to: 
+```
+∀q4 ϵ C: ∃ q5 ϵ A∶(q5=q4) /\ (∃ q6 ϵ B∶q6=q5 )
+```
+
+# Vertical rules for Occurrence-representation of sets
+
 * Occurrence representation creates a matrix that has the length of the maximum integer value contained in the sets. E.g. a set {1,5,11} will be represented by a matrix of length 11. Each entry in the matrix is a boolean, representing whether that integer is contained in the set. in the matrix for the set {1,5,11}, the first, fifth and eleventh entry will all be True, all others will be False. 
 
 ## Set-comprehension{Occurrence}
 
-Comprehension rule for Occurrence. Introduces the "<-" expression projection, which creates a generator called GenInExpr, where the left hand side has the type of a member of the right hand side. It is used to loop over elements of a set, primarily within and() and or() comprehensions
-* and() comprehension states that the specified body holds for all members of the given set
-* or() comprehension states that there exists one member of the set for which the body holds
+Comprehension rule for Occurrence. Uses the "<-" expression projection (see Notes). 
 
 1. identifies a comprehension consisting of a "body" followed by "generators or conditions"
 2. matches the generator to an expression of the form "iPat <- s", iPat, later called "i" is a quantified variable
@@ -41,7 +71,7 @@ Comprehension rule for Occurrence. Introduces the "<-" expression projection, wh
 
 ### Example:
 * here the quantified variable is q3, the set is A, the domain of the matrix is int(0..6). the GenInExpr "q3 <- A" is rewritten using the domain and the Occurrence matrix. 
-* the larger context is an and() comprehension representing the statement "for all q3 in A: q3 in B", where "for all q3 in A" comes from the GenInExpr
+* the larger context is an and() comprehension representing the statement "for all q3 in A: q3 in B", where "for all q3 in A" comes from the GenInExpr (see Notes)
 * this is rewritten as "for all q3 in the domain int(0..6), for which the q3th index of A_Occurrence is true: q3 in B" 
 ```
 Picking the first option: Question 1: [q3 in B | q3 <- A]
@@ -83,7 +113,7 @@ Picking the first option: Question 1: q3 in B
               q3 in B ~~> B_Occurrence[q3]
 ```
 
-## General Example: Rewriting the generalised model  "C = A intersect B"
+# General Example: Rewriting the generalised model  "C = A intersect B"
 
 ### Original Essence Model:
 
@@ -102,8 +132,7 @@ such that C = A intersect B
               C subsetEq A intersect B /\ A intersect B subsetEq C
 ```
 2. dealing with the left hand side first, subsetEq is converted into a comprehension, applying horizontal Set-subsetEq rule.
-The expression projection "<-" creates a generator, in which the lhs has the type of a member of the rhs. 
-This means the body of the and() comprehension must apply to all members (q4) of C. see [Expression Projection](https://conjure.readthedocs.io/en/latest/bits/keyword/expr_projection.html).
+The expression projection "<-" (see Notes) means the body of the and() comprehension must apply to all members (q4) of C
 ```
 Picking the first option: Question 1: C subsetEq A intersect B
                               Context #1: [C subsetEq A intersect B, A intersect B subsetEq C; int(1..2)]
