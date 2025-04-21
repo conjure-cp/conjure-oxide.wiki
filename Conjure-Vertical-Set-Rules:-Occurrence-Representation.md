@@ -3,12 +3,84 @@ Some examples of horizontal rules, with vertical comprehension rules applied (Oc
 * see [Conjure Horizontal Set Rules](https://github.com/conjure-cp/conjure-oxide/wiki/Conjure-Horizontal-Set-Rules) for representation-independent horizontal set rules.
 * Occurrence representation creates a matrix that has the length of the maximum integer value contained in the sets. E.g. a set {1,5,11} will be represented by a matrix of length 11. Each entry in the matrix is a boolean? and represents whether that integer is contained in the set. in the matrix for the set {1,5,11}, the first, fifth and eleventh entry will all be true, all others will be false. 
 
-### solving generalised problem:  "C = A intersect B"
-problem:
+## Set-comprehension{Occurrence}
+
+comprehension rule for occurrence 
+
+### Code:
+```Haskell
+rule_Comprehension :: Rule
+rule_Comprehension = "set-comprehension{Occurrence}" `namedRule` theRule where
+    theRule (Comprehension body gensOrConds) = do
+        (gocBefore, (pat, iPat, s), gocAfter) <- matchFirst gensOrConds $ \ goc -> case goc of
+            Generator (GenInExpr pat@(Single iPat) s) -> return (pat, iPat, matchDefs [opToSet,opToMSet] s)
+            _ -> na "rule_Comprehension"
+        TypeSet{}            <- typeOf s
+        Set_Occurrence       <- representationOf s
+        [m]                  <- downX1 s
+        DomainMatrix index _ <- domainOf m
+        let i = Reference iPat Nothing
+        return
+            ( "Vertical rule for set-comprehension, Occurrence representation"
+            , return $
+                Comprehension body
+                    $  gocBefore
+                    ++ [ Generator (GenDomainNoRepr pat index)
+                       , Condition [essence| &m[&i] |]
+                       ]
+                    ++ gocAfter
+            )
+    theRule _ = na "rule_Comprehension"
+```
+
+### Example:
+```
+> Picking the first option: Question 1: [q3 in B | q3 <- A]
+>                               Context #1: and([q3 in B | q3 <- A])
+>     Answer 1: set-comprehension{Occurrence}: Vertical rule for set-comprehension, Occurrence representation
+>               [q3 in B | q3 <- A]
+>               ~~>
+>               [q3 in B | q3 : int(0..6), A_Occurrence[q3]]
+```
+
+### Set-in{Occurrence}
+
+Set-in rule for occurrence
+
+### Code:
+```haskell
+rule_In :: Rule
+rule_In = "set-in{Occurrence}" `namedRule` theRule where
+    theRule p = do
+        (x, s)         <- match opIn p
+        TypeSet{}      <- typeOf s
+        Set_Occurrence <- representationOf s
+        [m]            <- downX1 s
+        return
+            ( "Vertical rule for set-in, Occurrence representation"
+            , return $ make opIndexing m x
+            )
+```
+
+### Example:
+```
+Picking the first option: Question 1: q3 in B
+                              Context #1: [q3 in B | q3 : int(0..6), A_Occurrence[q3]]
+    Answer 1: set-in{Occurrence}: Vertical rule for set-in, Occurrence representation
+              q3 in B ~~> B_Occurrence[q3]
+```
+
+## solving generalised problem:  "C = A intersect B"
+
+### Original Essence Model:
+
 ```
 find A,B,C : set of int(0..6)  
 such that C = A intersect B
 ```
+
+### Conjure rewriting the problem, step by step:
+
 1. first set equals is converted to conjunction of subsetEq, applying horizontal Set-eq rule
 ```
     Answer 1: set-eq: Horizontal rule for set equality
@@ -104,7 +176,9 @@ Picking the first option: Question 1: [or([A_Occurrence[q5] /\ B_Occurrence[q5] 
                    | q4 : int(0..6)] 
 ```
 9. the process is repeated for the right hand side of the conjunction in step 1, leading to a similar but simpler expression due to the order of operations.
-#### FINAL SOLUTION:
+
+### Final Rewritten Model:
+
 ```
 find A_Occurrence: matrix indexed by [int(0..6)] of bool
     find B_Occurrence: matrix indexed by [int(0..6)] of bool
