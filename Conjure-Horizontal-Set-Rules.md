@@ -107,6 +107,9 @@ rule for set inequality
 ### Example: 
 * checking that the set A is not equal to set B
 * here q4 is the quantified variable, referred to as "i" above.
+* "exists" statement is translated using the existence quantifier or(), quantifying over q4 members of A.
+* The expression projection "<-" creates a generator, in which the lhs has the type of a member of the rhs. 
+This means the body of the or() comprehension must apply to at least one member (q4) of A. see [Expression Projection](https://conjure.readthedocs.io/en/latest/bits/keyword/expr_projection.html).
 ```
 Picking the first option: Question 1: A != B union C
      Answer 1: set-neq: Horizontal rule for set dis-equality
@@ -142,6 +145,8 @@ rule for subsetEq, checks if one set is contained in another, **they may be equa
 ### Example: 
 * here q3 is the quantified variable, referred to as "i" above.
 * and() is the universal quantifier, quantifying over q3. and([q3 in B | q3 <- A]) translates to "for all q3 in A, q3 is in B"
+* The expression projection "<-" creates a generator, in which the lhs has the type of a member of the rhs. 
+This means the body of the and() comprehension must apply to all members (q3) of A. see [Expression Projection](https://conjure.readthedocs.io/en/latest/bits/keyword/expr_projection.html).
 ```
 Picking the first option: Question 1: A subsetEq B
      Answer 1: set-subsetEq: Horizontal rule for set subsetEq
@@ -272,7 +277,7 @@ theRule (Comprehension body gensOrConds) = do
 * set-intersect rule appears within problem C = A intersect B, after applying set-equals, set-subsetEq, set-in
 * q4 is quantified in a former step, it is an element in C
 * see Context #1, q5 is quantified by or() - existence quantifier, translates to "there exists a q5 in A intersect B such that q5 equals q4"
-* translates "q5 <- A intersect B" to "q5 <- A, q5 in B", i.e. check for existence of q5 in A, and additional condition, q5 must be in B.
+* translates "q5 <- A intersect B" to "q5 <- A, q5 in B", i.e. body of or() comprehension must apply to at least one member (q5) of A, with the additional condition that q5 must be in B.
 ```
 Picking the first option: Question 1: [q5 = q4 | q5 <- A intersect B]
                                Context #1: or([q5 = q4 | q5 <- A intersect B])
@@ -335,7 +340,7 @@ rule for set union. defines that an element is in the union of two sets when it 
 * translates "[q5 = q4 | q5 <- A union B]" to return the matrix "flatten([[q5 = q4 | q5 <- A], [q5 = q4 | q5 <- B, !(q5 in A)]; int(1..2)])"
 * "q5 = q4" is the body of the comprehension, the pattern "q5 <-" is applied to both A and B in the respective entries of the matrix
 * additional condition "!(q5 in A)" for the second comprehension, to prevent double counting
-  * i.e. check for existence of q5 in either A or B.
+  * i.e. check that the body "q5 = q4", applies to at least one member (q5) in A or in B.
 ```
 Picking the first option: Question 1: [q5 = q4 | q5 <- A union B]
                                Context #1: or([q5 = q4 | q5 <- A union B])
