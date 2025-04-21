@@ -43,7 +43,7 @@ rule_Comprehension = "set-comprehension{Occurrence}" `namedRule` theRule where
 >               [q3 in B | q3 : int(0..6), A_Occurrence[q3]]
 ```
 
-### Set-in{Occurrence}
+## Set-in{Occurrence}
 
 Set-in rule for occurrence
 
