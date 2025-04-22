@@ -56,6 +56,7 @@ Picking the first option: Question 1: [q3 in B | q3 <- A]
 ## Set-in{Occurrence}
 
 Set-in rule for Occurrence representation. In Occurrence representation, an element "i" is in a set if and only if the "ith" entry of the Occurrence matrix is true. 
+* This rule is not necessary, "in" can be implemented using the comprehension rule above. 
 
 1. identifies a pattern "x in s"
 2. checks s is a set of type Occurrence and retrieves its Occurrence representation matrix, m.
