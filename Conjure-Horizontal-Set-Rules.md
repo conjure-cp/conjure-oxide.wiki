@@ -140,7 +140,7 @@ rule for set inequality
 * here q4 is the quantified variable, referred to as "i" above.
 * "exists" statement is translated using the existence quantifier or(), quantifying over q4 members of A.
 * The expression projection "<-" creates a generator, in which the lhs has the type of a member of the rhs. 
-This means the body of the or() comprehension must apply to at least one member (q4) of A. see [Expression Projection](https://conjure.readthedocs.io/en/latest/bits/keyword/expr_projection.html).
+This means the body of the or() comprehension must apply to at least one member (q4) of A (see [Notes](https://github.com/conjure-cp/conjure-oxide/wiki/Conjure-Horizontal-Set-Rules#notes)).
 ```
 Picking the first option: Question 1: A != B union C
      Answer 1: set-neq: Horizontal rule for set dis-equality
@@ -177,7 +177,7 @@ rule for subsetEq, checks if one set is contained in another, **they may be equa
 * here q3 is the quantified variable, referred to as "i" above.
 * and() is the universal quantifier, quantifying over q3. and([q3 in B | q3 <- A]) translates to "for all q3 in A, q3 is in B"
 * The expression projection "<-" creates a generator, in which the lhs has the type of a member of the rhs. 
-This means the body of the and() comprehension must apply to all members (q3) of A. see [Expression Projection](https://conjure.readthedocs.io/en/latest/bits/keyword/expr_projection.html).
+This means the body of the and() comprehension must apply to all members (q3) of A. (see [Notes](https://github.com/conjure-cp/conjure-oxide/wiki/Conjure-Horizontal-Set-Rules#notes)).
 ```
 Picking the first option: Question 1: A subsetEq B
      Answer 1: set-subsetEq: Horizontal rule for set subsetEq
@@ -433,8 +433,8 @@ Picking the first option: Question 1: [q5 = q4 | q5 <- A - B]
                [q5 = q4 | q5 <- A - B] ~~> [q5 = q4 | q5 <- A, !(q5 in B)]
 ```
 
-## Set-max-min
-rule for finding maximum and minimum of a set
+## Set-max-min (int)
+rule for finding maximum and minimum of a set of integers
 * contains two sub-rules, one for max, one for min.
 * if set is literal, converts to list and finds max. 
 * otherwise creates quantified variable and uses max() operation in Essence.
