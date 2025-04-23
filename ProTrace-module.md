@@ -2,9 +2,9 @@
 ProTrace is a tracing module created to trace rule applications on expressions when an Essence file is parsed and rewritten by Conjure Oxide. The purpose of the module is to visualise the rules applied on the expressions, and simplify the identification of errors for debugging. The module supports multiple output formats such as **JSON** or **human** readable, along with different verbosity levels to show only what the user would like to see.
 
 The different verbosity levels include:
-* High: All rule applications and errors are shown.
-* Medium (default): Successful rule applications and errors are shown.
-* Low: Only errors are shown.
+* High: All rule applications.
+* Medium (default): Successful rule applications.
+* Low: Only errors are shown (to be implemented). 
 
 Outputs of the trace can be saved in a json or text file (depending on the format of trace) when specified by the user, and if the file path is not given, the output will be stored in the location of the input Essence file by default.
 
@@ -64,6 +64,10 @@ pub struct ModelTrace {
 ## Both Consumer
 
 # Rule Filters
+
+# Capturing general messages 
+
+# Tracing in integration tests 
 
 # Command line arguments and flags
 Enable rule tracing
