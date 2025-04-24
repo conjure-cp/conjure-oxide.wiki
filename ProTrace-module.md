@@ -88,6 +88,19 @@ fn display_message(message: String, file_path: Option<String>, kind: Kind)
 
 
 # Tracing in integration tests 
+Similar to how a `Consumer` is created in solve.rs for `cargo run solve`, a `combined_consumer` is manually constructed for each integration test, with its fields explicitly set rather than being derived from command-line arguments. This consumer is configured to log successful rule applications to two separate files—one in a human-readable format and the other in JSON. It is then passed to the `rewrite_naive` function. By establishing a uniform internal interface for tracing in both `cargo run` and `cargo test`, we were able to significantly reduce code duplication and streamline the overall tracing logic.
+ 
+```rust 
+   let combined_consumer = create_consumer(
+            "file",
+            VerbosityLevel::Medium,
+            "both",
+            Some(format!("{path}/{essence_base}.generated-rule-trace.json")),
+            Some(format!("{path}/{essence_base}.generated-rule-trace.txt")),
+        );
+```
+The rule traces is verified using the functions `read_human_rule_trace` and `read_json_rule_trace` defined in testing.rs which compare the generated trace output to the expected one. `read_json_rule_trace` ignores the `id` fields since they can change from one run to another.  
+
 
 # Command line arguments and flags
 Enable rule tracing
