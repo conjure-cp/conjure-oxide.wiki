@@ -65,10 +65,13 @@ pub struct ModelTrace {
 
 # Rule Filters
 
-# Capturing general messages (independent of the rest of the tracing functionality)
-This feature was motivated by the need for a unified interface that allows developers to capture messages—whether to stdout or a file—with the flexibility of a typical debug print statement, but with added control. Developers can specify the type of message being logged, enabling message filtering through a command-line argument like` --get-info-about`, followed by the desired message Kind.
+# Capturing general messages (independent of the main tracing functionality set by)
+This feature was motivated by the need for a unified interface that allows developers to capture messages—whether to stdout or a file—with the flexibility of a typical debug print statement, but with added control. 
+
+`Deafult` messages are always printed out and additional message types can be filtered and viewed using the command-line argument `--get-info-about`, followed by the desired message `Kind`.
 
 For example, running `--get-info-about rules` will display all the enabled rule sets, individual rules, their assigned priorities, and the sets they belong to. To improve readability, output is color-coded: error messages appear in red, while all other information is shown in green.
+
 ```rust 
 pub enum Kind {
     Parser,
