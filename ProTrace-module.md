@@ -171,10 +171,20 @@ Holds:
 * A reference-counted (Arc) **formatter**.
 * A **formatter type** to determine whether to write in Human, JSON, or both formats.
 * **verbosity**
-* Path to the **file for the JSON trace**.
-* Path to the **file for the human-readable trace**.
+* Path to the **file for the JSON trace**. (Optional)
+* Path to the **file for the human-readable trace**. (Optional)
 * **is first** flag used for managing JSON array formatting when appending traces.
+```rust
+pub struct FileConsumer {
+    pub formatter: Arc<dyn MessageFormatter>,
+    pub formatter_type: FormatterType,
+    pub verbosity: VerbosityLevel,
+    pub json_file_path: Option<String>, 
+    pub human_file_path: Option<String>, 
+    pub is_first: std::cell::Cell<bool>, 
+}
 
+```
 When capturing a trace:
 
 Based on the selected `FormatterType`:
