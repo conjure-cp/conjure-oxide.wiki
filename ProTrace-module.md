@@ -13,7 +13,7 @@ The module also provides filtering functionalities for displaying specific rule 
 ***
 
 # Trace type
-The module is capable of tracing two types of objects: rule and model. A trace can be created using `capture_trace`, which takes a consumer and a trace type ([RuleTrace](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#rule-trace) or [ModelTrace](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#model-trace).
+The module is capable of tracing two types of objects: rule and model. A trace can be created using `capture_trace`, which takes a consumer and a trace type ([RuleTrace](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#rule-trace) or [ModelTrace](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#model-trace)).
 ``` rust
 pub fn capture_trace(consumer: &Consumer, trace: TraceType)
 ```
@@ -208,6 +208,22 @@ It combines the behaviours of [StdoutConsumer](https://github.com/conjure-cp/con
 *** 
 
 # Rule Filters
+If users would like to only see specific rules or rule sets during rule application tracing, rule filters can be applied using the command-line argument `--filter-rule-name` or `--filter-rule-set` followed by comma-separated rule names or sets. The output will only show rules that is **in the rule filters**, otherwise the rule application will be completely skipped. This feature was added for the abstraction of unimportant rule applications during tracing, allowing users to only see the rules they require.
+
+When both rule name and rule set filters are used in tandem, any rules that pass either the rule name or the rule set filter will be displayed. For example, if the rule name filter is `normalise_associative_commutative` and the rule set filter is `Minion`, any rule that has the rule name `normalise_associative_commutative` or is in the rule set `Minion` will be displayed.
+
+Rule filters will be applied to both File and Stdout Consumers.
+
+Rule filters can alse be hard-coded into the program or accessed using the following functions:
+```rust
+pub fn set_rule_filter(rule_name: Option<Vec<String>>)
+
+pub fn get_rule_filter() -> Option<Vec<String>>
+
+pub fn set_rule_set_filter(rule_set: Option<Vec<String>>)
+
+pub fn get_rule_set_filter() -> Option<Vec<String>>
+```
 
 # Capturing general messages (independent of the main tracing functionality set by)
 This feature was motivated by the need for a unified interface that allows developers to capture messages—whether to stdout or a file—with the flexibility of a typical debug print statement, but with added control. 
