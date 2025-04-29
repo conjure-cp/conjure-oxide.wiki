@@ -30,7 +30,7 @@ Rules are applied to a given expression to rewrite it into the syntax that Conju
 * The **priority** of the rule being applied
 * The **rule set** that the rule belongs to
 * A **transformed expression** as a result of rule application
-* An optional **`new variable** created during the rule application
+* An optional **new variable** created during the rule application
 * An optional **new constraint** added to the top of the expression tree created during the rule application 
 ``` rust
 pub struct RuleTrace {
@@ -195,8 +195,8 @@ Based on the selected `FormatterType`:
 ## Both Consumer
 A `BothConsumer `sends the formatted trace data to both:
 
-* Standard output (via an internal [StdoutConsumer](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#stdout-consumer)
-* Files (via an internal [FileConsumer](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#file-consumer)
+* Standard output (via an internal [StdoutConsumer](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#stdout-consumer))
+* Files (via an internal [FileConsumer](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#file-consumer))
 ```rust 
 pub struct BothConsumer {
     stdout_consumer: StdoutConsumer,
@@ -212,7 +212,7 @@ If users would like to only see specific rules or rule sets during rule applicat
 
 When both rule name and rule set filters are used in tandem, any rules that pass either the rule name or the rule set filter will be displayed. For example, if the rule name filter is `normalise_associative_commutative` and the rule set filter is `Minion`, any rule that has the rule name `normalise_associative_commutative` or is in the rule set `Minion` will be displayed.
 
-Rule filters will be applied to both File and Stdout Consumers.
+Rule filters will be applied to both [FileConsumer](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#file-consumer) and [StdoutConsumer](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#stdout-consumer).
 
 Rule filters can alse be hard-coded into the program or accessed using the following functions:
 ```rust
@@ -287,10 +287,10 @@ Filter messages by given kind [possible values: parser, rules, error, solver, mo
 
     --get-info-about <KIND_FILTER>
 
-Filter rule trace to only show given rule name
+Filter rule trace to only show given rule names (comma separated)
 
     --filter-rule-name <RULE_NAME_FILTER>
 
-Filter rule trace to only show given rule name
+Filter rule trace to only show given rule set names (comma separated)
 
     --filter-rule-set <RULE_SET_FILTER>
