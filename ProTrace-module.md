@@ -269,7 +269,7 @@ Enable rule tracing
 
 Select output location for trace result: stdout or file [default: stdout]
 
-    -O, --trace-output <TRACE_OUTPUT>
+    -F, --trace-output <TRACE_OUTPUT>
 
 Select verbosity level for trace [default: medium] [possible values: low, medium, high]
 
