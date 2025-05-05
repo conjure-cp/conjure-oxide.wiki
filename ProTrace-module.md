@@ -87,7 +87,7 @@ All [TraceType](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module
     * **initial expression**
     * **rule name**
     * **rule priority**
-    * **rule set_name**
+    * **rule set name**
 
   * Only shown if the [VerbosityLevel](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#verbosity-level) is set to `High`.
 
@@ -113,7 +113,7 @@ It uses the `serde_json` library to serialize data into a **pretty-printed JSON 
 
   * For [RuleTrace](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#rule-trace), it serializes the entire RuleTrace object into a pretty-printed JSON string using `serde_json::to_string_pretty`.
 
-  * Unlike [HumanFormatter](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#human-formatter), `JsonFormatter` does not alter which fields are displayed based on success or verbosity yet. 
+  * Similar to [HumanFormatter](https://github.com/conjure-cp/conjure-oxide/wiki/ProTrace-module/_edit#human-formatter) displays both successful and unsuccessful rule applications when the verbosity is high.
 
 * **Model Traces**
 
