@@ -39,7 +39,26 @@ Within that function, the source code is read from the input and the tree-sitter
 ## General Structure and utils
 The top level nodes (children of the root node), are either extras (comments or language labels), find statements, letting statements, or constraints. Find and letting statements provide info that is added to the SymbolTable while constraints are added to the Expression. 
 
-In general, `kind()` is used to determine which rule a node represents and the corresponding function or logic is then applied to that node. Child nodes are found using their field names or indexes and the `named_children()` function is used to iterate over the named child nodes of a node. The function `child_expr` returns the Expression parsed from the first named child of the given node. The tree-sitter nodes have a start and end byte indicating where the node corresponds to in the source code. For variable identifiers and constants, these bytes are necessary to extract the actual values from the source code.
+In general, `kind()` is used to determine which rule a node represents and the corresponding function or logic is then applied to that node. Child nodes are found using their field names or indexes and the `named_children()` function is used to iterate over the named child nodes of a node. The function `child_expr` returns the Expression parsed from the first named child of the given node. 
+
+### Extracting from the source code (identifiers and constants)
+The tree-sitter nodes have a start and end byte indicating where the node corresponds to in the source code. For variable identifiers, constants, and operators, these bytes are necessary to extract the actual values from the source code. 
+
+For example, the following code appears in the `parse_find_statement` function and is used to extract the specific variable name from the source code, which is represented simply by a tree-sitter node (named `variable` in this case).
+
+```Rust
+let variable_name = &source_code[variable.start_byte()..variable.end_byte()];
+```
+
+Another example is when parsing expressions, the node representing the operator is not always 'named', meaning it is not its own rule in the grammar and rather specified directly in the rule (ex. `exponent: $ => seq($.arithmetic_expr, "**", $.arithmetic_expr)` (simplified)), or the operator one of multiple choices in a rule (ex. `mulitcative_op: $ => choice("*", "/", "%")`). In this situation, the same method as for the variable identifiers is used:
+
+```Rust
+let op = constraint.child_by_field_name("operator").ok_or(format!(
+        "Missing operator in expression {}",
+        constraint.kind()
+    ))?;
+let op_type = &source_code[op.start_byte()..op.end_byte()];
+```
 
 ## Find and Letting Statements
 Find and letting statements are parsed relatively intuitively. For find statements, the list of variables is iterated over and each is added to a hash map as the key. Then, the domain is parsed and added as the value for each variable it applies to. Once all variables and domains are parsed, the hash map is returned and the caller function iterates over it and adds each pair to the `SymbolTable`. For letting statements, a new `SymbolTable` is created. The variables are again iterated over and added to the table. Letting statements can either specify a domain or an expression for the variables so the type of node is checked and either parsed as an expression or domain before being added to the table. The `SymbolTable` is returned and the caller function adds it to the existing `SymbolTable` of the `Model`.
