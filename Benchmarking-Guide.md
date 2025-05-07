@@ -46,4 +46,46 @@ _if the actual performance of the code is not changing."_
 As such, we need some other metric apart from wall-clock time to use in order to still run benchmarks in a CI pipeline. This is where the ``iai-callgrind`` crate comes in. 
 
 # ``iai-callgrind``
-Iai-Callgrind is a benchmarking framework which uses [Valgrind's Callgrind](https://valgrind.org/docs/manual/cl-manual.html) and other to provide extremely accurate and consistent measurements of Rust code. It does **not** provide information on wall-clock time, instead focussing on metrics like instruction count and memory hit rates. It is important to note that this will only run on ``linux``, due to the valgrind dependancy. Let us create a benchmark called ``iai-bench`` in the ``benches`` folder. 
+Iai-Callgrind is a benchmarking framework which uses [Valgrind's Callgrind](https://valgrind.org/docs/manual/cl-manual.html) and other to provide extremely accurate and consistent measurements of Rust code. It does **not** provide information on wall-clock time, instead focussing on metrics like instruction count and memory hit rates. It is important to note that this will only run on ``linux``, due to the valgrind dependancy. Let us create a benchmark called ``iai-bench`` in the ``benches`` folder. We add the following to ``cargo.toml``
+```rust
+[profile.bench]
+debug = true
+
+[dev-dependencies]
+iai-callgrind = "0.14.0"
+criterion = "0.3"
+
+[[bench]]
+name = "iai-bench"
+harness = false
+```
+To get the benchmarking runner, we can quickly compile from source with ``cargo install --version 0.14.0 iai-callgrind-runner``. To benchmark ``add`` using ``iai-callgrind`` we add the following to ``benches/iai-bench.rs``. 
+
+```rust
+use iai_callgrind::{main, library_benchmark_group, library_benchmark};
+use std::hint::black_box;
+
+fn add(x: u64, y:u64) -> u64 {
+   x+y
+}
+
+#[library_benchmark]
+#[bench::name(20,20)]
+fn bench_add(x: u64,y:u64) -> u64 {
+    black_box(add(x,y))
+}
+
+library_benchmark_group!(
+    name = bench_fibonacci_group;
+    benchmarks = bench_add
+);
+
+main!(library_benchmark_groups = bench_fibonacci_group);
+```
+And again run using ``cargo bench``. To specify only running this benchmark we can instead do ``cargo bench --bench iai-bench``. Upon running, you should see something like the following. 
+
+![image](https://github.com/user-attachments/assets/8db29f54-0558-435e-a8ae-844bbfd3f312)
+As you can see, ``iai`` is lightweight, fast and can provide some really accurate statistics on instruction count and memory hits. This makes ``iai`` perfect for benching in CI workflows!
+# Workflows
+ 
+
