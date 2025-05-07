@@ -87,5 +87,83 @@ And again run using ``cargo bench``. To specify only running this benchmark we c
 ![image](https://github.com/user-attachments/assets/8db29f54-0558-435e-a8ae-844bbfd3f312)
 As you can see, ``iai`` is lightweight, fast and can provide some really accurate statistics on instruction count and memory hits. This makes ``iai`` perfect for benching in CI workflows!
 # Workflows
- 
+Once benchmarking is established, workflows are not too difficult to add too. As discussed before, for CI workflows ``iai`` should be used, and not ``criterion``. Take the following example from the ``tree-morph`` crate. I will put the code below and then briefly explain each portion. It should not be too difficult to adapt to other benchmarks. 
 
+```yaml
+name: "iai tree-morph Benchmarks"
+
+on:
+  push:
+    branches:
+      - main 
+      - auto-bench 
+    paths:
+      - conjure_oxide/**
+      - solvers/**
+      - crates/**
+      - Cargo.*
+      - conjure_oxide/tests/**
+      - .github/workflows/iai-tree-morph-benches.yml
+  pull_request:
+    paths:
+      - conjure_oxide/**
+      - solvers/**
+      - crates/**
+      - Cargo.*
+      - conjure_oxide/tests/**
+      - .github/workflows/iai-tree-morph-benches.yml
+  workflow_dispatch:
+
+
+
+jobs:
+  benches:
+    name: "Run iai tree-morph benchmarks"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      # run all combinations of the matrix even if one combination fails.
+      fail-fast: false
+      matrix:
+        rust_release:
+          - stable
+          - nightly
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ matrix.rust_release }}
+
+      - name: "Cache Rust dependencies"
+        uses: actions/cache@v4
+        with:
+            path: |
+              ~/.cargo/registry
+              ~/.cargo/git
+              target
+            key: ${{ runner.os }}-cargo-${{ matrix.rust_release }}-${{ hashFiles('**/Cargo.lock') }}
+            restore-keys: |
+              ${{ runner.os }}-cargo-${{ matrix.rust_release }}-
+      - name: Install Valgrind
+        run: sudo apt-get update && sudo apt-get install -y valgrind
+
+      - name: Install iai-callgrind-runner
+        run: cargo install --version 0.14.0 iai-callgrind-runner
+
+      - name: Run tree-morph benchmarks with iai-callgrind
+        run: cargo bench --manifest-path crates/tree_morph/Cargo.toml --bench iai-factorial --bench iai-identity --bench iai-modify_leafs > iai_callgrind_output.txt
+
+      - name: Upload artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iai-callgrind-results-${{ matrix.rust_release }}
+          path: iai_callgrind_output.txt
+```
+Some comments:
+- ``name`` just tells GitHub what to call the workflows
+- ``on`` tells GitHub __when__ to run the workflow
+- ``jobs`` is the core of the workflow:
+  - ``strategy`` specifies that we want to run both nightly and stable rust
+  - In ``steps``, we first check out the repository code and set up a specific stable Rust toolchain based on a matrix variable, and then cache Rust dependencies. Next we install the necessary things for valgrind to run, before running benchmarks. We tell the virtual machine to an ``.txt`` file and upload it as an artefact. 
