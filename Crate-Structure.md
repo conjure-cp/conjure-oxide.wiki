@@ -14,6 +14,7 @@ Our repository can be broken down into four key components:
 3. Rust bindings for solvers; That is, wrapper code and build files that enable us to:
    - Compile solvers (which are developed outside of this project and written in other languages, such as C++) together with our project
    - "Hook into" solver methods and call them from inside our Rust code
+
      These are stored in `conjure-oxide/solvers/` on a per-solver basis.
 4. Various other scripts and tools that we use to build, document and test our project.
    These are stored in `conjure-oxide/tools/`.
