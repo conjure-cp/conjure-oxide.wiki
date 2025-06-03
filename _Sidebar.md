@@ -14,6 +14,7 @@
 <details><summary><b>Coding Resources and Conventions</b></summary>
 
 1. [[Documentation Style]]
+2. [[Crate Structure]]
 </details>
 
 <details><summary><b>Design Documents</b></summary>
