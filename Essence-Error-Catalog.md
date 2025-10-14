@@ -1,21 +1,103 @@
 # Syntax Errors 
 (Will produce an invalid CST)
-### 1. Missing Variables
-**Where**: _find statements_, _letting statements_
+
+### 1. Missing Token
+Description: expected token is absent 
+Detected: ERROR node where a child is missing 
+Example: missing variable name 
 ```text
 find: bool
 ```
 ```text
 letting be int(1..6)
 ```
+### 2. Unexpected Token 
+Description: a token appears where a different token is expected 
+Detected: ERROR node with unexpected token 
+
+Example: missing colon, `int` is unexpected 
+```text
+find x int
+```
+
+### 3. Extra Token 
+Description: a token appearing after a valid construct is complete
+
+Example: second `)` is extra 
+```text
+find x: int(1..2))
+```
+
+### 4. Invalid Token 
+Description: token is malformed or not part of the grammar 
+
+Example: @int is not a valid token 
+```text
+find x: @int
+```
+
+### 5. Missing Keyword 
+Description: expected keywords are absent or misspelled 
+
+Example: keyword `find` is missing 
+```text
+x: bool
+```
+
+### 6. Unclosed Delimiter 
+Description: unmatched or missing closing bracket, parenthesis, brace 
+
+Example: missing `)` 
+```text
+find x: int(1..2
+```
+
+### 6. Unsupported Statements  
+Description: statement not recognised by Essence grammar 
+Detected: ERROR node at root 
+Example:  
+```text
+print x 
+```
+
+### 7. Malformed Construct 
+Description: Tokens are valid but the structure does not fit the grammar 
+Detected: ERROR node 
+Example:` letting` is not a domain 
+```text
+find x: letting 
+```
+
+Example: missing end of the range 
+```text
+find x: int(1..2)
+```
 
 # Semantic Errors 
 (Will produce a valid CST and AST, now can only detected at runtime, e.g typecheking)
-### 1. Keywords used as variable names 
-**Where**: _find statements_, _letting statements_ 
 
-Keyword bool will be passed as a variable node by the tree-sitter 
+### 1 Invalid Token 
+Description: token is malformed or the name is not allowed  
+
+Example: Keywords used as variable names 
 ```text
 find bool: bool
 ```
+
+### 2. Omitted Declaration 
+Description: variable not declared 
+
+Example: x was not declared before 
+```text
+such that x
+```
+
+### 3. Invalid Domain
+Description: logically or mathematically invalid bounds/domain 
+
+Example: a bigger value before smaller 
+```text
+find x: int(10..5)
+```
+
 
