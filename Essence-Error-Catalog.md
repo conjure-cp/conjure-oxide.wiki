@@ -73,10 +73,13 @@ Example: missing end of the range
 find x: int(1..2)
 ```
 
+### 8. General Syntax Error
+All the other cases that cause an ERROR node in the CST tree. 
+
 # Semantic Errors 
 (Will produce a valid CST and AST, now can only detected at runtime, e.g typecheking)
 
-### 1 Invalid Token 
+### 1. Invalid Token 
 Description: token is malformed or the name is not allowed  
 
 Example: Keywords used as variable names 
@@ -100,4 +103,32 @@ Example: a bigger value before smaller
 find x: int(10..5)
 ```
 
+### 4. Type Mismatch
+Description: attempt to do an operation on illegal types 
 
+Example: cannot add integer and boolean 
+```text
+letting y be true 
+find x: int (5..10)
+such that 5 + y = 6
+```
+
+### 5. Unsafe division
+Description: cannot divide/modulo by zero
+
+Example: cannot divide by zero
+```text
+letting y be 0
+find x: int(5..10)
+such that x/y= 3
+```
+
+### 6. Invalid indexing in tuples and matrices 
+Description: Tuples and matrices are indexed from . Negative, zero or index out of bounds is invalid
+
+Example: s tuple index of out bounds
+```text
+letting s be tuple(0,1,1,0)
+letting t be tuple(0,0,0,1)
+find a : bool such that a = (s[5] = t[1]) $ true
+```
