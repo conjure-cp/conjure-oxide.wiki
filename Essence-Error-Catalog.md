@@ -117,17 +117,29 @@ letting t be tuple(0,0,0,1)
 find a : bool such that a = (s[5] = t[1]) $ true
 ```
 
-# Possible errors in each type of statement 
-## Declarations 
 
-Syntax Errors: ALL except Unsupported Statements 
+# Possible semantic errors per statement type 
+
+(All syntactic errors are relevant for each)
+## Declarations 
+### Find Statement 
+(Declaring decision variables)
+
+Format: _"find"_ **Name** _":"_ **Domain** 
 
 Semantic Errors: Keyword as Token, Invalid Domain
 
-### Find Statement
-(Declaring a decision variable)
+ ### Letting Statement
+(Declaring aliases)
 
-Formats: ```text "find" Name ":" Domain ```
+Formats: _"letting"_ **Name** _"be"_ **Expression** | _"letting"_ **Name** _"be"_ _"domain"_ **Domain** 
+
+Semantic Errors: All except Omitted Declaration 
+
+### Constraints 
+Format: _"such that"_ list(**Expression**, _","_)
+
+Semantic Errors: All except for Invalid Domain 
 
  
 Plan for error detection:
