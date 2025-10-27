@@ -132,3 +132,16 @@ letting s be tuple(0,1,1,0)
 letting t be tuple(0,0,0,1)
 find a : bool such that a = (s[5] = t[1]) $ true
 ```
+
+# Possible errors in each type of statement 
+## Declarations 
+### Find Statement 
+(Declaring a decision variable)
+
+Format: ```text "find" Name ":" Domain ```
+
+Errors to check: 
+Syntax: ALL
+Semantic: Invalid Token, Invalid Domain
+ 
+
