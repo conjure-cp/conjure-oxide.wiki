@@ -3,7 +3,7 @@
 
 ### 1. Missing Token
 Description: expected token is absent 
-CST: A child node is missing (MISSING variable node is inserted)
+Detection: Empty node or a missing child node. (MISSING variable node is inserted)
 Example: missing variable name 
 ```text
 find: bool
@@ -13,7 +13,7 @@ letting be int(1..6)
 ```
 ### 2. Unexpected Token 
 Description: a token appears where a different token is expected 
-CST: ERROR node containing all the tokens where that failed to match the grammar
+Detection: ERROR node containing all the tokens where that failed to match the grammar
 
 Example: missing colon, `int` is unexpected (here x and "int" will be children of the ERROR node)
 ```text
@@ -22,7 +22,7 @@ find x int
 
 ### 3. Extra Token 
 Description: a token appearing after a valid construct is complete
-CST: ERROR node containing the extra token
+Detection: ERROR node containing the extra token (similar to Unexpected Token but the ERROR node will be the last child of a valid construct)
 Example: second `)` is extra 
 ```text
 find x: int(1..2))
@@ -30,23 +30,15 @@ find x: int(1..2))
 
 ### 4. Invalid Token 
 Description: token is malformed or not part of the grammar 
-CST: ERROR node with the invalid token 
+Detection: look for an ERROR node with the invalid token 
 Example: @int is not a valid token (ERROR node with "@")
 ```text
 find x: @int
 ```
 
-### 5. Missing Keyword 
-Description: expected keywords are absent or misspelled 
-CST: ERROR node containing all the tokens where that failed to match the grammar
-Example: keyword `be` is missing 
-```text
-letting x y + z
-```
-
-### 6. Unclosed Delimiter 
+### 5. Unclosed Delimiter 
 Description: unmatched or missing closing bracket, parenthesis, brace 
-CST: MISSING node ")"
+Detection: MISSING node ")"
 Example: missing `)` 
 ```text
 find x: int(1..2
@@ -54,7 +46,7 @@ find x: int(1..2
 
 ### 6. Unsupported Statements  
 Description: statement not recognised by Essence grammar 
-CST: ERROR node with the unrecognised statement 
+Detection: ERROR node with the unrecognised statement 
 Example:  
 ```text
 find x: int(1..5)
@@ -67,10 +59,10 @@ All the other cases that cause an ERROR node in the CST tree.
 # Semantic Errors 
 (Will produce a valid CST and AST, now can only detected at runtime, e.g typecheking)
 
-### 1. Keyword as Token 
+### 1. Keywords as variables  
 Description: token's name is not allowed  
-
-Example: Keywords used as variable names 
+Detection: compare the variable names against the set of keywords 
+Example: Keyword "bool" used as a variable name
 ```text
 find bool: bool
 ```
@@ -80,7 +72,7 @@ find x: letting
 
 ### 2. Omitted Declaration 
 Description: variable not declared 
-
+Detection: save the declared variables and check if the ones used in expressions are in the declared set 
 Example: x was not declared before 
 ```text
 such that x
@@ -138,4 +130,6 @@ Semantic Errors: Keyword as Token, Invalid Domain
 Formats: ```text "find" Name ":" Domain ```
 
  
+Plan for error detection:
+Syntax: recursive DFS of the CST, passing the ERROR nodes to specific error classifying functions  
 
