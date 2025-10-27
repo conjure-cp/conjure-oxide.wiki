@@ -142,6 +142,53 @@ Format: _"such that"_ list(**Expression**, _","_)
 Semantic Errors: All except for Invalid Domain 
 
  
-Plan for error detection:
-Syntax: recursive DFS of the CST, passing the ERROR nodes to specific error classifying functions  
+# Brief plan for error detection:
+## 1. Implement LSP Message Handling
+* `textDocument/didOpen`: the client will send this when a document is opened.
+* `textDocument/didChange`: sent after each change the user makes to the document.
+* `textDocument/publishDiagnostics`: for sending error diagnostics back to the client.
+## 2. Parsing 
+* parser.parse() to generate the CST after every edit.
+* might use parser.parse_with_state() for incremental parsing. Allows reusing the previous parse state and only updating the necessary parts of the CST.
+## 3. Error Detection and Classification
+* A DFS traversal from the root node of the CST during which the error nodes are classified for syntactic errors and symbol table (variables, types, scopes) is updated for semantic error detecting. 
+## 4. Sending Errors back to the Editor 
+* Reporting errors after each traversal. Alternative is to report errors inside the traversal after each error is found which would result in excessive diagnostics being sent which could decrease the performance. Will still be real-time error reporting since the traversal will be triggered every time the user changes the file. 
+
+## High-level Code (real time error reporting with incremental parsing)
+```rust 
+
+fn on_document_change(document: String, edit_range: Option<Range>) {
+    let parser = Parser::new();
+
+    let root_node = match edit_range {
+        Some(range) => parser.parse_with_state(&document, &edit_range),
+        None => parser.parse(&document),  
+    };
+
+    let mut errors: Vec<Diagnostic> = Vec::new();
+    dfs_traverse(root_node, &parser, &mut errors);
+
+    send_errors_to_client(errors);
+}
+
+fn dfs_traverse(node: Node, parser: &Parser, symbol_table: &mut SymbolTable, errors: &mut Vec<Diagnostic>) {
+    // detect syntax errors
+    if node.is_error() {
+        if let Some(syntax_error) = classify_syntax_error(&node) {
+            errors.push(syntax_error);
+        }
+    }
+
+    // detect semantic errors 
+    if let Some(semantic_error) = classify_semantic_error(&node, symbol_table) {
+        errors.push(semantic_error);
+    }
+
+    // recursively check all children of the current node
+    for child in node.children(&parser.tree()) {
+        dfs_traverse(child, parser, errors);
+    }
+}
+```
 
