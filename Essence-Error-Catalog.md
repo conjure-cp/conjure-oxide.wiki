@@ -3,7 +3,7 @@
 
 ### 1. Missing Token
 Description: expected token is absent 
-Detected: ERROR node where a child is missing 
+CST: A child node is missing (MISSING variable node is inserted)
 Example: missing variable name 
 ```text
 find: bool
@@ -13,16 +13,16 @@ letting be int(1..6)
 ```
 ### 2. Unexpected Token 
 Description: a token appears where a different token is expected 
-Detected: ERROR node with unexpected token 
+CST: ERROR node containing all the tokens where that failed to match the grammar
 
-Example: missing colon, `int` is unexpected 
+Example: missing colon, `int` is unexpected (here x and "int" will be children of the ERROR node)
 ```text
 find x int
 ```
 
 ### 3. Extra Token 
 Description: a token appearing after a valid construct is complete
-
+CST: ERROR node containing the extra token
 Example: second `)` is extra 
 ```text
 find x: int(1..2))
@@ -30,23 +30,23 @@ find x: int(1..2))
 
 ### 4. Invalid Token 
 Description: token is malformed or not part of the grammar 
-
-Example: @int is not a valid token 
+CST: ERROR node with the invalid token 
+Example: @int is not a valid token (ERROR node with "@")
 ```text
 find x: @int
 ```
 
 ### 5. Missing Keyword 
 Description: expected keywords are absent or misspelled 
-
-Example: keyword `find` is missing 
+CST: ERROR node containing all the tokens where that failed to match the grammar
+Example: keyword `be` is missing 
 ```text
-x: bool
+letting x y + z
 ```
 
 ### 6. Unclosed Delimiter 
 Description: unmatched or missing closing bracket, parenthesis, brace 
-
+CST: MISSING node ")"
 Example: missing `)` 
 ```text
 find x: int(1..2
@@ -79,8 +79,8 @@ All the other cases that cause an ERROR node in the CST tree.
 # Semantic Errors 
 (Will produce a valid CST and AST, now can only detected at runtime, e.g typecheking)
 
-### 1. Invalid Token 
-Description: token is malformed or the name is not allowed  
+### 1. Keyword Token 
+Description: token's name is not allowed  
 
 Example: Keywords used as variable names 
 ```text
@@ -138,10 +138,10 @@ find a : bool such that a = (s[5] = t[1]) $ true
 ### Find Statement 
 (Declaring a decision variable)
 
-Format: ```text "find" Name ":" Domain ```
+Formats: ```text "find" Name ":" Domain ```
 
-Errors to check: 
-Syntax: ALL
-Semantic: Invalid Token, Invalid Domain
+Syntax Errors: ALL except Missing Keyword and Unsupported Statements 
+
+Semantic Errors: Keyword Token, Invalid Domain
  
 
