@@ -54,37 +54,28 @@ find x: int(1..2
 
 ### 6. Unsupported Statements  
 Description: statement not recognised by Essence grammar 
-Detected: ERROR node at root 
+CST: ERROR node with the unrecognised statement 
 Example:  
 ```text
+find x: int(1..5)
 print x 
 ```
 
-### 7. Malformed Construct 
-Description: Tokens are valid but the structure does not fit the grammar 
-Detected: ERROR node 
-Example:` letting` is not a domain 
-```text
-find x: letting 
-```
-
-Example: missing end of the range 
-```text
-find x: int(1..2)
-```
-
-### 8. General Syntax Error
+### 7. General Syntax Error
 All the other cases that cause an ERROR node in the CST tree. 
 
 # Semantic Errors 
 (Will produce a valid CST and AST, now can only detected at runtime, e.g typecheking)
 
-### 1. Keyword Token 
+### 1. Keyword as Token 
 Description: token's name is not allowed  
 
 Example: Keywords used as variable names 
 ```text
 find bool: bool
+```
+```text
+find x: letting
 ```
 
 ### 2. Omitted Declaration 
@@ -101,6 +92,7 @@ Description: logically or mathematically invalid bounds/domain
 Example: a bigger value before smaller 
 ```text
 find x: int(10..5)
+find x: int() 
 ```
 
 ### 4. Type Mismatch
@@ -135,13 +127,15 @@ find a : bool such that a = (s[5] = t[1]) $ true
 
 # Possible errors in each type of statement 
 ## Declarations 
-### Find Statement 
+
+Syntax Errors: ALL except Unsupported Statements 
+
+Semantic Errors: Keyword as Token, Invalid Domain
+
+### Find Statement
 (Declaring a decision variable)
 
 Formats: ```text "find" Name ":" Domain ```
 
-Syntax Errors: ALL except Missing Keyword and Unsupported Statements 
-
-Semantic Errors: Keyword Token, Invalid Domain
  
 
