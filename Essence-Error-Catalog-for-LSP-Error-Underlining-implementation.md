@@ -75,7 +75,8 @@ Description: variable not declared
 Detection: save the declared variables and check if the ones used in expressions are in the declared set 
 Example: x was not declared before 
 ```text
-such that x
+find y: int (1..4)
+such that x = 5
 ```
 
 ### 3. Invalid Domain
