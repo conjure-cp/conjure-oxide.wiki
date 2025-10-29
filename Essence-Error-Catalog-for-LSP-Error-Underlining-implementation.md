@@ -118,10 +118,10 @@ Description: cannot divide/modulo by zero
 
 Example: cannot divide by zero
 ```text
-letting y be 0
 find x: int(5..10)
-such that x/y= 3
+such that x/0 = 3
 ```
+Conjure allows, proceeds to run the solver but just outputs no solutions. We should disallow. 
 
 ### 6. Invalid indexing in tuples and matrices 
 Description: Tuples and matrices are indexed from . Negative, zero or index out of bounds is invalid
