@@ -9,7 +9,7 @@ Example: missing variable name
 find: bool
 ```
 ```text
-letting be int(1..6)
+letting x be 
 ```
 ### 2. Unexpected Token 
 Description: a token appears where a different token is expected 
