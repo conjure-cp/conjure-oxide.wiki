@@ -1,28 +1,31 @@
 # Syntax Errors 
 (Will produce an invalid CST)
 
-### 1. Missing Token
+### 1. Missing Token (e.g variable, Domain, Expression)
 Description: expected token is absent 
-Detection: Empty node or a missing child node. (MISSING variable node is inserted)
+Detection: Empty node or a missing child node. (MISSING node is inserted)
 Example: missing variable name 
 ```text
 find: bool
 ```
+
+Example: missing Expression
 ```text
 letting x be 
 ```
-### 2. Unexpected Token 
-Description: a token appears where a different token is expected 
+
+### 2. Missing Keyword 
+Description: a token appears where a different token/keyword is expected 
 Detection: ERROR node containing all the tokens where that failed to match the grammar
 
-Example: missing colon, `int` is unexpected (here x and "int" will be children of the ERROR node)
+Example: missing colon, `int` is unexpected (here `x` and `int` will be children of the ERROR node)
 ```text
 find x int
 ```
 
-### 3. Extra Token 
+### 3. Unexpected Token 
 Description: a token appearing after a valid construct is complete
-Detection: ERROR node containing the extra token (similar to Unexpected Token but the ERROR node will be the last child of a valid construct)
+Detection: ERROR node containing the extra token (ERROR node will likely be the last child of a valid construct)
 Example: second `)` is extra 
 ```text
 find x: int(1..2))
@@ -31,10 +34,13 @@ find x: int(1..2))
 ### 4. Invalid Token 
 Description: token is malformed or not part of the grammar 
 Detection: look for an ERROR node with the invalid token 
-Example: @int is not a valid token (ERROR node with "@")
+Example: `@int` is not a valid token (ERROR node with `@`)
 ```text
 find x: @int
 ```
+Conjur does not identify `int` at all, just says "Skipped token", "Missing Domain"
+Tree-Sitter in conjure-oxide sees `int` as a valid token but has an ERROR node with `@` before.
+So in Conjure the same error as Missing Token but might make sense to separate due to different CST structures. 
 
 ### 5. Unclosed Delimiter 
 Description: unmatched or missing closing bracket, parenthesis, brace 
@@ -43,6 +49,8 @@ Example: missing `)`
 ```text
 find x: int(1..2
 ```
+Conjure allows it but since out grammar enforces it Tree-Sitter produces an error. 
+I think we should enforce bracket closing.
 
 ### 6. Unsupported Statements  
 Description: statement not recognised by Essence grammar 
@@ -52,6 +60,7 @@ Example:
 find x: int(1..5)
 print x 
 ```
+Conjure doesn't recognise `print x`
 
 ### 7. General Syntax Error
 All the other cases that cause an ERROR node in the CST tree. 
