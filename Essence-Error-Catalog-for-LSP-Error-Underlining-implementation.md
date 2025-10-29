@@ -50,7 +50,6 @@ Example: missing `)`
 find x: int(1..2
 ```
 Conjure allows it but since out grammar enforces it Tree-Sitter produces an error. 
-I think we should enforce bracket closing.
 
 ### 6. Unsupported Statements  
 Description: statement not recognised by Essence grammar 
@@ -68,7 +67,7 @@ All the other cases that cause an ERROR node in the CST tree.
 # Semantic Errors 
 (Will produce a valid CST and AST, now can only detected at runtime, e.g typecheking)
 
-### 1. Keywords as variables  
+### 1. Keywords as Identifiers  
 Description: token's name is not allowed  
 Detection: compare the variable names against the set of keywords 
 Example: Keyword "bool" used as a variable name
@@ -78,6 +77,7 @@ find bool: bool
 ```text
 find x: letting
 ```
+Conjure doesn't allow it but Tree-Sitter does so we will have to check as part of semantic checks. 
 
 ### 2. Omitted Declaration 
 Description: variable not declared 
@@ -89,13 +89,19 @@ such that x = 5
 ```
 
 ### 3. Invalid Domain
-Description: logically or mathematically invalid bounds/domain 
+Description: logically or mathematically invalid bounds/domain + infinite domain
 
 Example: a bigger value before smaller 
 ```text
 find x: int(10..5)
-find x: int() 
 ```
+Conjure doesn't flag as error just says no solutions found. 
+
+Example: infinite domain 
+```text
+find x: int(1..) 
+```
+Might want to restrict infinite domain with the grammar so it could be a syntax error. 
 
 ### 4. Type Mismatch
 Description: attempt to do an operation on illegal types 
