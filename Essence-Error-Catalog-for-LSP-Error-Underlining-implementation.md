@@ -60,7 +60,7 @@ Example:
 find x: int(1..5)
 print x 
 ```
-Conjure doesn't recognise `print x`
+Conjure doesn't recognise `print x` as a separate invalid statement.
 
 ### 7. General Syntax Error
 All the other cases that cause an ERROR node in the CST tree. 
